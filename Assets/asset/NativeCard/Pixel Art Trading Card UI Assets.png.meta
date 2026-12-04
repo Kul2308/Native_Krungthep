@@ -1,0 +1,556 @@
+fileFormatVersion: 2
+guid: f54e44905b0a8d1449569d2450083d89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3562776414127833768
+    second: Pixel Art Trading Card UI Assets_0
+  - first:
+      213: -5369838518740116239
+    second: Pixel Art Trading Card UI Assets_1
+  - first:
+      213: 2643257015950257682
+    second: Pixel Art Trading Card UI Assets_2
+  - first:
+      213: 1053338973315812912
+    second: Pixel Art Trading Card UI Assets_3
+  - first:
+      213: -4288683941861389398
+    second: Pixel Art Trading Card UI Assets_4
+  - first:
+      213: 8831099965097776410
+    second: Pixel Art Trading Card UI Assets_5
+  - first:
+      213: 6603551675091548807
+    second: Pixel Art Trading Card UI Assets_6
+  - first:
+      213: 1402153816511500955
+    second: Pixel Art Trading Card UI Assets_7
+  - first:
+      213: 8707685035576168417
+    second: Pixel Art Trading Card UI Assets_8
+  - first:
+      213: -7310453026808981371
+    second: Pixel Art Trading Card UI Assets_9
+  - first:
+      213: 4697804664273397615
+    second: Pixel Art Trading Card UI Assets_10
+  - first:
+      213: 3141216239940940308
+    second: Pixel Art Trading Card UI Assets_11
+  - first:
+      213: -3950815085867077978
+    second: Pixel Art Trading Card UI Assets_12
+  - first:
+      213: 7499149573172703708
+    second: Pixel Art Trading Card UI Assets_13
+  - first:
+      213: 1269518920369496154
+    second: Pixel Art Trading Card UI Assets_14
+  - first:
+      213: -4034814800856835627
+    second: Pixel Art Trading Card UI Assets_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 494
+        width: 351
+        height: 501
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ca32b546817130800000000000000
+      internalID: 3562776414127833768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_1
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 504
+        width: 370
+        height: 457
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc194d51508a75b0800000000000000
+      internalID: -5369838518740116239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_2
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 490
+        width: 371
+        height: 507
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e26cd504cbea420800000000000000
+      internalID: 2643257015950257682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_3
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 488
+        width: 352
+        height: 515
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e409427363e9e00800000000000000
+      internalID: 1053338973315812912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_4
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 486
+        width: 20
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab0e636da88b74c0800000000000000
+      internalID: -4288683941861389398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_5
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 34
+        width: 326
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a151e9b01ae5e8a70800000000000000
+      internalID: 8831099965097776410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_6
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 165
+        width: 333
+        height: 285
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a74c9e24784ab50800000000000000
+      internalID: 6603551675091548807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_7
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 398
+        width: 346
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9250a99773757310800000000000000
+      internalID: 1402153816511500955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_8
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 269
+        width: 372
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef80819769e7d870800000000000000
+      internalID: 8707685035576168417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_9
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 362
+        width: 349
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5881fdd54bd0c8a90800000000000000
+      internalID: -7310453026808981371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_10
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 352
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67603eb374f13140800000000000000
+      internalID: 4697804664273397615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_11
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 312
+        width: 350
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4123e500787d79b20800000000000000
+      internalID: 3141216239940940308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_12
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 269
+        width: 352
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae63a99c92eb29c0800000000000000
+      internalID: -3950815085867077978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_13
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 221
+        width: 356
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd13b7afdc4521860800000000000000
+      internalID: 7499149573172703708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_14
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 19
+        width: 386
+        height: 240
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50e24c5bbc3e9110800000000000000
+      internalID: 1269518920369496154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_15
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 78
+        width: 357
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d99074e0557108c0800000000000000
+      internalID: -4034814800856835627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel Art Trading Card UI Assets_16
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 37
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9984150dd64169e4aabd3dcf5afc62ed
+      internalID: -1167948641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c0c666a4f10d72f4e94a3fa495b08111
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pixel Art Trading Card UI Assets_0: 3562776414127833768
+      Pixel Art Trading Card UI Assets_1: -5369838518740116239
+      Pixel Art Trading Card UI Assets_10: 4697804664273397615
+      Pixel Art Trading Card UI Assets_11: 3141216239940940308
+      Pixel Art Trading Card UI Assets_12: -3950815085867077978
+      Pixel Art Trading Card UI Assets_13: 7499149573172703708
+      Pixel Art Trading Card UI Assets_14: 1269518920369496154
+      Pixel Art Trading Card UI Assets_15: -4034814800856835627
+      Pixel Art Trading Card UI Assets_16: -1167948641
+      Pixel Art Trading Card UI Assets_2: 2643257015950257682
+      Pixel Art Trading Card UI Assets_3: 1053338973315812912
+      Pixel Art Trading Card UI Assets_4: -4288683941861389398
+      Pixel Art Trading Card UI Assets_5: 8831099965097776410
+      Pixel Art Trading Card UI Assets_6: 6603551675091548807
+      Pixel Art Trading Card UI Assets_7: 1402153816511500955
+      Pixel Art Trading Card UI Assets_8: 8707685035576168417
+      Pixel Art Trading Card UI Assets_9: -7310453026808981371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

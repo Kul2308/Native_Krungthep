@@ -1,22 +1,28 @@
 fileFormatVersion: 2
-guid: 2d09ed13b9a8dbc45a3a74b1d01b5810
+guid: fcde28846f7f6b94b8228ee2edccf6e6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5819781933733701102
-    second: Krungthep Native (13)_0
+      213: 3677817175041928431
+    second: Krungthep Native (15)_0
   - first:
-      213: 4001595172029116977
-    second: Krungthep Native (13)_1
+      213: -3497953225336013041
+    second: Krungthep Native (15)_1
   - first:
-      213: 7029261746291150437
-    second: Krungthep Native (13)_2
+      213: 3265741134803578848
+    second: Krungthep Native (15)_2
   - first:
-      213: -7643883481819617223
-    second: Krungthep Native (13)_3
+      213: -681417112101200162
+    second: Krungthep Native (15)_3
   - first:
-      213: 8001882114046636607
-    second: Krungthep Native (13)_4
+      213: -6908027445232733468
+    second: Krungthep Native (15)_4
+  - first:
+      213: 2373954505705094877
+    second: Krungthep Native (15)_5
+  - first:
+      213: -1806097049674685341
+    second: Krungthep Native (15)_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -112,13 +118,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Krungthep Native (13)_0
+      name: Krungthep Native (15)_0
       rect:
         serializedVersion: 2
-        x: 223
-        y: 361
-        width: 294
-        height: 344
+        x: 199
+        y: 669
+        width: 315
+        height: 135
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,20 +133,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ee5ee6e85d404c050800000000000000
-      internalID: 5819781933733701102
+      spriteID: fec643b1c3b3a0330800000000000000
+      internalID: 3677817175041928431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Krungthep Native (13)_1
+      name: Krungthep Native (15)_1
       rect:
         serializedVersion: 2
-        x: 521
-        y: 361
-        width: 292
-        height: 344
+        x: 599
+        y: 670
+        width: 318
+        height: 136
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +155,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 132b6bb8b95888730800000000000000
-      internalID: 4001595172029116977
+      spriteID: f0f3ae21316c47fc0800000000000000
+      internalID: -3497953225336013041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Krungthep Native (13)_2
+      name: Krungthep Native (15)_2
       rect:
         serializedVersion: 2
-        x: 816
-        y: 361
-        width: 293
-        height: 344
+        x: 971
+        y: 669
+        width: 346
+        height: 136
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +177,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 56e0decc054fc8160800000000000000
-      internalID: 7029261746291150437
+      spriteID: 0ef295c624e325d20800000000000000
+      internalID: 3265741134803578848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Krungthep Native (13)_3
+      name: Krungthep Native (15)_3
       rect:
         serializedVersion: 2
-        x: 1112
-        y: 361
-        width: 290
-        height: 344
+        x: 1360
+        y: 672
+        width: 374
+        height: 126
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,20 +199,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9386aa9e8787be590800000000000000
-      internalID: -7643883481819617223
+      spriteID: eded5513fbe1b86f0800000000000000
+      internalID: -681417112101200162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Krungthep Native (13)_4
+      name: Krungthep Native (15)_4
       rect:
         serializedVersion: 2
-        x: 1406
-        y: 361
-        width: 292
-        height: 344
+        x: 167
+        y: 233
+        width: 350
+        height: 130
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,8 +221,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f323d4e03656c0f60800000000000000
-      internalID: 8001882114046636607
+      spriteID: 4e2f04c83a1c120a0800000000000000
+      internalID: -6908027445232733468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krungthep Native (15)_5
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 233
+        width: 352
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde7d719b0bf1f020800000000000000
+      internalID: 2373954505705094877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krungthep Native (15)_6
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 233
+        width: 342
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364624c6d447fe6e0800000000000000
+      internalID: -1806097049674685341
       vertices: []
       indices: 
       edges: []
@@ -235,11 +285,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Krungthep Native (13)_0: 5819781933733701102
-      Krungthep Native (13)_1: 4001595172029116977
-      Krungthep Native (13)_2: 7029261746291150437
-      Krungthep Native (13)_3: -7643883481819617223
-      Krungthep Native (13)_4: 8001882114046636607
+      Krungthep Native (15)_0: 3677817175041928431
+      Krungthep Native (15)_1: -3497953225336013041
+      Krungthep Native (15)_2: 3265741134803578848
+      Krungthep Native (15)_3: -681417112101200162
+      Krungthep Native (15)_4: -6908027445232733468
+      Krungthep Native (15)_5: 2373954505705094877
+      Krungthep Native (15)_6: -1806097049674685341
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

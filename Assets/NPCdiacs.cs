@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -10,16 +10,17 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
     public GameObject dialoguePanel;
     public TMP_Text dialogueText, nameText;
     public Image portraitImage;
-    public Collider2D npcClickCollider; // �ҡ��� NPC (����� Collider �Ѻ��ԡ�ͧ���͹) ������ͧ���
+    public Collider2D npcClickCollider; // ลากตัว NPC (ที่มี Collider รับคลิกของเพื่อน) มาใส่ช่องนี้
 
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
+    private bool hasTriggered; // จำว่าคุยไปแล้วหรือยัง (คุยได้ครั้งเดียว)
     private Coroutine typingCoroutine;
     private Coroutine autoProgressCoroutine;
 
     public bool CanInteract()
     {
-        return !isDialogueActive;
+        return !isDialogueActive && !hasTriggered;
     }
 
     public void Interact()
@@ -36,6 +37,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         }
         else
         {
+            if (hasTriggered) return; // คุยจบไปแล้ว ไม่ขึ้นอีก
             StartDialogue();
         }
     }
@@ -44,6 +46,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
     {
         StopAllDialogueCoroutines();
 
+        hasTriggered = true;
         isDialogueActive = true;
         dialogueIndex = 0;
 
@@ -54,7 +57,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         dialoguePanel.SetActive(true);
         PauseController.SetPause(true);
 
-        // �Դ����Ѻ��ԡ�ͧ NPC ���Ǥ��Ǣ�Ф��
+        // ปิดตัวรับคลิกของ NPC ชั่วคราวขณะคุย
         if (npcClickCollider != null)
             npcClickCollider.enabled = false;
 
@@ -63,7 +66,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
 
     void NextLine()
     {
-        // ��ҡ��ѧ��������� -> �ʴ��������¤�ѹ��
+        // ถ้ากำลังพิมพ์อยู่ -> แสดงเต็มประโยคทันที
         if (isTyping)
         {
             if (typingCoroutine != null)
@@ -75,7 +78,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
             dialogueText.SetText(dialogueData.dialogueLines[dialogueIndex]);
             isTyping = false;
 
-            // ��Һ�÷Ѵ������������͹�ͧ ���������Ѻ��������͹��ͨҡ�ç������
+            // ถ้าบรรทัดนี้ตั้งให้เลื่อนเอง ให้เริ่มนับเวลาเลื่อนต่อจากตรงนี้เลย
             if (IsCurrentLineAutoProgress())
             {
                 if (autoProgressCoroutine != null)
@@ -83,7 +86,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
                 autoProgressCoroutine = StartCoroutine(AutoAdvanceAfterDelay());
             }
         }
-        // ��Ҿ���쨺����¤���� -> �˹�ҶѴ� ���ͨ���ʹ���
+        // ถ้าพิมพ์จบประโยคแล้ว -> ไปหน้าถัดไป หรือจบบทสนทนา
         else
         {
             if (autoProgressCoroutine != null)
@@ -170,7 +173,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         dialoguePanel.SetActive(false);
         PauseController.SetPause(false);
 
-        // �Դ����Ѻ��ԡ�ͧ NPC ��Ѻ�׹����ͤ�¨�
+        // เปิดตัวรับคลิกของ NPC กลับคืนเมื่อคุยจบ
         if (npcClickCollider != null)
             npcClickCollider.enabled = true;
     }
@@ -188,7 +191,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         if (!isDialogueActive)
             return;
 
-        // �� A, D �����١�ë���/��� ������觢�ͤ�����������¹˹�ҶѴ�
+        // กด A, D หรือลูกศรซ้าย/ขวา เพื่อเร่งข้อความหรือเปลี่ยนหน้าถัดไป
         if (Input.GetKeyDown(KeyCode.A) ||
             Input.GetKeyDown(KeyCode.D) ||
             Input.GetKeyDown(KeyCode.LeftArrow) ||

@@ -15,11 +15,12 @@ MonoBehaviour:
   npcName: Guard
   npcPortrait: {fileID: 0}
   dialogueLines:
-  - Hello there.
-  - So you lost huh?
-  - So let try some quizzes
-  - Click on me to challenge!
-  autoProgressLines: 01000000
+  - Hello there!
+  - Looks like you've lost your way around the station, huh?
+  - Don't worry, I'm here to help!
+  - But first, how about taking three little quizzes?
+  - Click on me to get started!
+  autoProgressLines: 0101010101
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 0}

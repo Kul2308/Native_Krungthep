@@ -5,42 +5,52 @@ using System.Collections.Generic;
 
 public class NPCQuizTrigger : MonoBehaviour
 {
-    public string quizSceneName = "QuizScene";
+    public string quizSceneName = "Quiz";
+    public Collider2D clickCollider;      // drag the NPC's Capsule Collider 2D here
+    public NPCdiacs dialogue;           // drag the NPCdiatrig component here (auto-found if empty)
 
-    // static = ไม่หายตอนโหลด scene ใหม่ (กลับมาจาก QuizScene แล้วยังจำได้)
-    // เก็บเป็น "ชื่อ scene + ชื่อ object" เพื่อให้ NPC แต่ละตัวแยกกัน
+    // static = survives scene loads, so the quiz can only be opened once per NPC
     private static readonly HashSet<string> usedTriggers = new HashSet<string>();
+    private bool loading = false;
 
     private string TriggerKey
     {
         get { return SceneManager.GetActiveScene().name + "/" + gameObject.name; }
     }
 
-    void OnMouseDown()
+    void Awake()
     {
-        // คลิกไปแล้ว ไม่ทำอะไรอีก
-        if (usedTriggers.Contains(TriggerKey))
-            return;
-
-        // จำทันทีที่คลิก กันกดรัวๆ ซ้ำระหว่างรอ
-        usedTriggers.Add(TriggerKey);
-
-        StartCoroutine(OpenQuizAfterClick());
+        if (dialogue == null) dialogue = GetComponent<NPCdiacs>();
     }
 
-    IEnumerator OpenQuizAfterClick()
+    void Update()
     {
-        // Wait until the player releases the mouse
+        if (loading) return;
+        if (clickCollider == null || dialogue == null) return;
+        if (!dialogue.HasFinishedDialogue) return;       // only clickable after dialogue ends
+        if (PauseController.IsGamePaused) return;
+        if (usedTriggers.Contains(TriggerKey)) return;   // only once
+        if (TutorialPanelClickToClose.BlocksPointerInputThisFrame) return;
+        if (!Input.GetMouseButtonDown(0)) return;
+
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        Vector2 worldPos = cam.ScreenToWorldPoint(Input.mousePosition);
+        if (!clickCollider.OverlapPoint(worldPos)) return;
+
+        Debug.Log("clicked " + gameObject.name);
+        loading = true;
+        usedTriggers.Add(TriggerKey);                    // lock immediately
+        StartCoroutine(OpenQuiz());
+    }
+
+    IEnumerator OpenQuiz()
+    {
         while (Input.GetMouseButton(0))
-        {
             yield return null;
-        }
 
-        // Remember the current level
-        QuizSession.returnSceneName =
-            SceneManager.GetActiveScene().name;
-
-        // Open the quiz
+        QuizSession.returnSceneName = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene(quizSceneName);
     }
 }

@@ -103,12 +103,12 @@ TextureImporter:
       name: stamina_track_long_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 98
-        height: 8
+        x: 7
+        y: 5
+        width: 89
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 437e1317da1ac6349b4d162a7c5db68f
     internalID: 0
     vertices: []
     indices: 

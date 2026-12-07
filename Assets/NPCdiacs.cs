@@ -3,7 +3,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-public class NPCdiatrig : MonoBehaviour, IInteractable
+public class NPCdiacs : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
 
@@ -23,6 +23,9 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
 
     private Coroutine typingCoroutine;
     private Coroutine autoProgressCoroutine;
+
+    
+    public bool HasFinishedDialogue { get; private set; }   // เพิ่มบรรทัดนี้
 
     // ตรวจสอบว่าสามารถเริ่มบทสนทนาได้หรือไม่
     public bool CanInteract()
@@ -222,6 +225,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         StopAllDialogueCoroutines();
 
         isDialogueActive = false;
+        HasFinishedDialogue = true;   // เพิ่มบรรทัดนี้
 
         dialogueText.SetText("");
 

@@ -9,7 +9,6 @@ public class StatsTester : MonoBehaviour
     {
         if (Keyboard.current == null) return;
 
-        if (Keyboard.current.hKey.wasPressedThisFrame) stats.OnHit();   // H = get hit
         if (Keyboard.current.jKey.wasPressedThisFrame)                  // J = jump
             Debug.Log("Jump allowed: " + stats.TryJump());
     }

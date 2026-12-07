@@ -3,64 +3,66 @@ using UnityEngine.UI;
 
 public class PlayerStats : MonoBehaviour
 {
-    [Header("HP")]
-    public float maxHP = 100f;
-    public float hitDamage = 10f;      // HP lost per hit
-    public float hitCooldown = 0.5f;   // seconds of safety after a hit
-    public Image hpFill;
+    public static PlayerStats Instance { get; private set; }
 
     [Header("Stamina")]
     public float maxStamina = 100f;
-    public float jumpStaminaCost = 5f; // stamina lost per jump
-    public float staminaRegen = 15f;   // refill per second
+    public float jumpStaminaCost = 5f;   // stamina lost per jump
+    public float staminaRegen = 0f;      // 0 = no auto refill (only items restore it)
+    public float drainPerSecond = 1f;    // constant drain once draining starts
+    public bool drainOnStart = false;    // keep false, call StartDraining() after tutorial
     public Image staminaFill;
 
-    float hp, stamina;
-    float lastHitTime = -99f;
+    public event System.Action OnEmpty;  // hook game over here
+
+    float stamina;
+    bool draining;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
-        hp = maxHP;
         stamina = maxStamina;
+        draining = drainOnStart;
         UpdateUI();
     }
 
     void Update()
     {
-        if (stamina < maxStamina)
+        float delta = 0f;
+        if (draining) delta -= drainPerSecond * Time.deltaTime;
+        if (staminaRegen > 0f) delta += staminaRegen * Time.deltaTime;
+
+        if (delta != 0f)
         {
-            stamina = Mathf.Min(maxStamina, stamina + staminaRegen * Time.deltaTime);
+            stamina = Mathf.Clamp(stamina + delta, 0f, maxStamina);
             UpdateUI();
+
+            if (draining && stamina <= 0f)
+            {
+                draining = false;
+                OnEmpty?.Invoke();
+            }
         }
     }
 
-    // Call this when the player gets hit
-    public void OnHit()
+    public void StartDraining() { draining = true; }
+    public void StopDraining() { draining = false; }
+
+    // Pick up an item -> call this (also selectable in a UnityEvent, enter 10)
+    public void Add(float amount)
     {
-        Debug.Log("OnHit called");
-        if (Time.time - lastHitTime < hitCooldown) return;   // ignore repeat hits
-        lastHitTime = Time.time;
-        TakeDamage(hitDamage);
+        stamina = Mathf.Min(maxStamina, stamina + amount);
+        UpdateUI();
     }
 
     // Call this when the player jumps. Returns false if not enough stamina.
     public bool TryJump()
     {
         return UseStamina(jumpStaminaCost);
-    }
-
-    public void TakeDamage(float amount)
-    {
-        hp = Mathf.Max(0f, hp - amount);
-        Debug.Log("HP now: " + hp + "  fill: " + (hp / maxHP));
-        UpdateUI();
-        if (hp <= 0f) GameOverScene.Trigger();
-    }
-
-    public void Heal(float amount)
-    {
-        hp = Mathf.Min(maxHP, hp + amount);
-        UpdateUI();
     }
 
     public bool UseStamina(float amount)
@@ -73,7 +75,6 @@ public class PlayerStats : MonoBehaviour
 
     void UpdateUI()
     {
-        hpFill.fillAmount = hp / maxHP;
-        staminaFill.fillAmount = stamina / maxStamina;
+        if (staminaFill != null) staminaFill.fillAmount = stamina / maxStamina;
     }
 }

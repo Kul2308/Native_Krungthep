@@ -51,6 +51,10 @@ public class BattleManager : MonoBehaviour
         var sr = boss.GetComponentInChildren<SpriteRenderer>();
         if (bossData.sprite != null && sr != null) sr.sprite = bossData.sprite;
 
+        // สลับ Animator Controller ตามบอส (ว่างไว้ = ใช้ของเดิมในซีน)
+        if (bossData.animatorController != null && boss.animator != null)
+            boss.animator.runtimeAnimatorController = bossData.animatorController;
+
         if (BattleContext.PlayerStartHP >= 0) player.SetHP(BattleContext.PlayerStartHP);
 
         ui.SetSkillLabels(
@@ -70,7 +74,9 @@ public class BattleManager : MonoBehaviour
     public void OnAttack()
     {
         if (State != BattleState.PlayerTurn || player.Stamina < attackCost) return;
+        player.Act(player.animAttack, player.sfxAttack);
         player.UseStamina(attackCost);
+        fx.StaminaCost(player, attackCost);
         boss.TakeDamage(attackDmg);
         fx.Hit(boss, attackDmg, HitStrength.Light);
         player.AddUlti(attackUlti);
@@ -81,7 +87,9 @@ public class BattleManager : MonoBehaviour
     public void OnHeavy()
     {
         if (State != BattleState.PlayerTurn || player.Stamina < heavyCost) return;
+        player.Act(player.animHeavy, player.sfxHeavy);
         player.UseStamina(heavyCost);
+        fx.StaminaCost(player, heavyCost);
         boss.TakeDamage(heavyDmg);
         fx.Hit(boss, heavyDmg, HitStrength.Heavy);
         player.AddUlti(heavyUlti);
@@ -92,6 +100,7 @@ public class BattleManager : MonoBehaviour
     public void OnRestore()
     {
         if (State != BattleState.PlayerTurn) return;
+        player.Act(player.animRestore, player.sfxRestore);
         player.AddStamina(restoreAmount);
         fx.Popup(player, $"+{restoreAmount} STM", new Color(1f, 0.85f, 0.2f));
         ui.Log($"{player.displayName} rested  STM +{restoreAmount}");
@@ -101,6 +110,7 @@ public class BattleManager : MonoBehaviour
     public void OnUlti()
     {
         if (State != BattleState.PlayerTurn || player.Ulti < player.maxUlti) return;
+        player.Act(player.animUlti, player.sfxUlti);
         player.ResetUlti();
         boss.TakeDamage(ultiDmg);
         fx.Hit(boss, ultiDmg, HitStrength.Ultimate);
@@ -111,7 +121,9 @@ public class BattleManager : MonoBehaviour
     public void OnGuard()
     {
         if (State != BattleState.PlayerTurn || player.Stamina < guardCost) return;
+        player.Act(player.animGuard, player.sfxGuard);
         player.UseStamina(guardCost);
+        fx.StaminaCost(player, guardCost);
         guarding = true;
         fx.Popup(player, "GUARD", new Color(0.4f, 0.8f, 1f));
         ui.Log($"{player.displayName} is guarding!  Damage -{Mathf.RoundToInt(guardReduction * 100)}% this turn");
@@ -157,6 +169,8 @@ public class BattleManager : MonoBehaviour
         {
             bossCharged = true;
             guarding = false;
+            boss.Act(string.IsNullOrEmpty(move.animTrigger) ? boss.animCharge : move.animTrigger,
+                     move.sfx != null ? move.sfx : boss.sfxCharge);
             fx.Popup(boss, "CHARGING!", new Color(1f, 0.5f, 0.1f));
             ui.Log($"{boss.displayName} is charging up! Next hit x{chargeMultiplier}");
             return;
@@ -174,8 +188,11 @@ public class BattleManager : MonoBehaviour
             blockText = $" (Guard blocked {blocked})";
             guarding = false;
         }
+
+        boss.Act(string.IsNullOrEmpty(move.animTrigger) ? boss.animAttack : move.animTrigger,
+                 move.sfx != null ? move.sfx : boss.sfxAttack);
         player.TakeDamage(dmg);
-        fx.Hit(player, dmg, wasCharged ? HitStrength.Ultimate : move.strength);
+        fx.Hit(player, dmg, wasCharged ? HitStrength.Ultimate : move.strength, true);
         player.AddUlti(ultiGainWhenHit);
         ui.Log($"{boss.displayName} used {move.moveName}  You lose {dmg} HP{blockText} (ULTI +{ultiGainWhenHit})");
     }

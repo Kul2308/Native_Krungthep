@@ -1,49 +1,72 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 
 public class NPCdiatrig : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
+
     public GameObject dialoguePanel;
+
     public TMP_Text dialogueText, nameText;
+
     public Image portraitImage;
-    public Collider2D npcClickCollider; // ลากตัว NPC (ที่มี Collider รับคลิกของเพื่อน) มาใส่ช่องนี้
+
+    public Collider2D npcClickCollider;
 
     private int dialogueIndex;
-    private bool isTyping, isDialogueActive;
-    private bool hasTriggered; // จำว่าคุยไปแล้วหรือยัง (คุยได้ครั้งเดียว)
+
+    private bool isTyping;
+    private bool isDialogueActive;
+    private bool hasTriggered;
+
     private Coroutine typingCoroutine;
     private Coroutine autoProgressCoroutine;
 
+    // ตรวจสอบว่าสามารถเริ่มบทสนทนาได้หรือไม่
     public bool CanInteract()
     {
         return !isDialogueActive && !hasTriggered;
     }
 
+    // ระบบ Interaction
     public void Interact()
     {
-        if (dialogueData == null || dialogueData.dialogueLines == null || dialogueData.dialogueLines.Length == 0)
-            return;
-
-        if (PauseController.IsGamePaused && !isDialogueActive)
+        if (dialogueData == null ||
+            dialogueData.dialogueLines == null ||
+            dialogueData.dialogueLines.Length == 0)
             return;
 
         if (isDialogueActive)
         {
             NextLine();
+            return;
         }
-        else
-        {
-            if (hasTriggered) return; // คุยจบไปแล้ว ไม่ขึ้นอีก
-            StartDialogue();
-        }
+
+        if (!CanInteract())
+            return;
+
+        if (PauseController.IsGamePaused)
+            return;
+
+        StartDialogue();
     }
 
+    // เริ่มบทสนทนา
     void StartDialogue()
     {
+        if (isDialogueActive || hasTriggered)
+            return;
+
+        if (PauseController.IsGamePaused)
+            return;
+
+        if (dialogueData == null ||
+            dialogueData.dialogueLines == null ||
+            dialogueData.dialogueLines.Length == 0)
+            return;
+
         StopAllDialogueCoroutines();
 
         hasTriggered = true;
@@ -51,22 +74,26 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         dialogueIndex = 0;
 
         nameText.SetText(dialogueData.npcName);
+
         if (portraitImage != null)
             portraitImage.sprite = dialogueData.npcPortrait;
 
         dialoguePanel.SetActive(true);
+
         PauseController.SetPause(true);
 
-        // ปิดตัวรับคลิกของ NPC ชั่วคราวขณะคุย
-        if (npcClickCollider != null)
-            npcClickCollider.enabled = false;
+        // ไม่ปิด Collider เพื่อให้ระบบ Quiz ยังคลิกได้หลังจบบทสนทนา
 
         typingCoroutine = StartCoroutine(TypeLine());
     }
 
+    // เปลี่ยนบทสนทนา
     void NextLine()
     {
-        // ถ้ากำลังพิมพ์อยู่ -> แสดงเต็มประโยคทันที
+        if (!isDialogueActive)
+            return;
+
+        // ถ้าข้อความกำลังพิมพ์ ให้แสดงทั้งหมดทันที
         if (isTyping)
         {
             if (typingCoroutine != null)
@@ -75,49 +102,62 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
                 typingCoroutine = null;
             }
 
-            dialogueText.SetText(dialogueData.dialogueLines[dialogueIndex]);
+            dialogueText.SetText(
+                dialogueData.dialogueLines[dialogueIndex]
+            );
+
             isTyping = false;
 
-            // ถ้าบรรทัดนี้ตั้งให้เลื่อนเอง ให้เริ่มนับเวลาเลื่อนต่อจากตรงนี้เลย
             if (IsCurrentLineAutoProgress())
             {
                 if (autoProgressCoroutine != null)
                     StopCoroutine(autoProgressCoroutine);
-                autoProgressCoroutine = StartCoroutine(AutoAdvanceAfterDelay());
-            }
-        }
-        // ถ้าพิมพ์จบประโยคแล้ว -> ไปหน้าถัดไป หรือจบบทสนทนา
-        else
-        {
-            if (autoProgressCoroutine != null)
-            {
-                StopCoroutine(autoProgressCoroutine);
-                autoProgressCoroutine = null;
+
+                autoProgressCoroutine =
+                    StartCoroutine(AutoAdvanceAfterDelay());
             }
 
-            dialogueIndex++;
-            if (dialogueIndex < dialogueData.dialogueLines.Length)
-            {
-                typingCoroutine = StartCoroutine(TypeLine());
-            }
-            else
-            {
-                EndDialogue();
-            }
+            return;
+        }
+
+        // หยุด Auto Progress ก่อนเปลี่ยนข้อความ
+        if (autoProgressCoroutine != null)
+        {
+            StopCoroutine(autoProgressCoroutine);
+            autoProgressCoroutine = null;
+        }
+
+        dialogueIndex++;
+
+        if (dialogueIndex < dialogueData.dialogueLines.Length)
+        {
+            typingCoroutine = StartCoroutine(TypeLine());
+        }
+        else
+        {
+            EndDialogue();
         }
     }
 
+    // พิมพ์ข้อความทีละตัว
     IEnumerator TypeLine()
     {
         isTyping = true;
+
         dialogueText.SetText("");
 
-        string currentLine = dialogueData.dialogueLines[dialogueIndex];
-        float delay = Mathf.Max(0.01f, dialogueData.typingSpeed);
+        string currentLine =
+            dialogueData.dialogueLines[dialogueIndex];
+
+        float delay = Mathf.Max(
+            0.01f,
+            dialogueData.typingSpeed
+        );
 
         foreach (char letter in currentLine)
         {
             dialogueText.text += letter;
+
             yield return new WaitForSecondsRealtime(delay);
         }
 
@@ -126,14 +166,21 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
 
         if (IsCurrentLineAutoProgress())
         {
-            autoProgressCoroutine = StartCoroutine(AutoAdvanceAfterDelay());
+            autoProgressCoroutine =
+                StartCoroutine(AutoAdvanceAfterDelay());
         }
     }
 
+    // เลื่อนข้อความอัตโนมัติ
     IEnumerator AutoAdvanceAfterDelay()
     {
-        float waitTime = Mathf.Max(0.05f, dialogueData.autoProgressDelay);
+        float waitTime = Mathf.Max(
+            0.05f,
+            dialogueData.autoProgressDelay
+        );
+
         yield return new WaitForSecondsRealtime(waitTime);
+
         autoProgressCoroutine = null;
 
         if (isDialogueActive && !isTyping)
@@ -142,6 +189,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
         }
     }
 
+    // ตรวจสอบว่าบรรทัดนี้ต้องเลื่อนอัตโนมัติหรือไม่
     bool IsCurrentLineAutoProgress()
     {
         return dialogueData != null &&
@@ -150,6 +198,7 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
                dialogueData.autoProgressLines[dialogueIndex];
     }
 
+    // หยุด Coroutine ทั้งหมด
     void StopAllDialogueCoroutines()
     {
         if (typingCoroutine != null)
@@ -157,41 +206,56 @@ public class NPCdiatrig : MonoBehaviour, IInteractable
             StopCoroutine(typingCoroutine);
             typingCoroutine = null;
         }
+
         if (autoProgressCoroutine != null)
         {
             StopCoroutine(autoProgressCoroutine);
             autoProgressCoroutine = null;
         }
+
         isTyping = false;
     }
 
+    // จบบทสนทนา
     public void EndDialogue()
     {
         StopAllDialogueCoroutines();
+
         isDialogueActive = false;
+
         dialogueText.SetText("");
+
         dialoguePanel.SetActive(false);
+
+        // คืนค่าเกมให้ผู้เล่นเดินต่อได้
         PauseController.SetPause(false);
 
-        // เปิดตัวรับคลิกของ NPC กลับคืนเมื่อคุยจบ
-        if (npcClickCollider != null)
-            npcClickCollider.enabled = true;
+        // ไม่เปิดหรือปิด Collider ที่นี่
+        // ปล่อยให้ระบบ Quiz ทำงานตามปกติ
+
+        Debug.Log("Dialogue Ended: " + gameObject.name);
+        Debug.Log("Time Scale: " + Time.timeScale);
+        Debug.Log("Pause Status: " + PauseController.IsGamePaused);
     }
 
+    // ตรวจจับผู้เล่นเดินเข้าเขต NPC
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") && CanInteract())
+        if (!other.CompareTag("Player"))
+            return;
+
+        if (CanInteract() && !PauseController.IsGamePaused)
         {
             StartDialogue();
         }
     }
 
+    // รับปุ่มเปลี่ยนบทสนทนา
     private void Update()
     {
         if (!isDialogueActive)
             return;
 
-        // กด A, D หรือลูกศรซ้าย/ขวา เพื่อเร่งข้อความหรือเปลี่ยนหน้าถัดไป
         if (Input.GetKeyDown(KeyCode.A) ||
             Input.GetKeyDown(KeyCode.D) ||
             Input.GetKeyDown(KeyCode.LeftArrow) ||

@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public class CameraFollowExploration : MonoBehaviour
 {
     public Transform player;        
     public float startFollowX = 0f; 
+    public float endFollowX = 20f;
 
     float startY;
     float startZ;
@@ -18,10 +19,8 @@ public class CameraFollow : MonoBehaviour
     {
         if (player != null)
         {
-            if (player.position.x > startFollowX)
-            {
-                transform.position = new Vector3(player.position.x, startY, startZ);
-            }
+            float clampedX = Mathf.Clamp(player.position.x, startFollowX, endFollowX);
+            transform.position = new Vector3(clampedX, startY, startZ);
         }
     }
 }

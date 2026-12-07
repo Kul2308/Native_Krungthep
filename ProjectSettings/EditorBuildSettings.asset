@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/WinScreen.unity
     guid: f73161c6dd51d9d498cf8e53e3073592
   - enabled: 1
-    path: Assets/Scenes/Test2DMovingScene.unity
+    path: Assets/Scenes/TutorialChaseScene.unity
     guid: 75918d94541a62944a11e6fc07e08ed3
   - enabled: 1
     path: Assets/Scenes/Main_Menu.unity

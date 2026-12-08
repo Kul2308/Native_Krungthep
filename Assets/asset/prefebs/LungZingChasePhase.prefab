@@ -89,3 +89,5 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  invincibilityDuration: 1.5
+  blinkInterval: 0.1

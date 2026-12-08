@@ -47,5 +47,8 @@ TagManager:
   - name: player
     uniqueID: 158196799
     locked: 0
+  - name: item
+    uniqueID: 374410001
+    locked: 0
   m_RenderingLayers:
   - Default

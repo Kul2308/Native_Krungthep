@@ -1,6 +1,17 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+
+[Serializable]
+public class ItemSlotUI
+{
+    public Button button;
+    public Image icon;
+    public TMP_Text countText;
+    public SkillTooltipTrigger tip;   // ว่างได้ (ไม่มี tooltip)
+}
 
 public class BattleUI : MonoBehaviour
 {
@@ -27,24 +38,26 @@ public class BattleUI : MonoBehaviour
     [Header("Skill tooltips (ลำดับ: Attack, Heavy, Restore, Ulti, Guard)")]
     public SkillTooltipTrigger[] skillTips;
 
+    [Header("Items")]
+    public Button itemButton;           // ปุ่ม Item (OnClick -> BattleManager.OnItemButton)
+    public GameObject itemPanel;        // แผงรายการ (ปิดไว้ตอนเริ่ม)
+    public ItemSlotUI[] itemSlots;      // ช่องไอเทม 3-4 ช่อง
+
+    [Header("Status (ATK UP / EXTRA TURN)")]
+    public TMP_Text statusText;     // ว่างได้ ถ้าไม่ใช้
+
     [Header("Font")]
-    public TMP_FontAsset pixelFont;   // ว่างไว้ = ใช้ฟอนต์เดิม
+    public TMP_FontAsset pixelFont;     // ว่างไว้ = ใช้ฟอนต์เดิม
 
     [Header("Bar text")]
-    public float barFontSize = 24f;   // ขนาดตายตัว ใช้พหุคูณของขนาดต้นฉบับฟอนต์ (เช่น 8 -> 16, 24, 32)
+    public float barFontSize = 24f;     // ใช้พหุคูณของขนาดต้นฉบับฟอนต์
     public Color barTextColor = Color.white;
     public Color barOutlineColor = Color.black;
-    public float barOutlineSize = 3f;       // ใช้เลขเต็ม 2, 3, 4 ให้คมแบบพิกเซล
+    public float barOutlineSize = 3f;   // ใช้เลขเต็ม 2, 3, 4
     public bool darkenBarBackground = true;
     public Color barBackColor = new Color(0.12f, 0.12f, 0.16f, 1f);
 
     TMP_Text hpLabel, stmLabel, ultiLabel, bossHpLabel;
-
-    static readonly Vector2[] outlineDirs =
-    {
-        new Vector2( 1,  0), new Vector2(-1,  0), new Vector2( 0,  1), new Vector2( 0, -1),
-        new Vector2( 1,  1), new Vector2( 1, -1), new Vector2(-1,  1), new Vector2(-1, -1)
-    };
 
     void Awake()
     {
@@ -58,10 +71,11 @@ public class BattleUI : MonoBehaviour
             if (bossName) bossName.font = pixelFont;
             if (intentText) intentText.font = pixelFont;
             if (resultText) resultText.font = pixelFont;
-            if (bossName) ApplyPixelOutline(bossName, barOutlineColor, barOutlineSize);
-            if (intentText) ApplyPixelOutline(intentText, barOutlineColor, barOutlineSize);
-            if (resultText) ApplyPixelOutline(resultText, barOutlineColor, barOutlineSize);
+            foreach (var s in itemSlots)
+                if (s != null && s.countText != null) s.countText.font = pixelFont;
         }
+
+        if (itemPanel) itemPanel.SetActive(false);
     }
 
     TMP_Text SetupBar(Slider s, Color fillColor)
@@ -86,7 +100,6 @@ public class BattleUI : MonoBehaviour
 
         if (pixelFont != null) t.font = pixelFont;
 
-        // ขนาดตายตัว ไม่หนา ไม่ใช้ขอบของ TMP (ใช้ขอบพิกเซลด้านล่างแทน)
         t.enableAutoSizing = false;
         t.fontSize = barFontSize;
         t.fontStyle = FontStyles.Normal;
@@ -97,7 +110,6 @@ public class BattleUI : MonoBehaviour
 
         ApplyPixelOutline(t, barOutlineColor, barOutlineSize);
 
-        // ทำพื้นหลังหลอดให้เข้มขึ้น ตัวหนังสือจะได้อ่านง่าย
         if (darkenBarBackground)
         {
             var bg = s.transform.Find("Background");
@@ -110,10 +122,8 @@ public class BattleUI : MonoBehaviour
         return t;
     }
 
-    // ขอบพิกเซลแบบ 8 ทิศ: เพิ่มความหนาได้โดยขอบไม่ขาด
     void ApplyPixelOutline(TMP_Text t, Color color, float size)
     {
-        // ล้างของเก่าที่ใช้ไม่ได้กับ TMP
         foreach (var old in t.GetComponents<Outline>()) Destroy(old);
         foreach (var old in t.GetComponents<Shadow>()) Destroy(old);
 
@@ -143,6 +153,11 @@ public class BattleUI : MonoBehaviour
 
     public void Log(string message) => resultText.text = message;
 
+    public void SetStatus(string s)
+    {
+        if (statusText != null) statusText.text = s;
+    }
+
     public void SetButtons(bool attack, bool heavy, bool restore, bool ulti, bool guard)
     {
         attackButton.interactable = attack;
@@ -161,6 +176,58 @@ public class BattleUI : MonoBehaviour
             int nl = t[i].IndexOf('\n');
             skillTips[i].autoName = nl >= 0 ? t[i].Substring(0, nl) : t[i];
             skillTips[i].stats = nl >= 0 ? t[i].Substring(nl + 1) : "";
+        }
+    }
+
+    // ---------- Items ----------
+    public void SetItemButton(bool on)
+    {
+        if (itemButton != null) itemButton.interactable = on;
+    }
+
+    public bool ItemsOpen => itemPanel != null && itemPanel.activeSelf;
+
+    public void HideItems()
+    {
+        if (itemPanel != null) itemPanel.SetActive(false);
+    }
+
+    public void ShowItems(List<KeyValuePair<ItemData, int>> list, Action<ItemData> onPick)
+    {
+        if (itemPanel == null) return;
+        itemPanel.SetActive(true);
+
+        for (int i = 0; i < itemSlots.Length; i++)
+        {
+            var slot = itemSlots[i];
+            if (slot == null || slot.button == null) continue;
+
+            if (i >= list.Count)
+            {
+                slot.button.gameObject.SetActive(false);
+                continue;
+            }
+
+            ItemData item = list[i].Key;
+            int count = list[i].Value;
+
+            slot.button.gameObject.SetActive(true);
+            if (slot.icon != null) { slot.icon.sprite = item.icon; slot.icon.enabled = item.icon != null; }
+            if (slot.countText != null) slot.countText.text = "x" + count;
+
+            slot.button.onClick.RemoveAllListeners();
+            slot.button.onClick.AddListener(() => onPick(item));
+
+            if (slot.tip != null)
+            {
+                slot.tip.skillName = item.itemName;
+                slot.tip.description = item.description;
+                slot.tip.skillType = SkillType.Custom;
+                slot.tip.customTypeLabel = "ITEM";
+                slot.tip.customTypeColor = new Color(1f, 0.85f, 0.3f);
+                slot.tip.showStats = true;
+                slot.tip.stats = item.EffectText();
+            }
         }
     }
 }

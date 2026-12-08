@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,6 +17,7 @@ public class BattleManager : MonoBehaviour
     public BossData defaultBoss;          // ใช้ตอนเปิดซีนนี้ตรงๆ (ไม่ได้มาจากเกมหลัก)
     public string fallbackReturnScene;    // ว่างไว้ = สู้จบแล้วค้างอยู่หน้าเดิม
     public float endDelay = 2f;           // รอกี่วิหลังจบก่อนกลับเกมหลัก
+    public ItemData[] testItems;          // ใส่ไอเทมทดสอบ (ใช้เมื่อกระเป๋าว่าง เช่นเปิดซีนนี้ตรงๆ)
 
     [Header("Player skill values (tune balance here)")]
     public int attackCost = 10; public int attackDmg = 10; public int attackUlti = 15;
@@ -24,6 +26,9 @@ public class BattleManager : MonoBehaviour
     public int ultiDmg = 60;
     public int guardCost = 10;
     [Range(0f, 1f)] public float guardReduction = 0.6f;
+
+    [Header("Items")]
+    public int maxItemUsesPerBattle = 3;  // ใช้ได้กี่ครั้งต่อด่าน
 
     [Header("Boss shared values")]
     public int ultiGainWhenHit = 10;
@@ -35,6 +40,13 @@ public class BattleManager : MonoBehaviour
     BossMove move;       // ท่าที่บอสจะใช้เทิร์นหน้า (intent)
     bool bossCharged;
     bool guarding;
+    int itemUses;
+    Dictionary<ItemData, int> startInventory;
+
+    // บัฟ / เทิร์นพิเศษ
+    int buffHitsLeft;
+    float buffMultiplier = 1f;
+    int extraActions;
 
     void Start()
     {
@@ -46,6 +58,11 @@ public class BattleManager : MonoBehaviour
             return;
         }
         BattleContext.Result = BattleResult.None;
+
+        // กระเป๋าว่าง = ใส่ไอเทมทดสอบให้
+        if (Inventory.TotalCount == 0 && testItems != null)
+            foreach (var it in testItems) Inventory.Add(it);
+        startInventory = Inventory.Snapshot();   // เก็บไว้คืนให้ตอนแพ้แล้วเล่นซ้ำ
 
         boss.Setup(bossData.bossName, bossData.maxHP);
         var sr = boss.GetComponentInChildren<SpriteRenderer>();
@@ -70,30 +87,45 @@ public class BattleManager : MonoBehaviour
         ui.Log("Fight!");
     }
 
+    // ---------- Buff helper ----------
+    // คืนดาเมจหลังคูณบัฟ และใช้บัฟไป 1 ครั้ง
+    int ApplyBuff(int baseDmg, out bool buffed)
+    {
+        buffed = buffHitsLeft > 0;
+        if (!buffed) return baseDmg;
+
+        int dmg = Mathf.RoundToInt(baseDmg * buffMultiplier);
+        buffHitsLeft--;
+        if (buffHitsLeft <= 0) buffMultiplier = 1f;
+        return dmg;
+    }
+
     // ---------- Player buttons ----------
     public void OnAttack()
     {
         if (State != BattleState.PlayerTurn || player.Stamina < attackCost) return;
+        int dmg = ApplyBuff(attackDmg, out bool buffed);
         player.Act(player.animAttack, player.sfxAttack);
         player.UseStamina(attackCost);
         fx.StaminaCost(player, attackCost);
-        boss.TakeDamage(attackDmg);
-        fx.Hit(boss, attackDmg, HitStrength.Light);
+        boss.TakeDamage(dmg);
+        fx.Hit(boss, dmg, HitStrength.Light);
         player.AddUlti(attackUlti);
-        ui.Log($"{player.displayName} used Normal Attack  -{attackDmg} HP");
+        ui.Log($"{player.displayName} used Normal Attack  -{dmg} HP{(buffed ? " (ATK UP!)" : "")}");
         StartCoroutine(EndPlayerTurn());
     }
 
     public void OnHeavy()
     {
         if (State != BattleState.PlayerTurn || player.Stamina < heavyCost) return;
+        int dmg = ApplyBuff(heavyDmg, out bool buffed);
         player.Act(player.animHeavy, player.sfxHeavy);
         player.UseStamina(heavyCost);
         fx.StaminaCost(player, heavyCost);
-        boss.TakeDamage(heavyDmg);
-        fx.Hit(boss, heavyDmg, HitStrength.Heavy);
+        boss.TakeDamage(dmg);
+        fx.Hit(boss, dmg, HitStrength.Heavy);
         player.AddUlti(heavyUlti);
-        ui.Log($"{player.displayName} used Heavy Attack  -{heavyDmg} HP");
+        ui.Log($"{player.displayName} used Heavy Attack  -{dmg} HP{(buffed ? " (ATK UP!)" : "")}");
         StartCoroutine(EndPlayerTurn());
     }
 
@@ -110,11 +142,12 @@ public class BattleManager : MonoBehaviour
     public void OnUlti()
     {
         if (State != BattleState.PlayerTurn || player.Ulti < player.maxUlti) return;
+        int dmg = ApplyBuff(ultiDmg, out bool buffed);
         player.Act(player.animUlti, player.sfxUlti);
         player.ResetUlti();
-        boss.TakeDamage(ultiDmg);
-        fx.Hit(boss, ultiDmg, HitStrength.Ultimate);
-        ui.Log($"{player.displayName} used ULTI!!  -{ultiDmg} HP");
+        boss.TakeDamage(dmg);
+        fx.Hit(boss, dmg, HitStrength.Ultimate);
+        ui.Log($"{player.displayName} used ULTI!!  -{dmg} HP{(buffed ? " (ATK UP!)" : "")}");
         StartCoroutine(EndPlayerTurn());
     }
 
@@ -130,6 +163,94 @@ public class BattleManager : MonoBehaviour
         StartCoroutine(EndPlayerTurn());
     }
 
+    // ---------- Items ----------
+    // ผูกกับ OnClick ของปุ่ม Item
+    public void OnItemButton()
+    {
+        if (State != BattleState.PlayerTurn) return;
+        if (ui.ItemsOpen) { ui.HideItems(); return; }
+        ui.ShowItems(Inventory.All(), OnUseItem);
+    }
+
+    bool CanUseItem(ItemData item, out string reason)
+    {
+        reason = "";
+        switch (item.effect)
+        {
+            case ItemEffect.HealHP:
+                if (player.HP >= player.maxHP) { reason = "HP is already full!"; return false; }
+                break;
+            case ItemEffect.RestoreStamina:
+                if (player.Stamina >= player.maxStamina) { reason = "Stamina is already full!"; return false; }
+                break;
+            case ItemEffect.FillUlti:
+                if (player.Ulti >= player.maxUlti) { reason = "ULTI is already full!"; return false; }
+                break;
+            case ItemEffect.DamageBuff:
+                if (buffHitsLeft > 0) { reason = "ATK UP is already active!"; return false; }
+                break;
+            case ItemEffect.ExtraTurn:
+                if (extraActions > 0) { reason = "Extra turn is already active!"; return false; }
+                break;
+        }
+        return true;   // ใช้ไม่ได้เฉพาะกรณีไม่มีประโยชน์ (กันเสียของ/เสียเทิร์นฟรี)
+    }
+
+    void OnUseItem(ItemData item)
+    {
+        if (State != BattleState.PlayerTurn || item == null) return;
+        if (itemUses >= maxItemUsesPerBattle) return;
+        if (!CanUseItem(item, out string reason)) { ui.Log(reason); return; }
+        if (!Inventory.Remove(item)) return;
+
+        itemUses++;
+        ui.HideItems();
+        player.PlaySfx(item.sfx != null ? item.sfx : player.sfxRestore);
+
+        bool endsTurn = true;
+
+        switch (item.effect)
+        {
+            case ItemEffect.HealHP:
+                player.Act(player.animRestore, null);
+                player.SetHP(player.HP + item.amount);
+                fx.Popup(player, $"+{item.amount} HP", new Color(0.35f, 1f, 0.45f));
+                break;
+            case ItemEffect.RestoreStamina:
+                player.Act(player.animRestore, null);
+                player.AddStamina(item.amount);
+                fx.Popup(player, $"+{item.amount} STM", new Color(1f, 0.85f, 0.2f));
+                break;
+            case ItemEffect.FillUlti:
+                player.Act(player.animRestore, null);
+                player.AddUlti(item.amount);
+                fx.Popup(player, $"+{item.amount} ULTI", new Color(0.8f, 0.5f, 1f));
+                break;
+            case ItemEffect.DamageBoss:
+                player.Act(player.animAttack, null);
+                boss.TakeDamage(item.amount);
+                fx.Hit(boss, item.amount, HitStrength.Heavy);
+                break;
+            case ItemEffect.DamageBuff:
+                player.Act(player.animRestore, null);
+                buffMultiplier = 1f + item.amount / 100f;
+                buffHitsLeft = Mathf.Max(1, item.duration);
+                fx.Popup(player, $"ATK +{item.amount}%", new Color(1f, 0.5f, 0.2f));
+                break;
+            case ItemEffect.ExtraTurn:
+                player.Act(player.animRestore, null);
+                extraActions += 1;
+                endsTurn = false;                     // ไม่เสียเทิร์น: เลือกสกิลต่อได้เลย
+                fx.Popup(player, "EXTRA TURN!", new Color(0.4f, 1f, 1f));
+                break;
+        }
+
+        ui.Log($"{player.displayName} used {item.itemName}  ({item.EffectText()})");
+
+        if (endsTurn) StartCoroutine(EndPlayerTurn());
+        else RefreshUI();
+    }
+
     // ---------- Turn flow ----------
     IEnumerator EndPlayerTurn()
     {
@@ -138,6 +259,16 @@ public class BattleManager : MonoBehaviour
         yield return new WaitForSeconds(0.9f);
 
         if (boss.IsDead) { Finish(BattleState.Won); yield break; }
+
+        // มีเทิร์นพิเศษ: ข้ามการตอบโต้ของบอส ให้ผู้เล่นลงมืออีกครั้ง
+        if (extraActions > 0)
+        {
+            extraActions--;
+            State = BattleState.PlayerTurn;
+            ui.Log("Extra turn! Act again!");
+            RefreshUI();
+            yield break;
+        }
 
         DoBossAction();
         RefreshUI();
@@ -212,12 +343,13 @@ public class BattleManager : MonoBehaviour
 
         if (State == BattleState.Lost)
         {
-            // แพ้ = เล่นใหม่ (โหลดซีนต่อสู้เดิม ใช้บอสกับเลือดเริ่มต้นเดิมจาก BattleContext)
+            // แพ้ = เล่นใหม่ และคืนไอเทมให้เท่าก่อนเริ่มสู้
+            Inventory.Restore(startInventory);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             yield break;
         }
 
-        // ชนะ = ไปต่อ (กลับซีนเกมหลัก)
+        // ชนะ = ไปต่อ (กลับซีนเกมหลัก) ไอเทมที่ใช้ไปแล้วหายถาวร
         string scene = !string.IsNullOrEmpty(BattleContext.ReturnScene) ? BattleContext.ReturnScene : fallbackReturnScene;
         if (!string.IsNullOrEmpty(scene)) SceneManager.LoadScene(scene);
     }
@@ -231,6 +363,16 @@ public class BattleManager : MonoBehaviour
         return $"NEXT: {move.moveName} {dmg} dmg";
     }
 
+    string StatusText()
+    {
+        string s = "";
+        if (buffHitsLeft > 0)
+            s += $"ATK UP +{Mathf.RoundToInt((buffMultiplier - 1f) * 100f)}% ({buffHitsLeft})";
+        if (extraActions > 0)
+            s += (s.Length > 0 ? "   " : "") + "EXTRA TURN";
+        return s;
+    }
+
     void RefreshUI()
     {
         bool myTurn = State == BattleState.PlayerTurn;
@@ -241,5 +383,9 @@ public class BattleManager : MonoBehaviour
             myTurn,
             myTurn && player.Ulti >= player.maxUlti,
             myTurn && player.Stamina >= guardCost);
+
+        ui.SetItemButton(myTurn && Inventory.TotalCount > 0 && itemUses < maxItemUsesPerBattle);
+        ui.SetStatus(StatusText());
+        if (!myTurn) ui.HideItems();
     }
 }

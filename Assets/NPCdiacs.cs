@@ -15,6 +15,13 @@ public class NPCdiacs : MonoBehaviour, IInteractable
 
     public Collider2D npcClickCollider;
 
+    [Header("Reward (ว่าง = ไม่ให้ของ)")]
+    public ItemData giveItem;
+    public int giveAmount = 1;
+    public string giveId;   // ไม่ซ้ำกับ NPC คนอื่น เช่น "npc_auntie_m150" (ว่าง = ใช้ชื่อ object แทน)
+    [Tooltip("0 = ให้ตอนบทสนทนาจบ | 1,2,3... = ให้ตอนประโยคที่ N ขึ้นจอ (นับจาก 1)")]
+    public int giveAtLine = 0;
+
     private int dialogueIndex;
 
     private bool isTyping;
@@ -24,8 +31,7 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     private Coroutine typingCoroutine;
     private Coroutine autoProgressCoroutine;
 
-    
-    public bool HasFinishedDialogue { get; private set; }   // เพิ่มบรรทัดนี้
+    public bool HasFinishedDialogue { get; private set; }
 
     // ตรวจสอบว่าสามารถเริ่มบทสนทนาได้หรือไม่
     public bool CanInteract()
@@ -147,6 +153,10 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     {
         isTyping = true;
 
+        // ให้ของตอนประโยคที่กำหนดขึ้นจอ
+        if (giveAtLine > 0 && dialogueIndex == giveAtLine - 1)
+            GiveReward();
+
         dialogueText.SetText("");
 
         string currentLine =
@@ -219,13 +229,36 @@ public class NPCdiacs : MonoBehaviour, IInteractable
         isTyping = false;
     }
 
+    // ให้ไอเทมผู้เล่น (ให้ได้ครั้งเดียวต่อ giveId)
+    void GiveReward()
+    {
+        if (giveItem == null) return;
+
+        string id = "npcgive_" + (string.IsNullOrEmpty(giveId) ? gameObject.name : giveId);
+        if (Inventory.HasCollected(id)) return;   // เคยให้แล้ว ไม่ให้ซ้ำ
+
+        Inventory.Add(giveItem, Mathf.Max(1, giveAmount));
+        Inventory.MarkCollected(id);
+
+        // เมื่อทำ ItemToast แล้ว ให้เพิ่มบรรทัดนี้:
+        ItemToast.Show(giveItem, Mathf.Max(1, giveAmount));
+
+        Debug.Log($"{name} gave {giveItem.itemName} x{giveAmount}");
+    }
+
     // จบบทสนทนา
     public void EndDialogue()
     {
         StopAllDialogueCoroutines();
 
         isDialogueActive = false;
-        HasFinishedDialogue = true;   // เพิ่มบรรทัดนี้
+        HasFinishedDialogue = true;
+
+        // ให้ตอนจบ เฉพาะกรณีตั้งเป็น 0 หรือเลขเกินจำนวนประโยค (กันตั้งผิดแล้วไม่ได้ของเลย)
+        int lineCount = (dialogueData != null && dialogueData.dialogueLines != null)
+            ? dialogueData.dialogueLines.Length : 0;
+        if (giveAtLine <= 0 || giveAtLine > lineCount)
+            GiveReward();
 
         dialogueText.SetText("");
 

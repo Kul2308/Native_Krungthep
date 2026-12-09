@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Nam Som
   description: 
-  icon: {fileID: 1609847778630950885, guid: c3e26ab9a64abee4383cf8fc3a6c8b72, type: 3}
+  icon: {fileID: -3035771194121673160, guid: c3e26ab9a64abee4383cf8fc3a6c8b72, type: 3}
   effect: 1
-  amount: 40
+  amount: 50
   duration: 2
   sfx: {fileID: 0}

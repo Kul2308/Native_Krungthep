@@ -224,7 +224,7 @@ public class BattleUI : MonoBehaviour
                 slot.tip.description = item.description;
                 slot.tip.skillType = SkillType.Custom;
                 slot.tip.customTypeLabel = "ITEM";
-                slot.tip.customTypeColor = new Color(1f, 0.85f, 0.3f);
+                slot.tip.customTypeColor = new Color(0.4f, 0.8f, 1f);
                 slot.tip.showStats = true;
                 slot.tip.stats = item.EffectText();
             }

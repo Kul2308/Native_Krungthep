@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f27f75250635fc343ac28b3ce3564668, type: 3}
+  m_Name: Water
+  m_EditorClassIdentifier: 
+  itemName: Waterbottle
+  description: 
+  icon: {fileID: 7268507127421039959, guid: b85e957cb839f4742a3a933d4e43eafc, type: 3}
+  effect: 1
+  amount: 30
+  duration: 2
+  sfx: {fileID: 0}

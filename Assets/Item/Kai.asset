@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Kai Tod
   description: 
-  icon: {fileID: 7639862902241407045, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
+  icon: {fileID: 111594563999978896, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   effect: 0
   amount: 30
   duration: 2

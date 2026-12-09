@@ -50,5 +50,8 @@ TagManager:
   - name: item
     uniqueID: 374410001
     locked: 0
+  - name: s
+    uniqueID: 4254085693
+    locked: 0
   m_RenderingLayers:
   - Default

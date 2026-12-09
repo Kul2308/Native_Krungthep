@@ -251,9 +251,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1879942996497565680, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -401,9 +401,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 214875012525604751, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -2092,9 +2092,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 2479223940775774734, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -2554,11 +2554,11 @@ MonoBehaviour:
   skillType: 1
   customTypeLabel: SPECIAL
   customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
+  nameSize: 40
+  typeSize: 30
   typeGap: 12
-  statsSize: 20
-  descSize: 20
+  statsSize: 40
+  descSize: 30
   nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   delay: 0.3
   autoName: 
@@ -2701,11 +2701,27 @@ MonoBehaviour:
   - button: {fileID: 1002065739}
     icon: {fileID: 2058792263}
     countText: {fileID: 1173884755}
-    tip: {fileID: 0}
-  - button: {fileID: 0}
-    icon: {fileID: 0}
-    countText: {fileID: 0}
-    tip: {fileID: 0}
+    tip: {fileID: 1002065742}
+  - button: {fileID: 2027892362}
+    icon: {fileID: 630561946}
+    countText: {fileID: 1551060913}
+    tip: {fileID: 2027892361}
+  - button: {fileID: 854186089}
+    icon: {fileID: 69782833}
+    countText: {fileID: 1755867972}
+    tip: {fileID: 854186088}
+  - button: {fileID: 1959160823}
+    icon: {fileID: 1006005913}
+    countText: {fileID: 839795759}
+    tip: {fileID: 1959160822}
+  - button: {fileID: 1505973553}
+    icon: {fileID: 815341775}
+    countText: {fileID: 1922744902}
+    tip: {fileID: 1505973552}
+  - button: {fileID: 739630333}
+    icon: {fileID: 45996580}
+    countText: {fileID: 1110643974}
+    tip: {fileID: 739630332}
   statusText: {fileID: 2077617147}
   pixelFont: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   barFontSize: 30
@@ -2857,9 +2873,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -9082688454990596409, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -3232,8 +3248,8 @@ MonoBehaviour:
   skillType: 1
   customTypeLabel: SPECIAL
   customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
+  nameSize: 40
+  typeSize: 30
   typeGap: 12
   statsSize: 20
   descSize: 20
@@ -3616,7 +3632,7 @@ GameObject:
   - component: {fileID: 1002065741}
   - component: {fileID: 1002065740}
   - component: {fileID: 1002065739}
-  - component: {fileID: 1002065738}
+  - component: {fileID: 1002065742}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -3645,33 +3661,6 @@ RectTransform:
   m_AnchoredPosition: {x: -234.48401, y: 104.61597}
   m_SizeDelta: {x: 199.7954, y: 260.9505}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1002065738
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1002065736}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c46a6cc88fd6fcc4a9584ccdaa53ba98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  skillName: 
-  description: 
-  showStats: 1
-  skillType: 3
-  customTypeLabel: SPECIAL
-  customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
-  typeGap: 12
-  statsSize: 20
-  descSize: 20
-  nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
-  delay: 0.3
-  autoName: 
-  stats: 
 --- !u!114 &1002065739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3736,7 +3725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3754,6 +3743,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1002065736}
   m_CullTransparentMesh: 1
+--- !u!114 &1002065742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002065736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c46a6cc88fd6fcc4a9584ccdaa53ba98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skillName: 
+  description: 
+  showStats: 1
+  skillType: 1
+  customTypeLabel: SPECIAL
+  customTypeColor: {r: 1, g: 1, b: 1, a: 1}
+  nameSize: 40
+  typeSize: 30
+  typeGap: 12
+  statsSize: 40
+  descSize: 30
+  nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  delay: 0.3
+  autoName: 
+  stats: 
 --- !u!1 &1006005911
 GameObject:
   m_ObjectHideFlags: 0
@@ -3811,9 +3827,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -8656237222199637057, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -4537,7 +4553,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1203380548}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e9e60298b799d7449f9326e5340e10e, type: 3}
   m_Name: 
@@ -4926,10 +4942,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1002065737}
-  - {fileID: 1959160821}
   - {fileID: 2027892360}
-  - {fileID: 1505973551}
   - {fileID: 854186087}
+  - {fileID: 1959160821}
+  - {fileID: 1505973551}
   - {fileID: 739630331}
   m_Father: {fileID: 771703682}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5172,11 +5188,11 @@ MonoBehaviour:
   skillType: 1
   customTypeLabel: SPECIAL
   customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
+  nameSize: 40
+  typeSize: 30
   typeGap: 12
-  statsSize: 20
-  descSize: 20
+  statsSize: 40
+  descSize: 30
   nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   delay: 0.3
   autoName: 
@@ -7018,11 +7034,11 @@ MonoBehaviour:
   skillType: 1
   customTypeLabel: SPECIAL
   customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
+  nameSize: 40
+  typeSize: 30
   typeGap: 12
-  statsSize: 20
-  descSize: 20
+  statsSize: 40
+  descSize: 30
   nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   delay: 0.3
   autoName: 
@@ -7540,11 +7556,11 @@ MonoBehaviour:
   skillType: 1
   customTypeLabel: SPECIAL
   customTypeColor: {r: 1, g: 1, b: 1, a: 1}
-  nameSize: 28
-  typeSize: 18
+  nameSize: 40
+  typeSize: 30
   typeGap: 12
-  statsSize: 20
-  descSize: 20
+  statsSize: 40
+  descSize: 30
   nameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   delay: 0.3
   autoName: 
@@ -7753,7 +7769,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 0}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

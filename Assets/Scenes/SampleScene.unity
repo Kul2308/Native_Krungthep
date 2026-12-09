@@ -1255,17 +1255,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   overlay: {fileID: 312195410}
+  targetAlpha: 0.7
+  fadeDuration: 0.4
+  startDelay: 1.5
   waterMachineCollider: {fileID: 1225092635}
+  waterMachineSprite: {fileID: 1225092633}
   waterBottle: {fileID: 785266206}
   waterBottleCollider: {fileID: 785266208}
   dropStart: {fileID: 1599825156}
   dropEnd: {fileID: 2056715198}
-  targetAlpha: 0.7
-  fadeDuration: 0.4
   dropDuration: 0.5
   popupText: {fileID: 2066844822}
   popupDuration: 1.5
   popupRise: 40
+  npcSprite: {fileID: 73376702}
+  npcCollider: {fileID: 73376704}
+  dimmedOrder: 5
+  highlightedOrder: 20
   onCollected:
     m_PersistentCalls:
       m_Calls:
@@ -1281,6 +1287,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onNpcHighlighted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &319296813
 GameObject:
   m_ObjectHideFlags: 0
@@ -6791,7 +6800,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 5
   m_Sprite: {fileID: -2460840970471429640, guid: 9247a7752d0ecae4e8f2d0f331f6151f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9577,7 +9586,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8ace35db5209b042b2e3c8973294e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nextSceneName: Level1
+  nextSceneName: TutorialChaseScene
 --- !u!212 &1621816566
 SpriteRenderer:
   m_ObjectHideFlags: 0

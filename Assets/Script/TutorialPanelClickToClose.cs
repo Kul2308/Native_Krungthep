@@ -1,9 +1,12 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class TutorialPanelClickToClose : MonoBehaviour
 {
+    private const string TutorialKey = "WaterMachineTutorialCompleted";
+
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private RectTransform panel;
     [SerializeField] private float startDelay = 1.5f;
@@ -12,7 +15,6 @@ public class TutorialPanelClickToClose : MonoBehaviour
 
     public static int ClosedFrame = -1;
 
-    // True on the frame the panel was closed, so other scripts can ignore that click
     public static bool BlocksPointerInputThisFrame
     {
         get { return Time.frameCount == ClosedFrame; }
@@ -23,7 +25,13 @@ public class TutorialPanelClickToClose : MonoBehaviour
 
     private void Awake()
     {
-        // Hidden until the delay is over
+        // Check whether tutorial was already completed
+        if (PlayerPrefs.GetInt(TutorialKey, 0) == 1)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
         canvasGroup.alpha = 0f;
         canvasGroup.blocksRaycasts = false;
     }
@@ -36,19 +44,28 @@ public class TutorialPanelClickToClose : MonoBehaviour
     private IEnumerator ShowRoutine()
     {
         yield return new WaitForSecondsRealtime(startDelay);
+
+        if (PlayerPrefs.GetInt(TutorialKey, 0) == 1)
+            yield break;
+
         yield return Fade(0f, 1f);
+
         canClose = true;
+        canvasGroup.blocksRaycasts = true;
     }
 
     private void Update()
     {
-        if (!canClose || closing) return;
+        if (!canClose || closing)
+            return;
 
         var kb = Keyboard.current;
         var mouse = Mouse.current;
 
-        // A or D closes it (input is NOT consumed, player still moves)
-        if (kb != null && (kb.aKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame))
+        // A or D closes the tutorial panel
+        if (kb != null &&
+            (kb.aKey.wasPressedThisFrame ||
+             kb.dKey.wasPressedThisFrame))
         {
             Close();
             return;
@@ -58,35 +75,52 @@ public class TutorialPanelClickToClose : MonoBehaviour
         if (mouse != null && mouse.leftButton.wasPressedThisFrame)
         {
             Vector2 pos = mouse.position.ReadValue();
-            if (!RectTransformUtility.RectangleContainsScreenPoint(panel, pos, null))
+
+            if (!RectTransformUtility.RectangleContainsScreenPoint(
+                panel, pos, null))
+            {
                 Close();
+            }
         }
     }
 
     private void Close()
     {
+        if (closing) return;
+
         closing = true;
         ClosedFrame = Time.frameCount;
+
         StartCoroutine(FadeAndDisable());
-        if (PlayerStats.Instance != null) PlayerStats.Instance.StartDraining();
+
+        if (PlayerStats.Instance != null)
+            PlayerStats.Instance.StartDraining();
+
+        if (spotlight != null)
+            spotlight.Show();
     }
 
     private IEnumerator FadeAndDisable()
     {
         yield return Fade(canvasGroup.alpha, 0f);
-        if (spotlight != null) spotlight.Show();
+
         gameObject.SetActive(false);
     }
 
     private IEnumerator Fade(float from, float to)
     {
         float t = 0f;
+
         while (t < fadeDuration)
         {
-            t += Time.unscaledDeltaTime; // works even if Time.timeScale = 0
-            canvasGroup.alpha = Mathf.Lerp(from, to, t / fadeDuration);
+            t += Time.unscaledDeltaTime;
+
+            canvasGroup.alpha =
+                Mathf.Lerp(from, to, t / fadeDuration);
+
             yield return null;
         }
+
         canvasGroup.alpha = to;
     }
 }

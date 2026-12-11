@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f27f75250635fc343ac28b3ce3564668, type: 3}
-  m_Name: Kai
+  m_Name: MRTcard
   m_EditorClassIdentifier: 
-  itemName: Kai Tod
+  itemName: MRT Card
   description: 
-  icon: {fileID: 111594563999978896, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
-  effect: 0
+  icon: {fileID: -1985971819498561851, guid: 3af0f542011198f4580b6e767a202260, type: 3}
+  effect: 6
   amount: 30
   duration: 2
+  usableInBattle: 1
+  maxStack: 9
   sfx: {fileID: 0}
+  pickupSfx: {fileID: 0}

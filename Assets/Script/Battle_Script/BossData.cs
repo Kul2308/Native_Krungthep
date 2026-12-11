@@ -25,4 +25,8 @@ public class BossData : ScriptableObject
     public Sprite sprite;                                  // ว่างไว้ = ใช้ sprite เดิมในซีน
     public RuntimeAnimatorController animatorController;   // ว่างไว้ = ใช้ Animator เดิมของบอส
     public List<BossMove> moves = new List<BossMove>();
+
+    [Header("Reward (ว่าง = ไม่ให้ของ)")]
+    public ItemData rewardItem;
+    public int rewardAmount = 1;
 }

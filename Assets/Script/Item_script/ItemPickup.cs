@@ -13,9 +13,16 @@ public class ItemPickup : MonoBehaviour
 
     public void Collect()
     {
-        Inventory.Add(item, amount);
+        int added = Inventory.Add(item, amount);
+        if (added <= 0)
+        {
+            // กระเป๋าเต็มชนิดนี้: ของยังอยู่ที่เดิม
+            ItemToast.Show("Can't carry any more " + item.itemName, item.icon);
+            return;
+        }
+
         Inventory.MarkCollected(uniqueId);
-        ItemToast.Show(item, amount);
+        ItemToast.Show(item, added);
         Destroy(gameObject);
     }
 

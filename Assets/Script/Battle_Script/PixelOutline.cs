@@ -45,10 +45,23 @@ public class PixelOutline : MonoBehaviour
             t.fontSize = main.fontSize;
             t.fontStyle = main.fontStyle;
             t.alignment = main.alignment;
-            t.enableAutoSizing = false;
-            t.enableWordWrapping = false;
-            t.overflowMode = TextOverflowModes.Overflow;
-            t.richText = false;
+            t.richText = main.richText;
+
+            // ก๊อปการจัดข้อความจากตัวหลัก ให้ตัดบรรทัดตรงกันเป๊ะ
+            t.enableWordWrapping = main.enableWordWrapping;
+            t.overflowMode = main.overflowMode;
+            t.lineSpacing = main.lineSpacing;
+            t.paragraphSpacing = main.paragraphSpacing;
+            t.characterSpacing = main.characterSpacing;
+            t.wordSpacing = main.wordSpacing;
+            t.margin = main.margin;
+            t.enableAutoSizing = main.enableAutoSizing;
+            if (main.enableAutoSizing)
+            {
+                t.fontSizeMin = main.fontSizeMin;
+                t.fontSizeMax = main.fontSizeMax;
+            }
+
             t.color = color;
             t.raycastTarget = false;
             t.text = main.text;

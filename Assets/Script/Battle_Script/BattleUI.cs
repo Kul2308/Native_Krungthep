@@ -4,15 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-[Serializable]
-public class ItemSlotUI
-{
-    public Button button;
-    public Image icon;
-    public TMP_Text countText;
-    public SkillTooltipTrigger tip;   // ว่างได้ (ไม่มี tooltip)
-}
-
 public class BattleUI : MonoBehaviour
 {
     [Header("Player bars (bottom left)")]
@@ -41,10 +32,10 @@ public class BattleUI : MonoBehaviour
     [Header("Items")]
     public Button itemButton;           // ปุ่ม Item (OnClick -> BattleManager.OnItemButton)
     public GameObject itemPanel;        // แผงรายการ (ปิดไว้ตอนเริ่ม)
-    public ItemSlotUI[] itemSlots;      // ช่องไอเทม 3-4 ช่อง
+    public ItemGrid itemGrid;           // ItemGrid ที่ติดบนแผงนี้
 
     [Header("Status (ATK UP / EXTRA TURN)")]
-    public TMP_Text statusText;     // ว่างได้ ถ้าไม่ใช้
+    public TMP_Text statusText;         // ว่างได้
 
     [Header("Font")]
     public TMP_FontAsset pixelFont;     // ว่างไว้ = ใช้ฟอนต์เดิม
@@ -71,8 +62,7 @@ public class BattleUI : MonoBehaviour
             if (bossName) bossName.font = pixelFont;
             if (intentText) intentText.font = pixelFont;
             if (resultText) resultText.font = pixelFont;
-            foreach (var s in itemSlots)
-                if (s != null && s.countText != null) s.countText.font = pixelFont;
+            if (statusText) statusText.font = pixelFont;
         }
 
         if (itemPanel) itemPanel.SetActive(false);
@@ -139,10 +129,10 @@ public class BattleUI : MonoBehaviour
         playerUlti.maxValue = player.maxUlti; playerUlti.value = player.Ulti;
         bossHP.maxValue = boss.maxHP; bossHP.value = boss.HP;
 
-        hpLabel.text = $"HP {player.HP} / {player.maxHP}";
-        stmLabel.text = $"STM {player.Stamina} / {player.maxStamina}";
-        ultiLabel.text = player.Ulti >= player.maxUlti ? "ULTIMATE READY!" : $"ULTIMATE {player.Ulti} / {player.maxUlti}";
-        bossHpLabel.text = $"{boss.HP} / {boss.maxHP}";
+        hpLabel.text = $"HP {player.HP}/{player.maxHP}";
+        stmLabel.text = $"STM {player.Stamina}/{player.maxStamina}";
+        ultiLabel.text = player.Ulti >= player.maxUlti ? "ULTI READY!" : $"ULTI {player.Ulti}/{player.maxUlti}";
+        bossHpLabel.text = $"{boss.HP}/{boss.maxHP}";
 
         bossName.text = boss.displayName;
         intentText.text = intent;
@@ -196,38 +186,9 @@ public class BattleUI : MonoBehaviour
     {
         if (itemPanel == null) return;
         itemPanel.SetActive(true);
+        if (itemGrid == null) return;
 
-        for (int i = 0; i < itemSlots.Length; i++)
-        {
-            var slot = itemSlots[i];
-            if (slot == null || slot.button == null) continue;
-
-            if (i >= list.Count)
-            {
-                slot.button.gameObject.SetActive(false);
-                continue;
-            }
-
-            ItemData item = list[i].Key;
-            int count = list[i].Value;
-
-            slot.button.gameObject.SetActive(true);
-            if (slot.icon != null) { slot.icon.sprite = item.icon; slot.icon.enabled = item.icon != null; }
-            if (slot.countText != null) slot.countText.text = "x" + count;
-
-            slot.button.onClick.RemoveAllListeners();
-            slot.button.onClick.AddListener(() => onPick(item));
-
-            if (slot.tip != null)
-            {
-                slot.tip.skillName = item.itemName;
-                slot.tip.description = item.description;
-                slot.tip.skillType = SkillType.Custom;
-                slot.tip.customTypeLabel = "ITEM";
-                slot.tip.customTypeColor = new Color(0.4f, 0.8f, 1f);
-                slot.tip.showStats = true;
-                slot.tip.stats = item.EffectText();
-            }
-        }
+        if (pixelFont != null) itemGrid.pixelFont = pixelFont;
+        itemGrid.Show(list, onPick);
     }
 }

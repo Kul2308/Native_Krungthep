@@ -169,7 +169,7 @@ public class BattleManager : MonoBehaviour
     {
         if (State != BattleState.PlayerTurn) return;
         if (ui.ItemsOpen) { ui.HideItems(); return; }
-        ui.ShowItems(Inventory.All(), OnUseItem);
+        ui.ShowItems(Inventory.All(true), OnUseItem);
     }
 
     bool CanUseItem(ItemData item, out string reason)
@@ -200,6 +200,7 @@ public class BattleManager : MonoBehaviour
     {
         if (State != BattleState.PlayerTurn || item == null) return;
         if (itemUses >= maxItemUsesPerBattle) return;
+        if (!item.CanUseInBattle) { ui.Log("Can't use this in battle!"); return; }
         if (!CanUseItem(item, out string reason)) { ui.Log(reason); return; }
         if (!Inventory.Remove(item)) return;
 
@@ -334,7 +335,23 @@ public class BattleManager : MonoBehaviour
         BattleContext.Result = result == BattleState.Won ? BattleResult.Won : BattleResult.Lost;
         BattleContext.PlayerHPLeft = player.HP;
         RefreshUI();
+
+        if (result == BattleState.Won) GiveBossReward();
         StartCoroutine(ReturnToMain());
+    }
+
+    void GiveBossReward()
+    {
+        if (bossData == null || bossData.rewardItem == null) return;
+
+        string id = "bossreward_" + bossData.name;
+        if (Inventory.HasCollected(id)) return;   // เคยได้ไปแล้ว ไม่ให้ซ้ำ
+
+        int added = Inventory.Add(bossData.rewardItem, Mathf.Max(1, bossData.rewardAmount));
+        if (added <= 0) { ui.Log("YOU WIN!\nBag is full - no reward"); return; }
+
+        Inventory.MarkCollected(id);
+        ui.Log($"YOU WIN!\nGot {bossData.rewardItem.itemName} x{added}");
     }
 
     IEnumerator ReturnToMain()
@@ -384,7 +401,7 @@ public class BattleManager : MonoBehaviour
             myTurn && player.Ulti >= player.maxUlti,
             myTurn && player.Stamina >= guardCost);
 
-        ui.SetItemButton(myTurn && Inventory.TotalCount > 0 && itemUses < maxItemUsesPerBattle);
+        ui.SetItemButton(myTurn && Inventory.UsableCount > 0 && itemUses < maxItemUsesPerBattle);
         ui.SetStatus(StatusText());
         if (!myTurn) ui.HideItems();
     }

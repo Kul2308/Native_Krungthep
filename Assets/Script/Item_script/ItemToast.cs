@@ -30,7 +30,7 @@ public class ItemToast : MonoBehaviour
     public Color outlineColor = Color.black;
     public float outlineSize = 3f;      // 0 = ไม่มีขอบ
 
-    struct Entry { public string text; public Sprite icon; }
+    struct Entry { public string text; public Sprite icon; public AudioClip sfx; }
     readonly Queue<Entry> queue = new Queue<Entry>();
     Vector2 restPos;
     bool running;
@@ -66,21 +66,20 @@ public class ItemToast : MonoBehaviour
         if (item == null) return;
         string text = $"Got {item.itemName} x{amount}";
 
-        // บรรทัดผลของไอเทม (ลบ 2 บรรทัดนี้ได้ ถ้าไม่เอา)
-        //string fx = item.EffectText();
-        //if (!string.IsNullOrEmpty(fx)) text += $"\n<size=70%>{fx}</size>";
+        string fx = item.EffectText();
+        if (!string.IsNullOrEmpty(fx)) text += $"\n<size=70%>{fx}</size>";
 
-        Show(text, item.icon);
+        Show(text, item.icon, item.pickupSfx);
     }
 
-    public static void Show(string text, Sprite icon = null)
+    public static void Show(string text, Sprite icon = null, AudioClip sfx = null)
     {
         if (Instance == null)
         {
             Debug.LogWarning("ItemToast: no ItemToast in this scene.");
             return;
         }
-        Instance.queue.Enqueue(new Entry { text = text, icon = icon });
+        Instance.queue.Enqueue(new Entry { text = text, icon = icon, sfx = sfx });
         if (!Instance.running) Instance.StartCoroutine(Instance.Run());
     }
 
@@ -99,7 +98,8 @@ public class ItemToast : MonoBehaviour
             }
 
             panel.gameObject.SetActive(true);
-            if (pickupSfx != null) audioSource.PlayOneShot(pickupSfx, sfxVolume);
+            AudioClip clip = e.sfx != null ? e.sfx : pickupSfx;   // เสียงของไอเทมก่อน ไม่มีค่อยใช้เสียงกลาง
+            if (clip != null) audioSource.PlayOneShot(clip, sfxVolume);
 
             Vector2 from = restPos + Vector2.down * slideDistance;
 

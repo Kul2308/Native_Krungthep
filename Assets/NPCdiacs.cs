@@ -237,13 +237,15 @@ public class NPCdiacs : MonoBehaviour, IInteractable
         string id = "npcgive_" + (string.IsNullOrEmpty(giveId) ? gameObject.name : giveId);
         if (Inventory.HasCollected(id)) return;   // เคยให้แล้ว ไม่ให้ซ้ำ
 
-        Inventory.Add(giveItem, Mathf.Max(1, giveAmount));
+        int added = Inventory.Add(giveItem, Mathf.Max(1, giveAmount));
+        if (added <= 0)
+        {
+            ItemToast.Show("Can't carry any more " + giveItem.itemName, giveItem.icon);
+            return;                                // กระเป๋าเต็ม: ยังไม่นับว่าให้แล้ว
+        }
+
         Inventory.MarkCollected(id);
-
-        // เมื่อทำ ItemToast แล้ว ให้เพิ่มบรรทัดนี้:
-        ItemToast.Show(giveItem, Mathf.Max(1, giveAmount));
-
-        Debug.Log($"{name} gave {giveItem.itemName} x{giveAmount}");
+        ItemToast.Show(giveItem, added);
     }
 
     // จบบทสนทนา

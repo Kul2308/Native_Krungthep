@@ -72,7 +72,13 @@ public class BattleManager : MonoBehaviour
         if (bossData.animatorController != null && boss.animator != null)
             boss.animator.runtimeAnimatorController = bossData.animatorController;
 
-        if (BattleContext.PlayerStartHP >= 0) player.SetHP(BattleContext.PlayerStartHP);
+        if (BattleContext.PlayerStartHP >= 0) {
+            player.SetHP(BattleContext.PlayerStartHP);
+        }
+        else if (ChaseGameManager.StartingHpMultiplier < 1.0f) {
+            int startHP = Mathf.Max(1, Mathf.RoundToInt(player.maxHP * ChaseGameManager.StartingHpMultiplier));
+            player.SetHP(startHP);
+        }
 
         ui.SetSkillLabels(
             $"Normal Attack\nDMG {attackDmg} | STM -{attackCost}",

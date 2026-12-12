@@ -44,7 +44,6 @@ public class Obstacle : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            // เช็กว่าตัวลุงกำลังกะพริบอมตะอยู่หรือไม่ ถ้าใช่ให้วิ่งทะลุผ่านไปเลย
             LungZingChasePhase player = other.GetComponent<LungZingChasePhase>();
             if (player != null)
             {
@@ -55,9 +54,11 @@ public class Obstacle : MonoBehaviour
             hasBeenHit = true;
             if (col != null) col.enabled = false;
 
-            Debug.Log("ชนสิ่งกีดขวาง: " + gameObject.name);
-
-            // TODO: เพิ่มโค้ดนับจำนวนครั้งที่ชน (ครบ 3 ครั้ง) และลดเลือดตรงนี้ทีหลัง
+            // แจ้งตัวจัดการเกมให้นับจำนวนครั้งที่ชนและคำนวณเลือดที่เหลือ
+            if (ChaseGameManager.Instance != null)
+            {
+                ChaseGameManager.Instance.RegisterObstacleHit();
+            }
 
             Destroy(gameObject, 1.5f);
         }

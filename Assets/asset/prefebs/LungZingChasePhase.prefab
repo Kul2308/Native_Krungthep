@@ -82,8 +82,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9874c81f443bb478baf55a017714f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 7
-  jumpForce: 11
+  runSpeed: 9
+  jumpForce: 10
+  jumpCutMultiplier: 0.5
+  fastFallSpeed: 22
+  fallGravityMultiplier: 2.2
   groundCheck: {fileID: 6280753711460200631}
   groundCheckRadius: 0.2
   groundLayer:

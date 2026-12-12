@@ -11,7 +11,10 @@ public class ButtonClickSound : MonoBehaviour
     {
         GetComponent<Button>().onClick.AddListener(() =>
         {
-            if (source != null && clip != null) source.PlayOneShot(clip);
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayClick();
+            else if (source != null && clip != null)
+                source.PlayOneShot(clip);
         });
     }
 }

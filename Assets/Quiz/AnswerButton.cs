@@ -19,6 +19,10 @@ public class AnswerButton : MonoBehaviour,
     {
         if (buttonImage == null)
             buttonImage = GetComponent<Image>();
+
+        Button button = GetComponent<Button>();
+        if (button != null)
+            button.transition = Selectable.Transition.None;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -48,6 +52,10 @@ public class AnswerButton : MonoBehaviour,
     public void ResetButton()
     {
         feedbackShown = false;
-        buttonImage.sprite = normalSprite;
+        if (buttonImage != null)
+        {
+            buttonImage.sprite = normalSprite;
+            buttonImage.color = Color.white;
+        }
     }
 }

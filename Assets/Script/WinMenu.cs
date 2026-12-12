@@ -37,7 +37,9 @@ public class WinMenu : MonoBehaviour
 
     public void PlayClick()
     {
-        if (audioSource != null && clickSound != null)
+        if (GameplayAudioManager.Instance != null)
+            GameplayAudioManager.Instance.PlayClick();
+        else if (audioSource != null && clickSound != null)
             audioSource.PlayOneShot(clickSound);
     }
 

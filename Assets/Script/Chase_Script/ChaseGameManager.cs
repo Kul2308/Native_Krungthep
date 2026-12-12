@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
+using UnityEngine.UI;
+using System.Collections;
 
 public class ChaseGameManager : MonoBehaviour
 {
@@ -26,9 +29,14 @@ public class ChaseGameManager : MonoBehaviour
     [Tooltip("หน่วงเวลาเล็กน้อยก่อนตัดฉาก (วินาที)")]
     public float transitionDelay = 0.8f;
 
+    [Header("Boss intro cutscene")]
+    [Tooltip("วิดีโอที่จะเล่นเรียงกันก่อนเข้า Turn-based Boss Battle")]
+    public VideoClip[] bossIntroVideos;
+
     private float timeRemaining;
     private int currentHits = 0;
     private bool isPhaseEnded = false;
+    private bool isLoadingBossScene;
 
     public float TimeRemaining => timeRemaining;
     public int CurrentHits => currentHits;
@@ -94,9 +102,123 @@ public class ChaseGameManager : MonoBehaviour
 
     private void LoadBossScene()
     {
-        if (!string.IsNullOrEmpty(bossBattleSceneName))
+        if (isLoadingBossScene || string.IsNullOrEmpty(bossBattleSceneName)) return;
+        isLoadingBossScene = true;
+
+        StartCoroutine(PlayBossIntroThenLoad());
+    }
+
+    private IEnumerator PlayBossIntroThenLoad()
+    {
+        yield return PlayCutscene(bossIntroVideos, GetComponent<SceneBackgroundMusicFallback>());
+        SceneManager.LoadScene(bossBattleSceneName);
+    }
+
+    public static IEnumerator PlayCutscene(VideoClip[] clips, SceneBackgroundMusicFallback fallback)
+    {
+        if (clips == null || !System.Array.Exists(clips, clip => clip != null))
+            yield break;
+
+        if (GameplayAudioManager.Instance != null)
+            GameplayAudioManager.Instance.StopBackgroundMusicForCutscene();
+        else if (fallback != null)
+            fallback.StopForCutscene();
+
+        GameObject overlay = new GameObject("SceneTransitionCutscene", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(Image));
+        Canvas canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+        CanvasScaler scaler = overlay.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        Image background = overlay.GetComponent<Image>();
+        background.color = Color.black;
+
+        GameObject videoObject = new GameObject("CutsceneVideo", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage), typeof(AspectRatioFitter));
+        videoObject.transform.SetParent(overlay.transform, false);
+        RectTransform videoRect = videoObject.GetComponent<RectTransform>();
+        videoRect.anchorMin = Vector2.zero;
+        videoRect.anchorMax = Vector2.one;
+        videoRect.offsetMin = Vector2.zero;
+        videoRect.offsetMax = Vector2.zero;
+        RawImage videoImage = videoObject.GetComponent<RawImage>();
+        videoImage.raycastTarget = false;
+        AspectRatioFitter aspect = videoObject.GetComponent<AspectRatioFitter>();
+        aspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+
+        VideoPlayer player = overlay.AddComponent<VideoPlayer>();
+        AudioSource videoAudio = overlay.AddComponent<AudioSource>();
+        player.playOnAwake = false;
+        player.isLooping = false;
+        player.waitForFirstFrame = true;
+        player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+        player.renderMode = VideoRenderMode.RenderTexture;
+        player.audioOutputMode = VideoAudioOutputMode.AudioSource;
+        videoAudio.playOnAwake = false;
+        videoAudio.spatialBlend = 0f;
+        if (GameplayAudioManager.Instance != null && GameplayAudioManager.Instance.musicGroup != null)
+            videoAudio.outputAudioMixerGroup = GameplayAudioManager.Instance.musicGroup;
+        else if (fallback != null)
+            videoAudio.outputAudioMixerGroup = fallback.musicGroup;
+
+        RenderTexture renderTexture = null;
+        foreach (VideoClip clip in clips)
         {
-            SceneManager.LoadScene(bossBattleSceneName);
+            if (clip == null) continue;
+
+            if (renderTexture != null)
+            {
+                player.targetTexture = null;
+                videoImage.texture = null;
+                renderTexture.Release();
+                Object.Destroy(renderTexture);
+            }
+
+            int width = Mathf.Clamp((int)clip.width, 640, 3840);
+            int height = Mathf.Clamp((int)clip.height, 360, 2160);
+            renderTexture = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32);
+            renderTexture.Create();
+            player.targetTexture = renderTexture;
+            videoImage.texture = renderTexture;
+            aspect.aspectRatio = (float)width / height;
+            player.clip = clip;
+
+            if (clip.audioTrackCount > 0)
+            {
+                player.EnableAudioTrack(0, true);
+                player.SetTargetAudioSource(0, videoAudio);
+            }
+            player.Prepare();
+            float prepareDeadline = Time.realtimeSinceStartup + 20f;
+            while (!player.isPrepared && Time.realtimeSinceStartup < prepareDeadline && !Input.anyKeyDown)
+                yield return null;
+            if (Input.anyKeyDown) break;
+            if (!player.isPrepared)
+            {
+                player.Stop();
+                continue;
+            }
+
+            bool finished = false;
+            VideoPlayer.EventHandler onFinished = source => finished = true;
+            player.loopPointReached += onFinished;
+            player.Play();
+
+            float playDeadline = Time.realtimeSinceStartup + (float)clip.length + 5f;
+            while (!finished && Time.realtimeSinceStartup < playDeadline && !Input.anyKeyDown)
+                yield return null;
+            player.loopPointReached -= onFinished;
+            player.Stop();
+            if (Input.anyKeyDown) break;
         }
+
+        player.Stop();
+        player.targetTexture = null;
+        if (renderTexture != null)
+        {
+            renderTexture.Release();
+            Object.Destroy(renderTexture);
+        }
+        Object.Destroy(overlay);
     }
 }

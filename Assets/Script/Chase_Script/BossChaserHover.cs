@@ -22,6 +22,7 @@ public class BossChaserHover : MonoBehaviour
     private Vector3 targetBaseLocalPos;
     private int lastKnownHits = 0;
     private float elapsedTime = 0f;
+    private bool chaseCuePlayed;
 
     void Start()
     {
@@ -42,6 +43,13 @@ public class BossChaserHover : MonoBehaviour
 
         // รอให้พ้นช่วงหน่วงเวลาก่อนค่อยบินโผล่เข้ามา
         if (elapsedTime < enterDelay) return;
+
+        if (!chaseCuePlayed)
+        {
+            chaseCuePlayed = true;
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayChaseWarning();
+        }
 
         // เช็กการชนสิ่งกีดขวางเพื่อขยับบอสเข้ามาใกล้ขึ้น
         if (moveCloserOnHit && ChaseGameManager.Instance != null)

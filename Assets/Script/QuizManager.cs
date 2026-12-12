@@ -1,7 +1,7 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using UnityEngine.SceneManagement;
 
 public class QuizManager : MonoBehaviour
 {
@@ -15,10 +15,6 @@ public class QuizManager : MonoBehaviour
     [Header("Quiz Questions")]
     public QuizQuestion[] questions;
 
-    private int currentQuestionIndex = 0;
-    private int score = 0;
-    private bool hasAnswered = false;
-
     [Header("Result UI")]
     public GameObject quizPanel;
     public GameObject resultPanel;
@@ -26,155 +22,299 @@ public class QuizManager : MonoBehaviour
     public TMP_Text scoreText;
     public TMP_Text resultMessage;
 
-    [Header("Item Reward UI")]
+    [Header("Result artwork")]
+    public Sprite perfectResultArtwork;
+    public Sprite notNativeResultArtwork;
+    public Button resultDoneButton;
+
+    [Header("Legacy reward UI (kept for old scene references)")]
     public GameObject itemImage;
     public TMP_Text itemName;
 
+    [Header("Timing")]
+    [Min(0f)] public float answerRevealTime = 0.8f;
+    public int perfectScoreUltiReward = 10;
+
+    public static QuizManager Instance { get; private set; }
+
+    int currentQuestionIndex;
+    int score;
+    bool hasAnswered;
+    Coroutine advanceRoutine;
+
+    static readonly Color32 InkText = new Color32(74, 39, 23, 255);
+    static readonly Color32 AccentText = new Color32(135, 68, 12, 255);
+    static readonly Color32 SuccessText = new Color32(40, 111, 48, 255);
+    static readonly Color32 ErrorText = new Color32(153, 43, 32, 255);
+
+    void Awake()
+    {
+        Instance = this;
+        ApplyQuizStyle();
+    }
 
     void Start()
     {
+        PrepareResultArtwork();
+        if (quizPanel != null) quizPanel.SetActive(false);
+        if (resultPanel != null) resultPanel.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public bool OpenQuizPanel()
+    {
+        if (questions == null || questions.Length == 0 || quizPanel == null || resultPanel == null)
+            return false;
+
+        if (advanceRoutine != null)
+        {
+            StopCoroutine(advanceRoutine);
+            advanceRoutine = null;
+        }
+
+        currentQuestionIndex = 0;
+        score = 0;
+        hasAnswered = false;
+        resultPanel.SetActive(false);
+        quizPanel.SetActive(true);
+        PauseController.SetPause(true);
         ShowQuestion();
+        return true;
     }
 
     void ShowQuestion()
     {
+        if (currentQuestionIndex >= questions.Length) return;
+
         hasAnswered = false;
+        QuizQuestion question = questions[currentQuestionIndex];
 
-        QuizQuestion currentQuestion =
-            questions[currentQuestionIndex];
-
-        questionNumberText.text = "QUESTION " +
-            (currentQuestionIndex + 1) + " / " +
-            questions.Length;
-
-        questionText.text = currentQuestion.question;
-        feedbackText.text = "";
-
-        for (int i = 0; i < answerButtons.Length; i++)
+        if (questionNumberText != null)
+            questionNumberText.text = $"QUESTION  {currentQuestionIndex + 1:00}  /  {questions.Length:00}";
+        if (questionText != null)
+            questionText.text = question.question;
+        if (feedbackText != null)
         {
-            answerButtonTexts[i].text =
-                currentQuestion.answers[i];
+            feedbackText.text = string.Empty;
+            feedbackText.gameObject.SetActive(false);
+        }
 
-            // Reset answer appearance
-            AnswerButton answerStyle =
-                answerButtons[i].GetComponent<AnswerButton>();
+        int buttonCount = answerButtons != null ? answerButtons.Length : 0;
+        for (int i = 0; i < buttonCount; i++)
+        {
+            Button button = answerButtons[i];
+            if (button == null) continue;
 
-            answerStyle.ResetButton();
+            button.transition = Selectable.Transition.None;
+            AnswerButton answerStyle = button.GetComponent<AnswerButton>();
+            if (answerStyle != null) answerStyle.ResetButton();
+            button.interactable = i < question.answers.Length;
 
-            // Enable button again
-            answerButtons[i].interactable = true;
+            if (answerButtonTexts != null && i < answerButtonTexts.Length && answerButtonTexts[i] != null)
+                answerButtonTexts[i].text = i < question.answers.Length ? question.answers[i] : string.Empty;
 
             int answerIndex = i;
-
-            answerButtons[i].onClick.RemoveAllListeners();
-
-            answerButtons[i].onClick.AddListener(
-                () => CheckAnswer(answerIndex)
-            );
+            button.onClick.RemoveAllListeners();
+            if (i < question.answers.Length)
+                button.onClick.AddListener(() => CheckAnswer(answerIndex));
         }
     }
 
     void CheckAnswer(int selectedAnswer)
     {
-        if (hasAnswered)
-            return;
-
+        if (hasAnswered || currentQuestionIndex >= questions.Length) return;
         hasAnswered = true;
 
-        bool isCorrect = false;
+        if (GameplayAudioManager.Instance != null)
+            GameplayAudioManager.Instance.PlayAnswerSelect();
 
-        // Check whether selected answer is correct
-        foreach (int correctIndex in
-            questions[currentQuestionIndex].correctAnswerIndexes)
+        QuizQuestion question = questions[currentQuestionIndex];
+        bool isCorrect = question.correctAnswerIndexes != null &&
+                         System.Array.IndexOf(question.correctAnswerIndexes, selectedAnswer) >= 0;
+        if (isCorrect) score++;
+
+        if (feedbackText != null)
         {
-            if (selectedAnswer == correctIndex)
-            {
-                isCorrect = true;
-                break;
-            }
+            feedbackText.text = isCorrect ? "CORRECT  •  NICE WORK" : "NOT QUITE  •  KEEP LEARNING";
+            feedbackText.color = isCorrect ? SuccessText : ErrorText;
+            feedbackText.gameObject.SetActive(true);
         }
 
-        if (isCorrect)
-        {
-            score++;
-            feedbackText.text = "Correct!";
-        }
-        else
-        {
-            feedbackText.text = "Incorrect!";
-        }
-
-        // Show correct and incorrect answers
         for (int i = 0; i < answerButtons.Length; i++)
         {
-            AnswerButton answerStyle =
-                answerButtons[i].GetComponent<AnswerButton>();
+            Button button = answerButtons[i];
+            if (button == null) continue;
 
-            bool isCorrectOption = false;
-
-            foreach (int correctIndex in
-                questions[currentQuestionIndex].correctAnswerIndexes)
+            AnswerButton style = button.GetComponent<AnswerButton>();
+            bool correctOption = question.correctAnswerIndexes != null &&
+                                 System.Array.IndexOf(question.correctAnswerIndexes, i) >= 0;
+            if (style != null)
             {
-                if (i == correctIndex)
-                {
-                    isCorrectOption = true;
-                    break;
-                }
+                if (correctOption) style.ShowCorrect();
+                else if (i == selectedAnswer) style.ShowIncorrect();
             }
-
-            if (isCorrectOption)
-            {
-                answerStyle.ShowCorrect();
-            }
-            else if (i == selectedAnswer)
-            {
-                answerStyle.ShowIncorrect();
-            }
-
-            // Prevent clicking other answers
-            answerButtons[i].interactable = false;
+            button.interactable = false;
         }
 
         currentQuestionIndex++;
+        advanceRoutine = StartCoroutine(AdvanceAfterReveal());
+    }
+
+    IEnumerator AdvanceAfterReveal()
+    {
+        yield return new WaitForSecondsRealtime(answerRevealTime);
+        advanceRoutine = null;
 
         if (currentQuestionIndex < questions.Length)
-        {
-            Invoke(nameof(ShowQuestion), 1f);
-        }
+            ShowQuestion();
         else
-        {
-            Invoke(nameof(ShowResult), 1f);
-        }
+            ShowResult();
     }
 
     void ShowResult()
     {
-        quizPanel.SetActive(false);
-        resultPanel.SetActive(true);
+        if (quizPanel != null) quizPanel.SetActive(false);
+        if (resultPanel != null) resultPanel.SetActive(true);
 
-        scoreText.text = "YOU GOT " + score + " / " + questions.Length;
-
-        if (score == questions.Length)
+        bool perfect = score == 3 && questions.Length == 3;
+        Image panelImage = resultPanel != null ? resultPanel.GetComponent<Image>() : null;
+        Sprite artwork = perfect ? perfectResultArtwork : notNativeResultArtwork;
+        if (panelImage != null && artwork != null)
         {
-            resultTitle.text = "NATIVE ACHIEVED!";
-            resultMessage.text = "You are becoming a true native !";
+            panelImage.sprite = artwork;
+            panelImage.color = Color.white;
+            panelImage.preserveAspect = true;
+            panelImage.raycastTarget = false;
+        }
 
-            itemImage.SetActive(true);
-            itemName.gameObject.SetActive(true);
-            itemName.text = "You earned a new item !";
+        if (scoreText != null) scoreText.text = $"{score}  /  {questions.Length}";
+        if (itemImage != null) itemImage.SetActive(false);
+        if (itemName != null) itemName.gameObject.SetActive(false);
+
+        if (perfect)
+        {
+            if (resultTitle != null) resultTitle.text = "ULTI  +10";
+            if (resultMessage != null) resultMessage.text = "You are becoming a true native";
+            BattleContext.AwardQuizUlti(perfectScoreUltiReward);
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayPickup();
+        }
+        else if (score == 2)
+        {
+            if (resultTitle != null) resultTitle.text = "KEEP LEARNING";
+            if (resultMessage != null) resultMessage.text = "You can be more Native than this !";
         }
         else
         {
-            resultTitle.text = "QUIZ COMPLETED !";
-            resultMessage.text =
-                "You are not Native !!!.";
-
-            itemImage.SetActive(false);
-            itemName.gameObject.SetActive(false);
+            if (resultTitle != null) resultTitle.text = "QUIZ COMPLETE";
+            if (resultMessage != null) resultMessage.text = "You are not Native!!";
         }
     }
+
     public void ContinueToLevel()
     {
-        SceneManager.LoadScene(QuizSession.returnSceneName);
+        if (advanceRoutine != null)
+        {
+            StopCoroutine(advanceRoutine);
+            advanceRoutine = null;
+        }
+
+        if (quizPanel != null) quizPanel.SetActive(false);
+        if (resultPanel != null) resultPanel.SetActive(false);
+        PauseController.SetPause(false);
+    }
+
+    void ApplyQuizStyle()
+    {
+        StyleText(questionNumberText, 21, AccentText, TextAlignmentOptions.Center, true);
+        StyleText(questionText, 32, InkText, TextAlignmentOptions.Center, false);
+        StyleText(feedbackText, 21, SuccessText, TextAlignmentOptions.Center, true);
+        StyleText(resultTitle, 42, AccentText, TextAlignmentOptions.Center, true);
+        StyleText(scoreText, 32, InkText, TextAlignmentOptions.Center, true);
+        StyleText(resultMessage, 27, InkText, TextAlignmentOptions.Center, false);
+
+        if (feedbackText != null)
+        {
+            RectTransform feedbackRect = feedbackText.rectTransform;
+            feedbackRect.anchorMin = new Vector2(0.5f, 0f);
+            feedbackRect.anchorMax = new Vector2(0.5f, 0f);
+            feedbackRect.pivot = new Vector2(0.5f, 0f);
+            feedbackRect.anchoredPosition = new Vector2(0f, 48f);
+            feedbackRect.sizeDelta = new Vector2(720f, 48f);
+        }
+
+        if (answerButtonTexts == null) return;
+        foreach (TMP_Text answer in answerButtonTexts)
+        {
+            if (answer == null) continue;
+            StyleText(answer, 29, InkText, TextAlignmentOptions.MidlineLeft, false);
+            answer.enableAutoSizing = true;
+            answer.fontSizeMin = 20;
+            answer.fontSizeMax = 29;
+            answer.margin = new Vector4(28, 4, 20, 4);
+        }
+    }
+
+    void PrepareResultArtwork()
+    {
+        if (resultPanel == null) return;
+
+        RectTransform panelRect = resultPanel.GetComponent<RectTransform>();
+        if (panelRect != null)
+        {
+            panelRect.anchorMin = Vector2.zero;
+            panelRect.anchorMax = Vector2.one;
+            panelRect.offsetMin = Vector2.zero;
+            panelRect.offsetMax = Vector2.zero;
+            panelRect.localScale = Vector3.one;
+        }
+
+        if (resultDoneButton == null)
+            resultDoneButton = resultPanel.GetComponentInChildren<Button>(true);
+
+        for (int i = 0; i < resultPanel.transform.childCount; i++)
+        {
+            GameObject child = resultPanel.transform.GetChild(i).gameObject;
+            if (resultDoneButton == null || child != resultDoneButton.gameObject)
+                child.SetActive(false);
+        }
+
+        if (resultDoneButton == null) return;
+
+        RectTransform buttonRect = resultDoneButton.GetComponent<RectTransform>();
+        if (buttonRect != null)
+        {
+            buttonRect.anchorMin = new Vector2(0.5f, 0.5f);
+            buttonRect.anchorMax = new Vector2(0.5f, 0.5f);
+            buttonRect.pivot = new Vector2(0.5f, 0.5f);
+            buttonRect.anchoredPosition = new Vector2(0f, -250f);
+            buttonRect.sizeDelta = new Vector2(420f, 180f);
+        }
+
+        resultDoneButton.transition = Selectable.Transition.None;
+        Image hitArea = resultDoneButton.GetComponent<Image>();
+        if (hitArea != null)
+        {
+            hitArea.color = new Color(1f, 1f, 1f, 0f);
+            hitArea.raycastTarget = true;
+        }
+
+        TMP_Text buttonLabel = resultDoneButton.GetComponentInChildren<TMP_Text>(true);
+        if (buttonLabel != null) buttonLabel.gameObject.SetActive(false);
+    }
+
+    static void StyleText(TMP_Text text, float size, Color color, TextAlignmentOptions alignment, bool bold)
+    {
+        if (text == null) return;
+        text.fontSize = size;
+        text.color = color;
+        text.alignment = alignment;
+        text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+        text.enableWordWrapping = true;
+        text.overflowMode = TextOverflowModes.Overflow;
     }
 }

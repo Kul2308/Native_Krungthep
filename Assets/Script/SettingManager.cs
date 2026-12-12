@@ -44,7 +44,11 @@ public class SettingsManager : MonoBehaviour
 
     void ApplyVolume(string param, float value)
     {
-        mixer.SetFloat(param, Mathf.Log10(value) * 20f);
-        PlayerPrefs.SetFloat(param, value);
+        if (mixer == null) return;
+
+        float normalized = Mathf.Clamp01(value);
+        float safeValue = Mathf.Max(normalized, 0.0001f);
+        mixer.SetFloat(param, Mathf.Log10(safeValue) * 20f);
+        PlayerPrefs.SetFloat(param, normalized);
     }
 }

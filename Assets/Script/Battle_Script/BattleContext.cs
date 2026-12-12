@@ -16,6 +16,12 @@ public static class BattleContext
     // ขาออก (ซีนต่อสู้ตั้ง เกมหลักอ่าน)
     public static BattleResult Result = BattleResult.None;
     public static int PlayerHPLeft;
+    public static int PendingQuizUltiBonus;
+
+    public static void AwardQuizUlti(int amount)
+    {
+        PendingQuizUltiBonus = Mathf.Max(0, PendingQuizUltiBonus + amount);
+    }
 
     // เกมหลักเรียกอันนี้เพื่อเริ่มสู้
     public static void Begin(BossData boss, string returnScene, int playerHP = -1)

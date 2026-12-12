@@ -30,8 +30,15 @@ public class NPCdiacs : MonoBehaviour, IInteractable
 
     private Coroutine typingCoroutine;
     private Coroutine autoProgressCoroutine;
+    private WaterMachineSpotlight tutorialSpotlight;
+    private bool playerInsideDialogueTrigger;
 
     public bool HasFinishedDialogue { get; private set; }
+
+    private void Awake()
+    {
+        tutorialSpotlight = FindFirstObjectByType<WaterMachineSpotlight>();
+    }
 
     // ตรวจสอบว่าสามารถเริ่มบทสนทนาได้หรือไม่
     public bool CanInteract()
@@ -66,6 +73,15 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     void StartDialogue()
     {
         if (isDialogueActive || hasTriggered)
+            return;
+
+        // During the SampleScene tutorial, only start this dialogue once the
+        // NPC becomes the current spotlight target.
+        if (tutorialSpotlight != null && !tutorialSpotlight.CanTalkToNpc)
+            return;
+
+        // A completed tutorial means this dialogue already led into the quiz.
+        if (PlayerPrefs.GetInt("WaterMachineTutorialCompleted", 0) == 1)
             return;
 
         if (PauseController.IsGamePaused)
@@ -283,15 +299,31 @@ public class NPCdiacs : MonoBehaviour, IInteractable
         if (!other.CompareTag("Player"))
             return;
 
+        playerInsideDialogueTrigger = true;
+
         if (CanInteract() && !PauseController.IsGamePaused)
         {
             StartDialogue();
         }
     }
 
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+            playerInsideDialogueTrigger = false;
+    }
+
     // รับปุ่มเปลี่ยนบทสนทนา
     private void Update()
     {
+        // If the player entered the trigger before the tutorial reached the NPC,
+        // begin the dialogue as soon as the NPC spotlight becomes active.
+        if (playerInsideDialogueTrigger && !isDialogueActive && !hasTriggered &&
+            tutorialSpotlight != null && tutorialSpotlight.CanTalkToNpc)
+        {
+            StartDialogue();
+        }
+
         if (!isDialogueActive)
             return;
 

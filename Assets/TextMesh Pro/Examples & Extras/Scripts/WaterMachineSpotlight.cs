@@ -1,19 +1,36 @@
-﻿
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using TMPro;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class WaterMachineSpotlight : MonoBehaviour
 {
     private const string TutorialKey = "WaterMachineTutorialCompleted";
+
+    [Header("Debug")]
+    [SerializeField] private bool debugLogs = true;
+    [Tooltip("Editor only: restart the tutorial every time you press Play")]
+    [SerializeField] private bool resetProgressOnPlay = true;
+
+    private static bool resetDone;
 
     [Header("Overlay")]
     [SerializeField] private SpriteRenderer overlay;
     [SerializeField] private float targetAlpha = 0.7f;
     [SerializeField] private float fadeDuration = 0.4f;
     [SerializeField] private float startDelay = 1.5f;
+
+    [Header("Tutorial follow-up icons")]
+    [SerializeField] private RectTransform inventoryIcon;
+    [SerializeField] private RectTransform collectionIcon;
+    [SerializeField] private RectTransform inventoryPanel;
+    [SerializeField] private RectTransform collectionPanel;
+    [SerializeField] private Image inventoryIconImage;
+    [SerializeField] private Image collectionIconImage;
+    [SerializeField] private NPCdiacs npcDialogue;
+    [SerializeField] private Color iconHighlightColor = new Color(0.45f, 0.9f, 1f, 1f);
+    [SerializeField] private float iconPulseSpeed = 3f;
 
     [Header("Water machine")]
     [SerializeField] private Collider2D waterMachineCollider;
@@ -50,7 +67,12 @@ public class WaterMachineSpotlight : MonoBehaviour
         Dropping,
         WaitBottle,
         Collecting,
+        WaitInventoryIcon,
+        WaitInventoryOutside,
+        WaitCollectionIcon,
+        WaitCollectionOutside,
         WaitNpc,
+        WaitQuiz,
         Done
     }
 
@@ -59,20 +81,99 @@ public class WaterMachineSpotlight : MonoBehaviour
     private bool shown = false;
     private bool completed = false;
 
+    // Original sorting orders, restored when the tutorial finishes
+    private int machineOriginalOrder;
+    private int npcOriginalOrder;
+    private Color inventoryOriginalColor;
+    private Color collectionOriginalColor;
+    private static bool waitingForQuizReturn;
+    private bool returningFromQuiz;
+
+    public bool IsTutorialRunning => !completed;
+    public bool CanTalkToNpc => !completed && (step == Step.WaitNpc || step == Step.WaitQuiz);
+
+    private void Log(string msg)
+    {
+        if (debugLogs)
+            Debug.Log("[WaterMachineSpotlight] " + msg, this);
+    }
+
     private void Awake()
     {
-        // Check whether tutorial was already completed
-        if (PlayerPrefs.GetInt(TutorialKey, 0) == 1)
+#if UNITY_EDITOR
+        // Only once per Play session, so coming back from another scene
+        // does not wipe the progress again
+        if (resetProgressOnPlay && !resetDone)
+        {
+            PlayerPrefs.DeleteKey(TutorialKey);
+            resetDone = true;
+        }
+#endif
+
+        // Find the existing HUD icons and panels when references are not set.
+        if (inventoryIcon == null)
+        {
+            GameObject bag = GameObject.Find("Canvas/Bag");
+            if (bag != null) inventoryIcon = bag.GetComponent<RectTransform>();
+        }
+        if (collectionIcon == null)
+        {
+            GameObject collectionButton = GameObject.Find("Canvas/Inventory");
+            if (collectionButton != null) collectionIcon = collectionButton.GetComponent<RectTransform>();
+        }
+        if (inventoryPanel == null)
+        {
+            InventoryScreen screen = FindFirstObjectByType<InventoryScreen>();
+            if (screen != null && screen.panel != null) inventoryPanel = screen.panel.GetComponent<RectTransform>();
+        }
+        if (collectionPanel == null)
+        {
+            CardCollectionScreen[] screens = FindObjectsByType<CardCollectionScreen>(FindObjectsSortMode.None);
+            foreach (CardCollectionScreen screen in screens)
+                if (screen != null && screen.panel != null && screen.panel.name == "CardPanel")
+                {
+                    collectionPanel = screen.panel.GetComponent<RectTransform>();
+                    break;
+                }
+        }
+        if (inventoryIconImage == null && inventoryIcon != null) inventoryIconImage = inventoryIcon.GetComponent<Image>();
+        if (collectionIconImage == null && collectionIcon != null) collectionIconImage = collectionIcon.GetComponent<Image>();
+        if (npcDialogue == null)
+        {
+            NPCQuizTrigger quizTrigger = npcCollider != null ? npcCollider.GetComponent<NPCQuizTrigger>() : null;
+            if (quizTrigger != null) npcDialogue = quizTrigger.dialogue;
+            if (npcDialogue == null) npcDialogue = FindFirstObjectByType<NPCdiacs>();
+        }
+
+        // Coming back from the quiz: keep the NPC highlighted until this scene
+        // has loaded, then fade the dim overlay away and restore normal colors.
+        returningFromQuiz = waitingForQuizReturn;
+        if (returningFromQuiz)
+        {
+            waitingForQuizReturn = false;
+            completed = true;
+            step = Step.Done;
+            SetAlpha(targetAlpha);
+            if (overlay != null) overlay.enabled = true;
+        }
+        else if (PlayerPrefs.GetInt(TutorialKey, 0) == 1)
         {
             completed = true;
             gameObject.SetActive(false);
             return;
         }
 
-        SetAlpha(0f);
+        Log("Awake. waterMachineSprite = " +
+            (waterMachineSprite ? waterMachineSprite.name : "NULL") +
+            ", npcSprite = " +
+            (npcSprite ? npcSprite.name : "NULL") +
+            ", overlay order = " +
+            (overlay ? overlay.sortingOrder.ToString() : "NULL"));
+
+        SetAlpha(returningFromQuiz ? targetAlpha : 0f);
 
         if (overlay != null)
-            overlay.enabled = false;
+            overlay.enabled = returningFromQuiz;
 
         if (waterBottle != null)
             waterBottle.SetActive(false);
@@ -80,18 +181,21 @@ public class WaterMachineSpotlight : MonoBehaviour
         if (popupText != null)
             popupText.gameObject.SetActive(false);
 
+        // Save original orders BEFORE overwriting them
         if (waterMachineSprite != null)
-            waterMachineSprite.sortingOrder = dimmedOrder;
+        {
+            machineOriginalOrder = waterMachineSprite.sortingOrder;
+            if (!returningFromQuiz) waterMachineSprite.sortingOrder = dimmedOrder;
+        }
 
         if (npcSprite != null)
-            npcSprite.sortingOrder = dimmedOrder;
-    }
+        {
+            npcOriginalOrder = npcSprite.sortingOrder;
+            if (!returningFromQuiz) npcSprite.sortingOrder = dimmedOrder;
+        }
 
-    private void Start()
-    {
-        if (completed) return;
-
-        StartCoroutine(IntroDim());
+        if (inventoryIconImage != null) inventoryOriginalColor = inventoryIconImage.color;
+        if (collectionIconImage != null) collectionOriginalColor = collectionIconImage.color;
     }
 
     private IEnumerator IntroDim()
@@ -106,6 +210,17 @@ public class WaterMachineSpotlight : MonoBehaviour
             overlay.enabled = true;
             yield return Fade(0f, targetAlpha);
         }
+    }
+
+    private void Start()
+    {
+        if (returningFromQuiz)
+        {
+            StartCoroutine(HideRoutine());
+            return;
+        }
+        if (completed) return;
+        StartCoroutine(IntroDim());
     }
 
     // Called by TutorialPanelClickToClose
@@ -138,9 +253,16 @@ public class WaterMachineSpotlight : MonoBehaviour
         if (completed)
             return;
 
-        var mouse = Mouse.current;
+        // Keep the NPC highlighted after dialogue ends while the quiz opens.
+        if (step == Step.WaitNpc && npcDialogue != null && npcDialogue.HasFinishedDialogue)
+        {
+            step = Step.WaitQuiz;
+            waitingForQuizReturn = true;
+            PlayerPrefs.SetInt(TutorialKey, 1);
+            PlayerPrefs.Save();
+        }
 
-        if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+        if (!Input.GetMouseButtonDown(0))
             return;
 
         if (TutorialPanelClickToClose.BlocksPointerInputThisFrame)
@@ -149,8 +271,10 @@ public class WaterMachineSpotlight : MonoBehaviour
         if (Camera.main == null)
             return;
 
-        Vector2 worldPos =
-            Camera.main.ScreenToWorldPoint(mouse.position.ReadValue());
+        Vector2 screenPos = Input.mousePosition;
+        Vector2 worldPos = Camera.main != null
+            ? (Vector2)Camera.main.ScreenToWorldPoint(screenPos)
+            : Vector2.zero;
 
         if (step == Step.WaitMachine &&
             waterMachineCollider != null &&
@@ -163,32 +287,121 @@ public class WaterMachineSpotlight : MonoBehaviour
                  waterBottleCollider != null &&
                  waterBottleCollider.OverlapPoint(worldPos))
         {
-            step = Step.Collecting;
-
-            if (waterBottle != null)
-                waterBottle.SetActive(false);
-
-            onCollected?.Invoke();
-
-            StartCoroutine(CollectRoutine());
+            StartCollect();
         }
-        else if (step == Step.WaitNpc &&
-                 npcCollider != null &&
-                 npcCollider.OverlapPoint(worldPos))
+        else if (step == Step.WaitInventoryIcon)
         {
-            step = Step.Done;
-            completed = true;
-
-            // Save completion before changing scene
-            PlayerPrefs.SetInt(TutorialKey, 1);
-            PlayerPrefs.Save();
-
-            StartCoroutine(HideRoutine());
+            if (IsInside(inventoryIcon, screenPos))
+                step = Step.WaitInventoryOutside;
+            else if (!IsPanelOpen(inventoryPanel))
+                step = Step.WaitCollectionIcon;
         }
+        else if (step == Step.WaitInventoryOutside && IsOutside(inventoryPanel, screenPos))
+        {
+            step = Step.WaitCollectionIcon;
+        }
+        else if (step == Step.WaitCollectionIcon)
+        {
+            if (IsInside(collectionIcon, screenPos))
+                step = Step.WaitCollectionOutside;
+            else if (!IsPanelOpen(collectionPanel))
+                step = Step.WaitNpc;
+        }
+        else if (step == Step.WaitCollectionOutside && IsOutside(collectionPanel, screenPos))
+        {
+            step = Step.WaitNpc;
+        }
+
+        UpdateIconHighlights();
+    }
+
+    // Runs after every other script's Update, so if something else
+    // overwrites the NPC's sorting order, we set it back here.
+    private void LateUpdate()
+    {
+        if (completed)
+            return;
+
+        // Bottle was picked up some other way (e.g. the player walked over it
+        // and another script hid or destroyed it)
+        if (step == Step.WaitBottle &&
+            (waterBottle == null || !waterBottle.activeInHierarchy))
+        {
+            Log("Bottle picked up without clicking (walked over it)");
+            StartCollect();
+        }
+
+        if (npcSprite != null &&
+            (step == Step.WaitNpc || step == Step.WaitQuiz))
+            npcSprite.sortingOrder = highlightedOrder;
+
+        UpdateIconHighlights();
+    }
+
+    // Shared by "click the bottle" and "walk over the bottle"
+    private void StartCollect()
+    {
+        step = Step.Collecting;
+
+        if (waterBottle != null)
+            waterBottle.SetActive(false);
+
+        onCollected?.Invoke();
+
+        StartCoroutine(CollectRoutine());
+    }
+
+    // Finishes the tutorial: saves progress and fades everything back to normal.
+    // Also public so a dialogue / quiz trigger can call it (e.g. via UnityEvent).
+    public void CompleteTutorial()
+    {
+        if (completed)
+            return;
+
+        step = Step.Done;
+        completed = true;
+
+        // Save completion before changing scene
+        PlayerPrefs.SetInt(TutorialKey, 1);
+        PlayerPrefs.Save();
+
+        Log("Tutorial completed");
+
+        StartCoroutine(HideRoutine());
+    }
+
+    private static bool quitting;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        quitting = false;
+        resetDone = false;
+        waitingForQuizReturn = false;
+    }
+
+    private void OnApplicationQuit()
+    {
+        quitting = true;
+    }
+
+    // Keep the quiz-return handoff if the scene unloads just after dialogue ends.
+    private void OnDestroy()
+    {
+        if (quitting || completed || npcDialogue == null || !npcDialogue.HasFinishedDialogue)
+            return;
+
+        waitingForQuizReturn = true;
+        PlayerPrefs.SetInt(TutorialKey, 1);
+        PlayerPrefs.Save();
     }
 
     private IEnumerator DropBottle()
     {
+        // Item found: the water machine stops being highlighted
+        if (waterMachineSprite != null)
+            waterMachineSprite.sortingOrder = dimmedOrder;
+
         waterBottle.transform.position = dropStart.position;
         waterBottle.SetActive(true);
 
@@ -214,12 +427,6 @@ public class WaterMachineSpotlight : MonoBehaviour
 
     private IEnumerator CollectRoutine()
     {
-        if (waterMachineSprite != null)
-            waterMachineSprite.sortingOrder = dimmedOrder;
-
-        if (npcSprite != null)
-            npcSprite.sortingOrder = highlightedOrder;
-
         yield return PopupRoutine();
 
         if (completed)
@@ -227,7 +434,40 @@ public class WaterMachineSpotlight : MonoBehaviour
 
         onNpcHighlighted?.Invoke();
 
-        step = Step.WaitNpc;
+        step = Step.WaitInventoryIcon;
+        UpdateIconHighlights();
+    }
+
+    private bool IsInside(RectTransform area, Vector2 screenPosition)
+    {
+        return area != null && RectTransformUtility.RectangleContainsScreenPoint(area, screenPosition, null);
+    }
+
+    private bool IsOutside(RectTransform area, Vector2 screenPosition)
+    {
+        return area == null || !RectTransformUtility.RectangleContainsScreenPoint(area, screenPosition, null);
+    }
+
+    private bool IsPanelOpen(RectTransform panel)
+    {
+        return panel != null && panel.gameObject.activeInHierarchy;
+    }
+
+    private void UpdateIconHighlights()
+    {
+        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * iconPulseSpeed);
+        bool highlightInventory = step == Step.WaitInventoryIcon || step == Step.WaitInventoryOutside;
+        bool highlightCollection = step == Step.WaitCollectionIcon || step == Step.WaitCollectionOutside;
+
+        if (inventoryIconImage != null)
+            inventoryIconImage.color = highlightInventory
+                ? Color.Lerp(inventoryOriginalColor, iconHighlightColor, pulse * 0.65f)
+                : inventoryOriginalColor;
+
+        if (collectionIconImage != null)
+            collectionIconImage.color = highlightCollection
+                ? Color.Lerp(collectionOriginalColor, iconHighlightColor, pulse * 0.65f)
+                : collectionOriginalColor;
     }
 
     private IEnumerator HideRoutine()
@@ -240,6 +480,13 @@ public class WaterMachineSpotlight : MonoBehaviour
             overlay.enabled = false;
             SetAlpha(0f);
         }
+
+        // Everything goes back to how it was
+        if (waterMachineSprite != null)
+            waterMachineSprite.sortingOrder = machineOriginalOrder;
+
+        if (npcSprite != null)
+            npcSprite.sortingOrder = npcOriginalOrder;
 
         gameObject.SetActive(false);
     }

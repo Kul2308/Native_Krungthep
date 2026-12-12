@@ -1954,6 +1954,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1878726131}
   - component: {fileID: 1878726130}
+  - component: {fileID: 1878726132}
   m_Layer: 0
   m_Name: ChaseGameManager
   m_TagString: Untagged
@@ -1982,6 +1983,27 @@ MonoBehaviour:
   - 0.65
   bossBattleSceneName: Tut_Battle
   transitionDelay: 0.8
+  bossIntroVideos:
+  - {fileID: 32900000, guid: 9553d9d70faaa7041ba59df8a3da60fe, type: 3}
+--- !u!114 &1878726132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878726129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7758be07be34b02ba8274c6d84c9894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mixer: {fileID: 24100000, guid: a7d1b02c9a034774fb784dd3eb2eef76, type: 2}
+  musicGroup: {fileID: -8049141195283561875, guid: a7d1b02c9a034774fb784dd3eb2eef76, type: 2}
+  playlist:
+  - {fileID: 8300000, guid: ececeba6f7a84ec692127e6335482003, type: 3}
+  - {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
+  - {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
+  volume: 0.55
 --- !u!4 &1878726131
 Transform:
   m_ObjectHideFlags: 0

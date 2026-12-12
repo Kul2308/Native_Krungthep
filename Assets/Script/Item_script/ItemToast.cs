@@ -99,7 +99,10 @@ public class ItemToast : MonoBehaviour
 
             panel.gameObject.SetActive(true);
             AudioClip clip = e.sfx != null ? e.sfx : pickupSfx;   // เสียงของไอเทมก่อน ไม่มีค่อยใช้เสียงกลาง
-            if (clip != null) audioSource.PlayOneShot(clip, sfxVolume);
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayPickup(clip);
+            else if (clip != null)
+                audioSource.PlayOneShot(clip, sfxVolume);
 
             Vector2 from = restPos + Vector2.down * slideDistance;
 

@@ -66,6 +66,8 @@ public class LungZingChasePhase : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isGrounded = false;
             isFastFalling = false;
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayChaseJump();
         }
 
         // 2. Variable Jump: กดค้างโดดสูง / ปล่อยเร็วโดดเตี้ย

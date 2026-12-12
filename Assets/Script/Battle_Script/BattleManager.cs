@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public enum BattleState { PlayerTurn, Busy, Won, Lost }
 
@@ -12,6 +13,10 @@ public class BattleManager : MonoBehaviour
     public Fighter boss;
     public BattleUI ui;
     public HitEffects fx;
+
+    [Header("Win Panel")]
+    public GameObject winPanel;
+    public TMP_Text winRewardText;
 
     [Header("Testing / fallback")]
     public BossData defaultBoss;          // ใช้ตอนเปิดซีนนี้ตรงๆ (ไม่ได้มาจากเกมหลัก)
@@ -48,8 +53,13 @@ public class BattleManager : MonoBehaviour
     float buffMultiplier = 1f;
     int extraActions;
 
+    string winMessage = "";
+    bool leavingScene;
+
     void Start()
     {
+        if (winPanel != null) winPanel.SetActive(false);
+
         bossData = BattleContext.Boss != null ? BattleContext.Boss : defaultBoss;
         if (bossData == null || bossData.moves.Count == 0)
         {
@@ -78,6 +88,12 @@ public class BattleManager : MonoBehaviour
         else if (ChaseGameManager.StartingHpMultiplier < 1.0f) {
             int startHP = Mathf.Max(1, Mathf.RoundToInt(player.maxHP * ChaseGameManager.StartingHpMultiplier));
             player.SetHP(startHP);
+        }
+
+        if (BattleContext.PendingQuizUltiBonus > 0)
+        {
+            player.AddUlti(BattleContext.PendingQuizUltiBonus);
+            BattleContext.PendingQuizUltiBonus = 0;
         }
 
         ui.SetSkillLabels(
@@ -348,16 +364,39 @@ public class BattleManager : MonoBehaviour
 
     void GiveBossReward()
     {
-        if (bossData == null || bossData.rewardItem == null) return;
+        winMessage = "";
+        if (bossData == null) return;
 
-        string id = "bossreward_" + bossData.name;
-        if (Inventory.HasCollected(id)) return;   // เคยได้ไปแล้ว ไม่ให้ซ้ำ
+        if (bossData.rewardItem != null)
+        {
+            string id = "bossreward_" + bossData.name;
+            if (!Inventory.HasCollected(id))
+            {
+                int added = Inventory.Add(bossData.rewardItem, Mathf.Max(1, bossData.rewardAmount));
+                if (added <= 0)
+                    winMessage = "Bag is full - no item reward";
+                else
+                {
+                    Inventory.MarkCollected(id);
+                    winMessage = $"Got {bossData.rewardItem.itemName} x{added}";
+                }
+            }
+        }
 
-        int added = Inventory.Add(bossData.rewardItem, Mathf.Max(1, bossData.rewardAmount));
-        if (added <= 0) { ui.Log("YOU WIN!\nBag is full - no reward"); return; }
+        if (bossData.rewardCard != null && CardCollectionManager.Instance != null)
+        {
+            bool isNewCard = !CardCollectionManager.Instance.unlockedCards.Contains(bossData.rewardCard);
+            CardCollectionManager.Instance.UnlockCard(bossData.rewardCard);
+            if (isNewCard)
+            {
+                if (GameplayAudioManager.Instance != null)
+                    GameplayAudioManager.Instance.PlayPickup();
+                AppendWinMessage($"Card unlocked: {bossData.rewardCard.cardID}");
+            }
+        }
 
-        Inventory.MarkCollected(id);
-        ui.Log($"YOU WIN!\nGot {bossData.rewardItem.itemName} x{added}");
+        if (!string.IsNullOrEmpty(winMessage))
+            ui.Log($"YOU WIN!\n{winMessage}");
     }
 
     IEnumerator ReturnToMain()
@@ -372,9 +411,39 @@ public class BattleManager : MonoBehaviour
             yield break;
         }
 
-        // ชนะ = ไปต่อ (กลับซีนเกมหลัก) ไอเทมที่ใช้ไปแล้วหายถาวร
+        ShowWinPanel();
+    }
+
+    void AppendWinMessage(string message)
+    {
+        if (string.IsNullOrEmpty(message)) return;
+        winMessage = string.IsNullOrEmpty(winMessage) ? message : winMessage + "\n" + message;
+    }
+
+    void ShowWinPanel()
+    {
+        if (winPanel == null)
+        {
+            OnWinContinue();
+            return;
+        }
+
+        if (winRewardText != null)
+        {
+            winRewardText.text = winMessage;
+            winRewardText.gameObject.SetActive(!string.IsNullOrEmpty(winMessage));
+        }
+        winPanel.SetActive(true);
+    }
+
+    public void OnWinContinue()
+    {
+        if (leavingScene) return;
+        leavingScene = true;
+
         string scene = !string.IsNullOrEmpty(BattleContext.ReturnScene) ? BattleContext.ReturnScene : fallbackReturnScene;
         if (!string.IsNullOrEmpty(scene)) SceneManager.LoadScene(scene);
+        else leavingScene = false;
     }
 
     // ---------- Feed UI ----------

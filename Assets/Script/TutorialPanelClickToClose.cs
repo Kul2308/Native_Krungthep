@@ -1,7 +1,6 @@
 
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class TutorialPanelClickToClose : MonoBehaviour
 {
@@ -33,6 +32,8 @@ public class TutorialPanelClickToClose : MonoBehaviour
         }
 
         canvasGroup.alpha = 0f;
+        // The tutorial listens to raw input, so the transparent full-screen
+        // group must not prevent the HUD inventory buttons from receiving clicks.
         canvasGroup.blocksRaycasts = false;
     }
 
@@ -51,7 +52,7 @@ public class TutorialPanelClickToClose : MonoBehaviour
         yield return Fade(0f, 1f);
 
         canClose = true;
-        canvasGroup.blocksRaycasts = true;
+        canvasGroup.blocksRaycasts = false;
     }
 
     private void Update()
@@ -59,22 +60,20 @@ public class TutorialPanelClickToClose : MonoBehaviour
         if (!canClose || closing)
             return;
 
-        var kb = Keyboard.current;
-        var mouse = Mouse.current;
-
         // A or D closes the tutorial panel
-        if (kb != null &&
-            (kb.aKey.wasPressedThisFrame ||
-             kb.dKey.wasPressedThisFrame))
+        if (Input.GetKeyDown(KeyCode.A) ||
+            Input.GetKeyDown(KeyCode.D) ||
+            Input.GetKeyDown(KeyCode.LeftArrow) ||
+            Input.GetKeyDown(KeyCode.RightArrow))
         {
             Close();
             return;
         }
 
         // Click outside the panel closes it
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+        if (Input.GetMouseButtonDown(0))
         {
-            Vector2 pos = mouse.position.ReadValue();
+            Vector2 pos = Input.mousePosition;
 
             if (!RectTransformUtility.RectangleContainsScreenPoint(
                 panel, pos, null))

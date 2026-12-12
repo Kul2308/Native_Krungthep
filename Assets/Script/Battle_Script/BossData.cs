@@ -29,4 +29,8 @@ public class BossData : ScriptableObject
     [Header("Reward (ว่าง = ไม่ให้ของ)")]
     public ItemData rewardItem;
     public int rewardAmount = 1;
+
+    [Header("Card collection reward")]
+    [Tooltip("Card added to the collection after defeating this boss.")]
+    public CardData rewardCard;
 }

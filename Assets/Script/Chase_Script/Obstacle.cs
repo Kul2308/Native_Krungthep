@@ -51,6 +51,9 @@ public class Obstacle : MonoBehaviour
                 player.TriggerHitInvincibility();
             }
 
+            if (GameplayAudioManager.Instance != null)
+                GameplayAudioManager.Instance.PlayChaseCollision();
+
             hasBeenHit = true;
             if (col != null) col.enabled = false;
 

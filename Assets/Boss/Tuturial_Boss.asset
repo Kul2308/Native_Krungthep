@@ -38,3 +38,6 @@ MonoBehaviour:
     strength: 0
     animTrigger: 
     sfx: {fileID: 0}
+  rewardItem: {fileID: 0}
+  rewardAmount: 1
+  rewardCard: {fileID: 11400000, guid: b28f832bfb5b08e4286c747d6a75de1a, type: 2}

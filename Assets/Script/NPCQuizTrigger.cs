@@ -5,13 +5,12 @@ using System.Collections.Generic;
 
 public class NPCQuizTrigger : MonoBehaviour
 {
-    public string quizSceneName = "Quiz";
     public Collider2D clickCollider;      // drag the NPC's Capsule Collider 2D here
     public NPCdiacs dialogue;           // drag the NPCdiatrig component here (auto-found if empty)
 
     // static = survives scene loads, so the quiz can only be opened once per NPC
     private static readonly HashSet<string> usedTriggers = new HashSet<string>();
-    private bool loading = false;
+    private bool opening = false;
 
     private string TriggerKey
     {
@@ -25,7 +24,7 @@ public class NPCQuizTrigger : MonoBehaviour
 
     void Update()
     {
-        if (loading) return;
+        if (opening) return;
         if (clickCollider == null || dialogue == null) return;
         if (!dialogue.HasFinishedDialogue) return;       // only clickable after dialogue ends
         if (PauseController.IsGamePaused) return;
@@ -40,17 +39,19 @@ public class NPCQuizTrigger : MonoBehaviour
         if (!clickCollider.OverlapPoint(worldPos)) return;
 
         Debug.Log("clicked " + gameObject.name);
-        loading = true;
-        usedTriggers.Add(TriggerKey);                    // lock immediately
-        StartCoroutine(OpenQuiz());
+        opening = true;
+        StartCoroutine(OpenQuizPanel());
     }
 
-    IEnumerator OpenQuiz()
+    IEnumerator OpenQuizPanel()
     {
         while (Input.GetMouseButton(0))
             yield return null;
 
-        QuizSession.returnSceneName = SceneManager.GetActiveScene().name;
-        SceneManager.LoadScene(quizSceneName);
+        QuizManager quiz = FindObjectOfType<QuizManager>();
+        if (quiz != null && quiz.OpenQuizPanel())
+            usedTriggers.Add(TriggerKey);
+
+        opening = false;
     }
 }

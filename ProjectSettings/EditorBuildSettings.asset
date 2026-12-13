@@ -44,6 +44,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level3Chase.unity
     guid: 93036214935a45799901b17491433f15
+  - enabled: 1
+    path: Assets/Scenes/Level1Battle.unity
+    guid: 5e0593fbae9f2124d88752b1267968e1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

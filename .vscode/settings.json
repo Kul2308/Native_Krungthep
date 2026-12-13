@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Native_KrungThep.slnx",
+    "dotnet.defaultSolution": "Native_Krungthep.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }

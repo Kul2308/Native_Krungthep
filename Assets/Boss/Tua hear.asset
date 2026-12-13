@@ -12,27 +12,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb27d65ff5ef7694ab1a85f9d60c50d3, type: 3}
   m_Name: Tua hear
   m_EditorClassIdentifier: 
-  bossName: Tua Hear
-  maxHP: 150
-  sprite: {fileID: 0}
+  bossName: Water Monitor
+  maxHP: 200
+  sprite: {fileID: -3539708309827699639, guid: 9e496322d9996864fb09e67f92e091b3, type: 3}
+  animatorController: {fileID: 0}
   moves:
-  - moveName: claw slash
-    type: 0
-    damage: 10
-    weight: 1
-    strength: 0
-  - moveName: Tail Swipe
+  - moveName: Claw slash
     type: 0
     damage: 15
     weight: 1
     strength: 0
+    animTrigger: 
+    sfx: {fileID: 0}
+  - moveName: Tail Swipe
+    type: 0
+    damage: 20
+    weight: 1
+    strength: 0
+    animTrigger: 
+    sfx: {fileID: 0}
   - moveName: Hiss
     type: 1
     damage: 0
     weight: 1
     strength: 0
+    animTrigger: 
+    sfx: {fileID: 0}
   - moveName: Death Roll
     type: 0
     damage: 30
     weight: 1
     strength: 2
+    animTrigger: 
+    sfx: {fileID: 0}
+  rewardItem: {fileID: 0}
+  rewardAmount: 1
+  rewardCard: {fileID: 0}

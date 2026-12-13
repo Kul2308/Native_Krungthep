@@ -27,11 +27,11 @@ Transform:
   m_GameObject: {fileID: 817553340200010020}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.000000, y: 0.000000, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 817553340200010024}
+  - {fileID: 817553340200010025}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &817553340200010022
@@ -78,7 +78,7 @@ BoxCollider2D:
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.62, y: 1.0}
+  m_Size: {x: 2.62, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &817553340200010023
 MonoBehaviour:
@@ -90,9 +90,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0f07a5680ddbeb34ab8cfa2b13474423, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  moveSpeed: 4
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 13
   moveLeft: 1
   autoFlipSprite: 0
   sourceFacesRight: 0

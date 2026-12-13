@@ -9,7 +9,7 @@ public enum HitStrength { Light, Heavy, Ultimate }
 public class HitEffects : MonoBehaviour
 {
     [Header("References")]
-    public Canvas canvas;        // ลาก Canvas ใส่
+    public Canvas canvas;        // ลาก Canvas ใส่ (ต้องไม่ว่าง)
     public Camera cam;           // ว่างไว้ = ใช้ Main Camera
     public RectTransform uiRoot; // Panel ที่ครอบ UI ทั้งหมด (ให้ UI สั่นตาม) ว่างไว้ = UI ไม่สั่น
 
@@ -27,6 +27,9 @@ public class HitEffects : MonoBehaviour
     public TMP_FontAsset popupFont;     // ฟอนต์พิกเซล (ว่างไว้ = ฟอนต์เดิม)
     public float popupHeight = 120f;    // ลอยขึ้นกี่หน่วย canvas
     public float popupTime = 0.9f;
+    public float popupStartYOffset = -60f;   // ลบ = เริ่มต่ำลง (หน่วย canvas pixel) ค่าบวก = เริ่มสูงขึ้น
+    public float screenMargin = 80f;    // กันตัวเลขชิดขอบจอ (pixel)
+    public bool debugPopup = false;     // ติ๊กเพื่อดูตำแหน่งที่ตัวเลขขึ้นใน Console
 
     [Header("Popup outline")]
     public Color popupOutlineColor = Color.black;
@@ -62,6 +65,7 @@ public class HitEffects : MonoBehaviour
     void Awake()
     {
         if (cam == null) cam = Camera.main;
+        if (canvas == null) Debug.LogError("HitEffects: ช่อง Canvas ว่าง ตัวเลขดาเมจจะไม่ขึ้น (ลาก Canvas ใส่)", this);
         camOrigin = cam.transform.position;
         if (uiRoot != null) uiOrigin = uiRoot.anchoredPosition;
     }
@@ -106,22 +110,38 @@ public class HitEffects : MonoBehaviour
     // fall = true -> ร่วงลงแทนลอยขึ้น
     public void Popup(Fighter target, string text, Color color, float size = 56f, float yOffset = 0f, bool fall = false)
     {
-        var sr = target.GetComponentInChildren<SpriteRenderer>();
-        Vector3 worldTop = sr != null
-            ? new Vector3(sr.bounds.center.x, sr.bounds.max.y, 0f)
-            : target.transform.position + Vector3.up;
+        if (target == null || canvas == null) return;
 
-        Vector2 start = WorldToCanvas(worldTop);
-        start.x += Random.Range(-30f, 30f);   // กันตัวเลขทับกันพอดี
-        start.y += yOffset;
+        Transform parent = uiRoot != null ? (Transform)uiRoot : canvas.transform;
+        var parentRect = (RectTransform)parent;
+
+        // ตำแหน่งบนจอ (pixel) ของจุดที่ตัวเลขจะลอยออกมา
+        Vector3 world = GetPopupWorldPos(target);
+        Vector2 screen = cam.WorldToScreenPoint(world);
+        screen.x += Random.Range(-30f, 30f);           // กันตัวเลขทับกันพอดี
+
+        // บังคับให้อยู่ในจอเสมอ
+        screen.x = Mathf.Clamp(screen.x, screenMargin, Screen.width - screenMargin);
+        screen.y = Mathf.Clamp(screen.y, screenMargin, Screen.height - screenMargin);
 
         // object แม่: ตัวที่ลอย/ร่วง/เด้ง/จาง (ข้อความกับขอบอยู่ข้างใน)
         var go = new GameObject("Popup", typeof(RectTransform), typeof(CanvasGroup));
-        go.transform.SetParent(uiRoot != null ? (Transform)uiRoot : canvas.transform, false);
+        go.transform.SetParent(parent, false);
         var rt = (RectTransform)go.transform;
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.sizeDelta = new Vector2(500f, 120f);
+
+        // วางด้วยพิกัดโลก แล้วอ่านกลับเป็น anchoredPosition (ถูกต้องไม่ว่า parent จะตั้ง Anchor/Pivot อย่างไร)
+        Camera uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(parentRect, screen, uiCam, out Vector3 uiWorld))
+            rt.position = uiWorld;
+        Vector2 start = rt.anchoredPosition;
+        start.y += yOffset + popupStartYOffset;
         rt.anchoredPosition = start;
+
+        if (debugPopup)
+            Debug.Log($"[Popup] '{text}' target={target.name} world={world} screen={screen} anchored={start} " +
+                      $"anchor={(target.popupAnchor != null ? target.popupAnchor.name : "none")}", this);
 
         // ขอบ 8 ทิศ (สร้างก่อน = วาดอยู่หลัง)
         if (popupOutlineSize > 0f)
@@ -132,6 +152,24 @@ public class HitEffects : MonoBehaviour
         CreatePopupText(rt, text, color, size, Vector2.zero);
 
         StartCoroutine(PopupRoutine(rt, go.GetComponent<CanvasGroup>(), start, fall));
+    }
+
+    // จุดบนหัวของตัวละคร: Popup Anchor ก่อน ไม่งั้นรวมขอบเขตของทุก SpriteRenderer ที่มองเห็น
+    Vector3 GetPopupWorldPos(Fighter target)
+    {
+        if (target.popupAnchor != null) return target.popupAnchor.position;
+
+        Bounds b = default;
+        bool has = false;
+        foreach (var sr in target.GetComponentsInChildren<SpriteRenderer>())
+        {
+            if (!sr.enabled || sr.sprite == null) continue;
+            if (!has) { b = sr.bounds; has = true; }
+            else b.Encapsulate(sr.bounds);
+        }
+        if (has) return new Vector3(b.center.x, b.max.y + target.popupYOffset, target.transform.position.z);
+
+        return target.transform.position + Vector3.up;   // หาไม่เจอจริงๆ
     }
 
     TextMeshProUGUI CreatePopupText(RectTransform parent, string text, Color color, float size, Vector2 offset)
@@ -246,14 +284,5 @@ public class HitEffects : MonoBehaviour
             yield return null;
         }
         Destroy(rt.gameObject);
-    }
-
-    Vector2 WorldToCanvas(Vector3 world)
-    {
-        Vector2 screen = cam.WorldToScreenPoint(world);
-        var canvasRect = (RectTransform)canvas.transform;
-        Camera uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, uiCam, out Vector2 local);
-        return local;
     }
 }

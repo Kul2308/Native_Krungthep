@@ -15,8 +15,8 @@ MonoBehaviour:
   itemName: Kai Tod
   description: 
   icon: {fileID: 111594563999978896, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
-  effect: 4
-  amount: 30
+  effect: 0
+  amount: 50
   duration: 2
   usableInBattle: 1
   maxStack: 9

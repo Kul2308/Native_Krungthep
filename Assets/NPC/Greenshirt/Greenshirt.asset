@@ -18,7 +18,8 @@ MonoBehaviour:
   - Oh! What brings you here, neighbor?
   - "The weather is so nice today. It\u2019s perfect for a picnic, isn\u2019t it?"
   - "Well, I won\u2019t keep you. Enjoy your walk!"
-  autoProgressLines: 010101
+  - If you have a moment, click on me to start the quiz!
+  autoProgressLines: 01010101
   autoProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSound: {fileID: 0}

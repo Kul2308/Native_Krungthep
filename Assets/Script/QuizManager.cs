@@ -14,6 +14,7 @@ public class QuizManager : MonoBehaviour
 
     [Header("Quiz Questions")]
     public QuizQuestion[] questions;
+    [SerializeField] private Font thaiFallbackFont;
 
     [Header("Result UI")]
     public GameObject quizPanel;
@@ -41,6 +42,9 @@ public class QuizManager : MonoBehaviour
     int score;
     bool hasAnswered;
     Coroutine advanceRoutine;
+    QuizQuestion[] activeQuestions;
+    TMP_FontAsset quizTextFont;
+    TMP_FontAsset thaiFallback;
 
     static readonly Color32 InkText = new Color32(74, 39, 23, 255);
     static readonly Color32 AccentText = new Color32(135, 68, 12, 255);
@@ -50,6 +54,7 @@ public class QuizManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        AddThaiFallback();
         ApplyQuizStyle();
     }
 
@@ -63,11 +68,31 @@ public class QuizManager : MonoBehaviour
     void OnDestroy()
     {
         if (Instance == this) Instance = null;
+        if (thaiFallback != null)
+        {
+            if (quizTextFont != null) quizTextFont.fallbackFontAssetTable.Remove(thaiFallback);
+            Destroy(thaiFallback);
+        }
     }
 
-    public bool OpenQuizPanel()
+    void AddThaiFallback()
     {
-        if (questions == null || questions.Length == 0 || quizPanel == null || resultPanel == null)
+        if (thaiFallbackFont == null || questionText == null || questionText.font == null) return;
+
+        thaiFallback = TMP_FontAsset.CreateFontAsset(thaiFallbackFont);
+        if (thaiFallback == null) return;
+
+        // The question and answer labels share the SampleScene font.
+        quizTextFont = questionText.font;
+        quizTextFont.fallbackFontAssetTable ??= new System.Collections.Generic.List<TMP_FontAsset>();
+        quizTextFont.fallbackFontAssetTable.Add(thaiFallback);
+    }
+
+    public bool OpenQuizPanel() => OpenQuizPanel(questions);
+
+    public bool OpenQuizPanel(QuizQuestion[] questionSet)
+    {
+        if (questionSet == null || questionSet.Length == 0 || quizPanel == null || resultPanel == null)
             return false;
 
         if (advanceRoutine != null)
@@ -76,6 +101,7 @@ public class QuizManager : MonoBehaviour
             advanceRoutine = null;
         }
 
+        activeQuestions = questionSet;
         currentQuestionIndex = 0;
         score = 0;
         hasAnswered = false;
@@ -88,13 +114,13 @@ public class QuizManager : MonoBehaviour
 
     void ShowQuestion()
     {
-        if (currentQuestionIndex >= questions.Length) return;
+        if (currentQuestionIndex >= activeQuestions.Length) return;
 
         hasAnswered = false;
-        QuizQuestion question = questions[currentQuestionIndex];
+        QuizQuestion question = activeQuestions[currentQuestionIndex];
 
         if (questionNumberText != null)
-            questionNumberText.text = $"QUESTION  {currentQuestionIndex + 1:00}  /  {questions.Length:00}";
+            questionNumberText.text = $"QUESTION  {currentQuestionIndex + 1:00}  /  {activeQuestions.Length:00}";
         if (questionText != null)
             questionText.text = question.question;
         if (feedbackText != null)
@@ -126,13 +152,13 @@ public class QuizManager : MonoBehaviour
 
     void CheckAnswer(int selectedAnswer)
     {
-        if (hasAnswered || currentQuestionIndex >= questions.Length) return;
+        if (hasAnswered || currentQuestionIndex >= activeQuestions.Length) return;
         hasAnswered = true;
 
         if (GameplayAudioManager.Instance != null)
             GameplayAudioManager.Instance.PlayAnswerSelect();
 
-        QuizQuestion question = questions[currentQuestionIndex];
+        QuizQuestion question = activeQuestions[currentQuestionIndex];
         bool isCorrect = question.correctAnswerIndexes != null &&
                          System.Array.IndexOf(question.correctAnswerIndexes, selectedAnswer) >= 0;
         if (isCorrect) score++;
@@ -169,7 +195,7 @@ public class QuizManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(answerRevealTime);
         advanceRoutine = null;
 
-        if (currentQuestionIndex < questions.Length)
+        if (currentQuestionIndex < activeQuestions.Length)
             ShowQuestion();
         else
             ShowResult();
@@ -180,7 +206,7 @@ public class QuizManager : MonoBehaviour
         if (quizPanel != null) quizPanel.SetActive(false);
         if (resultPanel != null) resultPanel.SetActive(true);
 
-        bool perfect = score == 3 && questions.Length == 3;
+        bool perfect = score == activeQuestions.Length;
         Image panelImage = resultPanel != null ? resultPanel.GetComponent<Image>() : null;
         Sprite artwork = perfect ? perfectResultArtwork : notNativeResultArtwork;
         if (panelImage != null && artwork != null)
@@ -191,7 +217,7 @@ public class QuizManager : MonoBehaviour
             panelImage.raycastTarget = false;
         }
 
-        if (scoreText != null) scoreText.text = $"{score}  /  {questions.Length}";
+        if (scoreText != null) scoreText.text = $"{score}  /  {activeQuestions.Length}";
         if (itemImage != null) itemImage.SetActive(false);
         if (itemName != null) itemName.gameObject.SetActive(false);
 
@@ -203,7 +229,7 @@ public class QuizManager : MonoBehaviour
             if (GameplayAudioManager.Instance != null)
                 GameplayAudioManager.Instance.PlayPickup();
         }
-        else if (score == 2)
+        else if (score == activeQuestions.Length - 1)
         {
             if (resultTitle != null) resultTitle.text = "KEEP LEARNING";
             if (resultMessage != null) resultMessage.text = "You can be more Native than this !";
@@ -314,7 +340,7 @@ public class QuizManager : MonoBehaviour
         text.color = color;
         text.alignment = alignment;
         text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
-        text.enableWordWrapping = true;
+        text.textWrappingMode = TextWrappingModes.Normal;
         text.overflowMode = TextOverflowModes.Overflow;
     }
 }

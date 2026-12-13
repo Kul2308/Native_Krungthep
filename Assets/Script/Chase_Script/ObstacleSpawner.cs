@@ -4,6 +4,7 @@ public class ObstacleSpawner : MonoBehaviour
 {
     [Header("Obstacle Prefabs")]
     public GameObject[] obstaclePrefabs;
+    [SerializeField] private bool spawnInOrder;
 
     [Header("Spawn Position")]
     [Tooltip("ความสูงแกน Y ที่สิ่งกีดขวางจะวางบนพื้นพอดี")]
@@ -24,6 +25,7 @@ public class ObstacleSpawner : MonoBehaviour
 
     private Camera mainCam;
     private float nextSpawnTime;
+    private int nextPrefabIndex;
 
     void Start()
     {
@@ -52,8 +54,9 @@ public class ObstacleSpawner : MonoBehaviour
 
         for (int i = 0; i < clusterCount; i++)
         {
-            int randomIndex = Random.Range(0, obstaclePrefabs.Length);
-            GameObject selectedPrefab = obstaclePrefabs[randomIndex];
+            int prefabIndex = spawnInOrder ? nextPrefabIndex : Random.Range(0, obstaclePrefabs.Length);
+            GameObject selectedPrefab = obstaclePrefabs[prefabIndex];
+            nextPrefabIndex = (prefabIndex + 1) % obstaclePrefabs.Length;
 
             // วางเรียงต่อกันไปทางขวาตามระยะ clusterSpacing
             Vector3 spawnPos = new Vector3(baseSpawnX + (i * clusterSpacing), groundY, 0f);

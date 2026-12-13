@@ -13,6 +13,7 @@ public class BossChaserHover : MonoBehaviour
     [Header("Hover Settings (จังหวะบินลอยขึ้นลง)")]
     public float floatAmplitude = 0.25f;
     public float floatFrequency = 3f;
+    [SerializeField] private float spinDegreesPerSecond;
 
     [Header("Optional: ขยับเข้ามาใกล้ขึ้นทุกครั้งที่ลุงซิ่งชน")]
     public bool moveCloserOnHit = true;
@@ -69,5 +70,7 @@ public class BossChaserHover : MonoBehaviour
         // ช่วงเพิ่งบินเข้าฉากใช้ enterSpeed หลังจากเข้าที่แล้วใช้ lerpSpeed
         float currentSpeed = (elapsedTime < enterDelay + 1.5f) ? enterSpeed : lerpSpeed;
         transform.localPosition = Vector3.Lerp(transform.localPosition, desiredPos, Time.deltaTime * currentSpeed);
+        if (!Mathf.Approximately(spinDegreesPerSecond, 0f))
+            transform.Rotate(0f, 0f, spinDegreesPerSecond * Time.deltaTime);
     }
 }

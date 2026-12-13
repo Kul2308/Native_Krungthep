@@ -28,6 +28,7 @@ public class ChaseGameManager : MonoBehaviour
     public string bossBattleSceneName = "BossBattle";
     [Tooltip("หน่วงเวลาเล็กน้อยก่อนตัดฉาก (วินาที)")]
     public float transitionDelay = 0.8f;
+    [SerializeField] private bool gameOverOnMaxHits;
 
     [Header("Boss intro cutscene")]
     [Tooltip("วิดีโอที่จะเล่นเรียงกันก่อนเข้า Turn-based Boss Battle")]
@@ -102,7 +103,15 @@ public class ChaseGameManager : MonoBehaviour
 
     private void LoadBossScene()
     {
-        if (isLoadingBossScene || string.IsNullOrEmpty(bossBattleSceneName)) return;
+        if (isLoadingBossScene) return;
+        if (gameOverOnMaxHits && currentHits >= maxHits)
+        {
+            isLoadingBossScene = true;
+            GameOverScene.Trigger();
+            return;
+        }
+
+        if (string.IsNullOrEmpty(bossBattleSceneName)) return;
         isLoadingBossScene = true;
 
         StartCoroutine(PlayBossIntroThenLoad());

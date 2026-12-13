@@ -2566,6 +2566,8 @@ MonoBehaviour:
   barOutlineSize: 2.5
   darkenBarBackground: 1
   barBackColor: {r: 0.12, g: 0.12, b: 0.16, a: 1}
+  labelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  labelOutlineSize: 3
 --- !u!224 &771703682
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7188,6 +7190,7 @@ MonoBehaviour:
   bossHitDelay: 0.5
   recoverTime: 0.3
   maxItemUsesPerBattle: 3
+  itemsCostTurn: 0
   ultiGainWhenHit: 10
   chargeMultiplier: 2
   noConsecutiveCharge: 1

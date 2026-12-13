@@ -494,11 +494,7 @@ MonoBehaviour:
   - 0.9
   - 0.8
   - 0.65
-<<<<<<< Updated upstream
   bossBattleSceneName: Tut_Battle
-=======
-  bossBattleSceneName: Level1Battle
->>>>>>> Stashed changes
   transitionDelay: 0.8
   bossIntroVideos: []
 --- !u!4 &254534909

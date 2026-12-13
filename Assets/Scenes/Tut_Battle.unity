@@ -468,7 +468,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -1955448553306655712, guid: eb5e4a7fd8036df4b8ea7eef80ec12dd, type: 3}
-  m_Color: {r: 0.4490565, g: 0.4490565, b: 0.4490565, a: 1}
+  m_Color: {r: 0.2981131, g: 0.29192588, b: 0.29192588, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -770,7 +770,6 @@ RectTransform:
   - {fileID: 2074546236}
   - {fileID: 675072732}
   - {fileID: 1031218334}
-  - {fileID: 2077617149}
   - {fileID: 1986747033}
   - {fileID: 387997648}
   - {fileID: 1020132509}
@@ -2548,7 +2547,7 @@ MonoBehaviour:
   itemButton: {fileID: 318514917}
   itemPanel: {fileID: 1483236118}
   itemGrid: {fileID: 1483236122}
-  statusText: {fileID: 2077617147}
+  statusText: {fileID: 0}
   pixelFont: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   barFontSize: 30
   barTextColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4140,6 +4139,10 @@ MonoBehaviour:
   animCharge: Charge
   animHurt: Hurt
   animDie: Die
+  animGuardHit: 
+  warnMissingTrigger: 1
+  boolGuard: Guarding
+  boolCharge: Charging
   audioSource: {fileID: 0}
   sfxAttack: {fileID: 0}
   sfxHeavy: {fileID: 0}
@@ -4149,6 +4152,12 @@ MonoBehaviour:
   sfxCharge: {fileID: 0}
   sfxHurt: {fileID: 0}
   sfxDie: {fileID: 0}
+  sfxGuardHit: {fileID: 0}
+  lungeStopDistance: 2
+  lungeApproachTime: 0.25
+  lungeReturnTime: 0.2
+  popupAnchor: {fileID: 0}
+  popupYOffset: 0
 --- !u!212 &1203380550
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -4193,15 +4202,15 @@ SpriteRenderer:
   m_SortingLayerID: 158196799
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -6722144971760219768, guid: 456c6f2797a0eaa45b88c0f9b793532a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 4.25, y: 4.44}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1203380551
@@ -4216,7 +4225,8 @@ Transform:
   m_LocalPosition: {x: 4.02, y: 0.44, z: 0}
   m_LocalScale: {x: 0.9125646, y: 0.8954, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1969760759}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1203380552
@@ -6375,8 +6385,11 @@ MonoBehaviour:
   heavyUiShake: 8
   ultiUiShake: 30
   popupFont: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  popupHeight: 120
+  popupHeight: 100
   popupTime: 0.9
+  popupStartYOffset: -400
+  screenMargin: 80
+  debugPopup: 0
   popupOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   popupOutlineSize: 2.5
   playerDamageColor: {r: 1, g: 0.2, b: 0.2, a: 1}
@@ -6399,6 +6412,128 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 772.6111, y: 507.81363, z: -5.9627185}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1892091309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1892091311}
+  - component: {fileID: 1892091310}
+  m_Layer: 0
+  m_Name: BattleTutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1892091310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892091309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d4d476213fe9842b913205b000ab55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  steps:
+  - title: BOSS
+    text: This is your opponent. Bring its HP down to 0 to win the fight.
+    targets:
+    - {fileID: 675072732}
+    - {fileID: 2074546236}
+    boxPlacement: 2
+    padding: 14
+  - title: NEXT MOVE
+    text: 'The boss shows what it will do on its next turn, and how much damage it
+      deals.
+
+      Use it to plan ahead. If it says CHARGING, the following hit
+      hurts a lot more!'
+    targets:
+    - {fileID: 1031218334}
+    boxPlacement: 2
+    padding: 14
+  - title: HP
+    text: Your health. If it reaches 0, you lose.
+    targets:
+    - {fileID: 405684260}
+    boxPlacement: 1
+    padding: 14
+  - title: STAMINA (STM)
+    text: Attacks and Guard cost STM. Running low? Use Re_Stamina to get it back.
+    targets:
+    - {fileID: 1894700472}
+    boxPlacement: 1
+    padding: 14
+  - title: ULTI
+    text: Fills up as you attack and when you get hit. When it's full, you can unleash
+      your Ultimate.
+    targets:
+    - {fileID: 919418869}
+    boxPlacement: 1
+    padding: 14
+  - title: SKILLS
+    text: 'Pick one skill each turn, then the boss strikes back.
+
+      Hover over
+      a button to see what it does.'
+    targets:
+    - {fileID: 1986747033}
+    - {fileID: 387997648}
+    - {fileID: 77773453}
+    - {fileID: 846687877}
+    - {fileID: 1020132509}
+    boxPlacement: 1
+    padding: 14
+  - title: ITEMS
+    text: Use items you collected along the way. Most items use up your turn, and
+      you can only use a few per fight.
+    targets:
+    - {fileID: 318514915}
+    boxPlacement: 1
+    padding: 14
+  showOnlyOnce: 1
+  prefsKey: battle_tutorial_v1
+  startDelay: 0.3
+  canvas: {fileID: 0}
+  pixelFont: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  dimColor: {r: 0, g: 0, b: 0, a: 0.78}
+  frameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  frameThickness: 4
+  boxColor: {r: 0.1, g: 0.08, b: 0.07, a: 0.96}
+  titleColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  bodyColor: {r: 1, g: 1, b: 1, a: 1}
+  boxWidth: 560
+  boxPadding: 20
+  boxGap: 24
+  screenMargin: 24
+  titleSize: 32
+  bodySize: 24
+  hintSize: 18
+  hintNext: Click or press Space to continue
+  hintLast: Click to start the fight!
+  skipLabel: SKIP
+--- !u!4 &1892091311
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892091309}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 610.4056, y: 447.30228, z: 5.9474707}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7048,6 +7183,7 @@ GameObject:
   - component: {fileID: 1963477237}
   - component: {fileID: 1963477236}
   - component: {fileID: 1963477239}
+  - component: {fileID: 1963477240}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -7080,6 +7216,10 @@ MonoBehaviour:
   animCharge: Charge
   animHurt: Hurt
   animDie: Die
+  animGuardHit: 
+  warnMissingTrigger: 1
+  boolGuard: Guarding
+  boolCharge: Charging
   audioSource: {fileID: 0}
   sfxAttack: {fileID: 0}
   sfxHeavy: {fileID: 0}
@@ -7089,6 +7229,12 @@ MonoBehaviour:
   sfxCharge: {fileID: 0}
   sfxHurt: {fileID: 0}
   sfxDie: {fileID: 0}
+  sfxGuardHit: {fileID: 0}
+  lungeStopDistance: 2
+  lungeApproachTime: 0.15
+  lungeReturnTime: 0.1
+  popupAnchor: {fileID: 0}
+  popupYOffset: 200
 --- !u!212 &1963477237
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7181,6 +7327,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1963477240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1963477235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24244e863266ce14897cb5f7418de23f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1967335890
 GameObject:
   m_ObjectHideFlags: 0
@@ -7215,8 +7373,6 @@ MonoBehaviour:
   boss: {fileID: 1203380549}
   ui: {fileID: 771703681}
   fx: {fileID: 1887908897}
-  winPanel: {fileID: 0}
-  winRewardText: {fileID: 0}
   defaultBoss: {fileID: 11400000, guid: cd88154062aef8f4fb8294e18276afe8, type: 2}
   fallbackReturnScene: WinScreen
   endDelay: 2
@@ -7232,9 +7388,19 @@ MonoBehaviour:
   ultiDmg: 60
   guardCost: 10
   guardReduction: 0.6
+  attackLunges: 1
+  heavyLunges: 1
+  ultiLunges: 1
+  bossLunges: 1
+  attackHitDelay: 0.2
+  heavyHitDelay: 0.3
+  ultiHitDelay: 0.4
+  bossHitDelay: 0.5
+  recoverTime: 0.3
   maxItemUsesPerBattle: 3
   ultiGainWhenHit: 10
   chargeMultiplier: 2
+  noConsecutiveCharge: 1
 --- !u!4 &1967335892
 Transform:
   m_ObjectHideFlags: 0
@@ -7269,6 +7435,37 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
   - {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
   volume: 0.55
+--- !u!1 &1969760758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1969760759}
+  m_Layer: 0
+  m_Name: Atackpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1969760759
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969760758}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.26, y: -4.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1203380551}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1986747032
 GameObject:
   m_ObjectHideFlags: 0
@@ -7659,143 +7856,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &2077617146
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2077617149}
-  - component: {fileID: 2077617148}
-  - component: {fileID: 2077617147}
-  m_Layer: 5
-  m_Name: boss_intent (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2077617147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2077617146}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: New Text
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4281587455
-  m_fontColor: {r: 1, g: 0.84, b: 0.2, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 4
-  m_VerticalAlignment: 256
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 0
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &2077617148
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2077617146}
-  m_CullTransparentMesh: 1
---- !u!224 &2077617149
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2077617146}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 178124478}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -864, y: -298}
-  m_SizeDelta: {x: 856.7056, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &3861985346859198888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8103,3 +8163,4 @@ SceneRoots:
   - {fileID: 1967335892}
   - {fileID: 1887908898}
   - {fileID: 73778230}
+  - {fileID: 1892091311}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89c553df2958e444aaff24c94bb723a4, type: 3}
+  m_Name: AsiatiqueCoconutVendorDialogue
+  m_EditorClassIdentifier:
+  npcName: "Uncle Chai"
+  npcPortrait: {fileID: 0}
+  dialogueLines:
+  - "Hello! I'm Chai. I sell chilled coconuts in the old warehouse market."
+  - "Look up at those brick walls and pitched roofs. The old riverside storehouses are shops and food stalls now."
+  - "There's a fresh coconut on the boardwalk. Walk over it to pick it up, or click me after we talk for a market quiz."
+  autoProgressLines: 010101
+  autoProgressDelay: 1.5
+  typingSpeed: 0.04
+  voiceSound: {fileID: 0}
+  voicePitch: 1

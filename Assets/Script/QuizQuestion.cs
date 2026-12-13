@@ -9,4 +9,6 @@ public class QuizQuestion
     public string[] answers = new string[4];
 
     public int[] correctAnswerIndexes;
+
+    public string explanation;
 }

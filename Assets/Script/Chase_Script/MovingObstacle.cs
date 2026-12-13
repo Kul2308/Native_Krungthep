@@ -9,6 +9,7 @@ public class MovingObstacle : MonoBehaviour
     public bool moveLeft = true;
     [Tooltip("กลับด้าน Sprite อัตโนมัติตามทิศทางวิ่ง")]
     public bool autoFlipSprite = true;
+    [SerializeField] private bool sourceFacesRight;
 
     [Header("Cleanup Settings")]
     [Tooltip("ระยะห่างด้านหลังกล้องก่อนทำลายตัวเองทิ้ง")]
@@ -20,13 +21,13 @@ public class MovingObstacle : MonoBehaviour
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         mainCam = Camera.main;
 
-        // ปรับทิศทางการหันหน้าให้ตรงกับทิศทางการวิ่ง (สมมติรูปต้นฉบับหันหน้าไปทางซ้าย)
+        // หันสไปร์ทให้ตรงกับทิศทางการเคลื่อนที่ โดยคำนึงถึงทิศในภาพต้นฉบับ
         if (autoFlipSprite && spriteRenderer != null)
         {
-            spriteRenderer.flipX = !moveLeft;
+            spriteRenderer.flipX = moveLeft == sourceFacesRight;
         }
     }
 

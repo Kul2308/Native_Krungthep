@@ -14,6 +14,8 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     public Image portraitImage;
 
     public Collider2D npcClickCollider;
+    [SerializeField] private Button nextDialogueButton;
+    [SerializeField] private bool allowAfterTutorial;
 
     [Header("Reward (ว่าง = ไม่ให้ของ)")]
     public ItemData giveItem;
@@ -81,7 +83,7 @@ public class NPCdiacs : MonoBehaviour, IInteractable
             return;
 
         // A completed tutorial means this dialogue already led into the quiz.
-        if (PlayerPrefs.GetInt("WaterMachineTutorialCompleted", 0) == 1)
+        if (!allowAfterTutorial && PlayerPrefs.GetInt("WaterMachineTutorialCompleted", 0) == 1)
             return;
 
         if (PauseController.IsGamePaused)
@@ -102,6 +104,12 @@ public class NPCdiacs : MonoBehaviour, IInteractable
 
         if (portraitImage != null)
             portraitImage.sprite = dialogueData.npcPortrait;
+
+        if (nextDialogueButton != null)
+        {
+            nextDialogueButton.onClick.AddListener(NextLine);
+            dialoguePanel.transform.SetAsLastSibling();
+        }
 
         dialoguePanel.SetActive(true);
 
@@ -267,10 +275,15 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     // จบบทสนทนา
     public void EndDialogue()
     {
+        if (!isDialogueActive) return;
+
         StopAllDialogueCoroutines();
 
         isDialogueActive = false;
         HasFinishedDialogue = true;
+
+        if (nextDialogueButton != null)
+            nextDialogueButton.onClick.RemoveListener(NextLine);
 
         // ให้ตอนจบ เฉพาะกรณีตั้งเป็น 0 หรือเลขเกินจำนวนประโยค (กันตั้งผิดแล้วไม่ได้ของเลย)
         int lineCount = (dialogueData != null && dialogueData.dialogueLines != null)
@@ -291,6 +304,22 @@ public class NPCdiacs : MonoBehaviour, IInteractable
         Debug.Log("Dialogue Ended: " + gameObject.name);
         Debug.Log("Time Scale: " + Time.timeScale);
         Debug.Log("Pause Status: " + PauseController.IsGamePaused);
+    }
+
+    private void OnDisable()
+    {
+        playerInsideDialogueTrigger = false;
+        if (!isDialogueActive) return;
+
+        StopAllDialogueCoroutines();
+        if (nextDialogueButton != null)
+            nextDialogueButton.onClick.RemoveListener(NextLine);
+
+        isDialogueActive = false;
+        hasTriggered = false;
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
+        PauseController.SetPause(false);
     }
 
     // ตรวจจับผู้เล่นเดินเข้าเขต NPC

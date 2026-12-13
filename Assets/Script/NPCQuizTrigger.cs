@@ -7,6 +7,8 @@ public class NPCQuizTrigger : MonoBehaviour
 {
     public Collider2D clickCollider;      // drag the NPC's Capsule Collider 2D here
     public NPCdiacs dialogue;           // drag the NPCdiatrig component here (auto-found if empty)
+    [SerializeField] private bool clickStartsDialogue;
+    [SerializeField] private QuizQuestion[] quizQuestions;
 
     // static = survives scene loads, so the quiz can only be opened once per NPC
     private static readonly HashSet<string> usedTriggers = new HashSet<string>();
@@ -22,12 +24,19 @@ public class NPCQuizTrigger : MonoBehaviour
         if (dialogue == null) dialogue = GetComponent<NPCdiacs>();
     }
 
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        opening = false;
+    }
+
     void Update()
     {
         if (opening) return;
         if (clickCollider == null || dialogue == null) return;
-        if (!dialogue.HasFinishedDialogue) return;       // only clickable after dialogue ends
-        if (PauseController.IsGamePaused) return;
+        bool dialogueFinished = dialogue.HasFinishedDialogue;
+        if (!dialogueFinished && !clickStartsDialogue) return;
+        if (PauseController.IsGamePaused || PauseController.LastPauseChangeFrame == Time.frameCount) return;
         if (usedTriggers.Contains(TriggerKey)) return;   // only once
         if (TutorialPanelClickToClose.BlocksPointerInputThisFrame) return;
         if (!Input.GetMouseButtonDown(0)) return;
@@ -38,20 +47,29 @@ public class NPCQuizTrigger : MonoBehaviour
         Vector2 worldPos = cam.ScreenToWorldPoint(Input.mousePosition);
         if (!clickCollider.OverlapPoint(worldPos)) return;
 
-        Debug.Log("clicked " + gameObject.name);
         opening = true;
-        StartCoroutine(OpenQuizPanel());
+        StartCoroutine(HandleNpcClick(dialogueFinished));
     }
 
-    IEnumerator OpenQuizPanel()
+    IEnumerator HandleNpcClick(bool dialogueFinished)
     {
         while (Input.GetMouseButton(0))
             yield return null;
 
-        QuizManager quiz = FindObjectOfType<QuizManager>();
-        if (quiz != null && quiz.OpenQuizPanel())
-            usedTriggers.Add(TriggerKey);
-
         opening = false;
+        if (PauseController.IsGamePaused) yield break;
+
+        if (!dialogueFinished)
+        {
+            if (!dialogue.HasFinishedDialogue)
+                dialogue.Interact();
+            yield break;
+        }
+
+        QuizManager quiz = QuizManager.Instance;
+        if (quiz != null && (quizQuestions != null && quizQuestions.Length > 0
+                ? quiz.OpenQuizPanel(quizQuestions)
+                : quiz.OpenQuizPanel()))
+            usedTriggers.Add(TriggerKey);
     }
 }

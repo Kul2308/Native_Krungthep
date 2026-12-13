@@ -5080,6 +5080,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7306e38362fb4f99bea018fae4539f9b, type: 3}
   - sceneName: TutorialChaseScene
     clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
+  - sceneName: Level1
+    clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
   - sceneName: Tut_Battle
     clip: {fileID: 8300000, guid: 81ca53607a4842879d30d6b9fb856cc4, type: 3}
   sampleScenePlaylist:

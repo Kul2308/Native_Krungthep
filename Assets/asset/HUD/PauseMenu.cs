@@ -11,27 +11,32 @@ public class PauseMenu : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (paused) Resume(); else Pause();
+            if (paused) Resume();
+            else if (PauseController.LastPauseChangeFrame != Time.frameCount) Pause();
         }
     }
 
     public void Pause()
     {
+        if (PauseController.IsGamePaused) return;
+
         pausePanel.SetActive(true);
-        Time.timeScale = 0f;   // freeze the game
+        PauseController.SetPause(true);
         paused = true;
     }
 
     public void Resume()
     {
+        if (!paused) return;
+
         pausePanel.SetActive(false);
-        Time.timeScale = 1f;
+        PauseController.SetPause(false);
         paused = false;
     }
 
     public void QuitGame()
     {
-        Time.timeScale = 1f;
+        PauseController.SetPause(false);
 
     #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;   // stops Play mode in the editor

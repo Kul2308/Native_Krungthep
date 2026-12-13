@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb27d65ff5ef7694ab1a85f9d60c50d3, type: 3}
+  m_Name: Yaowarat
+  m_EditorClassIdentifier: 
+  bossName: Lantern Dragon
+  maxHP: 400
+  sprite: {fileID: -737854567839009870, guid: 6dedb060d5a835b44890e619f1ec3839, type: 3}
+  animatorController: {fileID: 0}
+  moves:
+  - moveName: Firecracker Snap
+    type: 0
+    damage: 40
+    weight: 1
+    strength: 0
+    animTrigger: 
+    sfx: {fileID: 0}
+  - moveName: Crimson Coil Crush
+    type: 0
+    damage: 60
+    weight: 1
+    strength: 1
+    animTrigger: 
+    sfx: {fileID: 0}
+  - moveName: Chinatown Gate Charge
+    type: 1
+    damage: 0
+    weight: 1
+    strength: 0
+    animTrigger: 
+    sfx: {fileID: 0}
+  - moveName: Grand Yaowarat Parade
+    type: 0
+    damage: 100
+    weight: 0
+    strength: 2
+    animTrigger: 
+    sfx: {fileID: 0}
+  rewardItem: {fileID: 0}
+  rewardAmount: 1
+  rewardCard: {fileID: 0}

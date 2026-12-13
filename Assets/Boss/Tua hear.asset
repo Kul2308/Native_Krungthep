@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb27d65ff5ef7694ab1a85f9d60c50d3, type: 3}
   m_Name: Tua hear
   m_EditorClassIdentifier: 
-  bossName: Tua Hear
+  bossName: Water Monitor
   maxHP: 200
   sprite: {fileID: -3539708309827699639, guid: 9e496322d9996864fb09e67f92e091b3, type: 3}
   animatorController: {fileID: 0}
   moves:
-  - moveName: claw slash
+  - moveName: Claw slash
     type: 0
     damage: 15
     weight: 1

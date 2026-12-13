@@ -42,6 +42,7 @@ public class BattleManager : MonoBehaviour
 
     [Header("Items")]
     public int maxItemUsesPerBattle = 3;  // ใช้ได้กี่ครั้งต่อด่าน
+    public bool itemsCostTurn = false;   // ติ๊กเปิด = ใช้ไอเทมแล้วเสียเทิร์น (บอสตีกลับ) | ปิด = ใช้ฟรี
 
     [Header("Boss shared values")]
     public int ultiGainWhenHit = 10;
@@ -250,6 +251,7 @@ public class BattleManager : MonoBehaviour
     }
 
     // การใช้ไอเทมไม่เล่นอนิเมชันของสกิล (มีแค่เสียงกับตัวเลขลอย)
+    // การใช้ไอเทมไม่เล่นอนิเมชันของสกิล (มีแค่เสียงกับตัวเลขลอย)
     void OnUseItem(ItemData item)
     {
         if (State != BattleState.PlayerTurn || item == null) return;
@@ -260,9 +262,8 @@ public class BattleManager : MonoBehaviour
 
         itemUses++;
         ui.HideItems();
-        player.PlaySfx(item.sfx != null ? item.sfx : player.sfxRestore);
 
-        bool endsTurn = true;
+        bool endsTurn = itemsCostTurn;
 
         switch (item.effect)
         {
@@ -289,21 +290,24 @@ public class BattleManager : MonoBehaviour
                 break;
             case ItemEffect.ExtraTurn:
                 extraActions += 1;
-                endsTurn = false;                     // ไม่เสียเทิร์น: เลือกสกิลต่อได้เลย
+                endsTurn = false;                     // ไอเทมนี้ไม่เสียเทิร์นอยู่แล้ว
                 fx.Popup(player, "EXTRA TURN!", new Color(0.4f, 1f, 1f));
                 break;
         }
 
         ui.Log($"{player.displayName} used {item.itemName}  ({item.EffectText()})");
 
-        if (endsTurn)
+        // ไอเทมโจมตีฆ่าบอสได้ แม้ตั้งให้ใช้ฟรี ต้องส่งเข้าเช็คชนะ
+        if (endsTurn || boss.IsDead)
         {
             State = BattleState.Busy;
             StartCoroutine(EndPlayerTurn());
         }
-        else RefreshUI();
+        else
+        {
+            RefreshUI();   // ยังเป็นเทิร์นเรา เลือกสกิลหรือไอเทมต่อได้เลย
+        }
     }
-
     // ---------- Turn flow ----------
     IEnumerator EndPlayerTurn(float firstWait = 0.9f)
     {

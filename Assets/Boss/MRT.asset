@@ -23,21 +23,21 @@ MonoBehaviour:
     weight: 1
     strength: 0
     animTrigger: Attack
-    sfx: {fileID: 0}
+    sfx: {fileID: 8300000, guid: 64e216b04af8566449a33e8ae80d13bc, type: 3}
   - moveName: Door slam!
     type: 0
     damage: 15
     weight: 1
     strength: 1
     animTrigger: Heavy
-    sfx: {fileID: 0}
+    sfx: {fileID: 8300000, guid: d164009c55fc4474eaf36e81b6e42e3f, type: 3}
   - moveName: Processing...
     type: 1
     damage: 0
     weight: 1
     strength: 0
     animTrigger: Charge
-    sfx: {fileID: 0}
+    sfx: {fileID: 8300000, guid: 631c876d11a63dc4085e94b76093b677, type: 3}
   rewardItem: {fileID: 0}
   rewardAmount: 1
   rewardCard: {fileID: 11400000, guid: b28f832bfb5b08e4286c747d6a75de1a, type: 2}

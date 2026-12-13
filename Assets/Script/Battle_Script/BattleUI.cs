@@ -48,6 +48,10 @@ public class BattleUI : MonoBehaviour
     public bool darkenBarBackground = true;
     public Color barBackColor = new Color(0.12f, 0.12f, 0.16f, 1f);
 
+    [Header("Label outline (ชื่อบอส / NEXT MOVE)")]
+    public Color labelOutlineColor = Color.black;
+    public float labelOutlineSize = 3f;   // ใช้เลขเต็ม 2, 3, 4 (0 = ไม่มีขอบ)
+
     TMP_Text hpLabel, stmLabel, ultiLabel, bossHpLabel;
 
     void Awake()
@@ -57,6 +61,7 @@ public class BattleUI : MonoBehaviour
         ultiLabel = SetupBar(playerUlti, new Color(0.7f, 0.3f, 0.9f));
         bossHpLabel = SetupBar(bossHP, new Color(0.85f, 0.15f, 0.15f));
 
+        // ตั้งฟอนต์ก่อน แล้วค่อยใส่ขอบ (ขอบก๊อปฟอนต์จากตัวหลัก)
         if (pixelFont != null)
         {
             if (bossName) bossName.font = pixelFont;
@@ -64,6 +69,10 @@ public class BattleUI : MonoBehaviour
             if (resultText) resultText.font = pixelFont;
             if (statusText) statusText.font = pixelFont;
         }
+
+        if (bossName) ApplyPixelOutline(bossName, labelOutlineColor, labelOutlineSize);
+        if (intentText) ApplyPixelOutline(intentText, labelOutlineColor, labelOutlineSize);
+        if (statusText) ApplyPixelOutline(statusText, labelOutlineColor, labelOutlineSize);
 
         if (itemPanel) itemPanel.SetActive(false);
     }

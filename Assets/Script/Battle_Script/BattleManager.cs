@@ -95,7 +95,7 @@ public class BattleManager : MonoBehaviour
         if (bossData.animatorController != null && boss.animator != null)
             boss.animator.runtimeAnimatorController = bossData.animatorController;
 
-        if (BattleContext.PlayerStartHP >= 0) player.SetHP(BattleContext.PlayerStartHP);
+        player.SetHP(BattleContext.ResolveStartingHP(gameObject.scene.name, player.maxHP));
 
         ui.SetSkillLabels(
             $"Normal Attack\nDMG {attackDmg} | STM -{attackCost}",

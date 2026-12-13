@@ -20,9 +20,6 @@ public class CardCollectionScreen : MonoBehaviour
     public Button closeButton;        // optional
     public KeyCode toggleKey = KeyCode.C;
 
-    [Header("Fallback cards (used only when the collection is empty)")]
-    public List<CollectedCard> testCards = new List<CollectedCard>();
-
     [Header("Other screens")]
     public InventoryScreen inventory; // closed automatically when this opens (optional)
 
@@ -129,23 +126,18 @@ public class CardCollectionScreen : MonoBehaviour
         return false;
     }
 
-    // Prefer the real card collection. Keep the inspector list as a useful
-    // fallback while no cards have been unlocked yet.
     List<CollectedCard> GetCards()
     {
-        if (CardCollectionManager.Instance != null)
-        {
-            List<CollectedCard> unlocked = new List<CollectedCard>();
-            foreach (CardData data in CardCollectionManager.Instance.unlockedCards)
-            {
-                if (data == null || data.cardPrefab == null) continue;
-                unlocked.Add(BuildDisplayCard(data));
-            }
+        var unlocked = new List<CollectedCard>();
+        if (CardCollectionManager.Instance == null) return unlocked;
 
-            return unlocked;
+        foreach (CardData data in CardCollectionManager.Instance.unlockedCards)
+        {
+            if (data == null || data.cardPrefab == null) continue;
+            unlocked.Add(BuildDisplayCard(data));
         }
 
-        return new List<CollectedCard>(testCards);
+        return unlocked;
     }
 
     CollectedCard BuildDisplayCard(CardData data)
@@ -177,7 +169,8 @@ public class CardCollectionScreen : MonoBehaviour
             cardName = nameLabel != null ? nameLabel.text : data.cardID,
             hp = hp,
             description = description,
-            image = artwork != null ? artwork.sprite : null
+            image = artwork != null ? artwork.sprite : null,
+            prefab = prefab
         };
     }
 

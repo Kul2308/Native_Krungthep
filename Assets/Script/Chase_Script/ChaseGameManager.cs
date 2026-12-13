@@ -53,7 +53,7 @@ public class ChaseGameManager : MonoBehaviour
         timeRemaining = surviveDuration;
         currentHits = 0;
         TotalHitsTaken = 0;
-        StartingHpMultiplier = 1.0f;
+        UpdateStartingHpMultiplier();
     }
 
     void Update()
@@ -77,10 +77,9 @@ public class ChaseGameManager : MonoBehaviour
         currentHits++;
         TotalHitsTaken = currentHits;
 
-        int index = Mathf.Clamp(currentHits, 0, hpPercentByHits.Length - 1);
-        float currentPercent = hpPercentByHits[index];
+        UpdateStartingHpMultiplier();
 
-        Debug.Log($"ชนครั้งที่ {currentHits}/{maxHits} | เลือดที่จะเหลือเข้าฉากบอส: {currentPercent * 100f}%");
+        Debug.Log($"ชนครั้งที่ {currentHits}/{maxHits} | เลือดที่จะเหลือเข้าฉากบอส: {StartingHpMultiplier * 100f}%");
 
         if (currentHits >= maxHits)
         {
@@ -88,13 +87,17 @@ public class ChaseGameManager : MonoBehaviour
         }
     }
 
+    private void UpdateStartingHpMultiplier()
+    {
+        StartingHpMultiplier = hpPercentByHits == null || hpPercentByHits.Length == 0
+            ? 1f
+            : Mathf.Clamp01(hpPercentByHits[Mathf.Min(currentHits, hpPercentByHits.Length - 1)]);
+    }
+
     private void EndChasePhase(string reason)
     {
         if (isPhaseEnded) return;
         isPhaseEnded = true;
-
-        int index = Mathf.Clamp(currentHits, 0, hpPercentByHits.Length - 1);
-        StartingHpMultiplier = hpPercentByHits[index];
 
         Debug.Log($"จบ Chase Phase ({reason}) -> ส่งค่าเลือด {StartingHpMultiplier * 100f}% ไปฉาก {bossBattleSceneName}");
 
@@ -120,6 +123,7 @@ public class ChaseGameManager : MonoBehaviour
     private IEnumerator PlayBossIntroThenLoad()
     {
         yield return PlayCutscene(bossIntroVideos, GetComponent<SceneBackgroundMusicFallback>());
+        BattleContext.PrepareChaseBattle(bossBattleSceneName, StartingHpMultiplier);
         SceneManager.LoadScene(bossBattleSceneName);
     }
 

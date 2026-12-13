@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class CardSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("References")]
+    [SerializeField] private RectTransform cardFrame;
     public Image cardImage;
     public TMP_Text nameText;   // optional
     public TMP_Text hpText;     // optional
@@ -16,6 +17,8 @@ public class CardSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public Button button;       // optional, used for click
 
     CollectedCard current;
+    GameObject displayedPrefab;
+    RectTransform displayedCard;
     bool tooltipShown;
 
     public void Fill(CollectedCard card, Action<CollectedCard> onPick)
@@ -23,20 +26,18 @@ public class CardSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         current = card;
         gameObject.SetActive(true);
 
-        if (cardImage != null)
+        if (!ShowCardPrefab(card.prefab))
         {
-            cardImage.sprite = card.image;
-            cardImage.enabled = card.image != null;
+            if (cardImage != null)
+            {
+                cardImage.sprite = card.image;
+                cardImage.enabled = card.image != null;
+            }
+
+            if (nameText != null) nameText.text = card.cardName;
+            if (hpText != null) hpText.text = "HP " + card.hp;
+            if (descriptionText != null) descriptionText.text = card.description;
         }
-
-        if (nameText != null)
-            nameText.text = card.cardName;
-
-        if (hpText != null)
-            hpText.text = "HP " + card.hp;
-
-        if (descriptionText != null)
-            descriptionText.text = card.description;
 
         if (button != null)
         {
@@ -45,6 +46,36 @@ public class CardSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                 button.onClick.AddListener(() => onPick(card));
             button.interactable = onPick != null;
         }
+    }
+
+    bool ShowCardPrefab(GameObject prefab)
+    {
+        if (cardFrame == null) return false;
+
+        if (displayedPrefab != prefab)
+        {
+            if (displayedCard != null)
+            {
+                displayedCard.gameObject.SetActive(false);
+                Destroy(displayedCard.gameObject);
+            }
+
+            displayedPrefab = prefab;
+            displayedCard = null;
+            if (prefab != null && prefab.TryGetComponent(out RectTransform cardRect))
+            {
+                displayedCard = Instantiate(cardRect, cardFrame.parent, false);
+                displayedCard.anchoredPosition = cardFrame.anchoredPosition;
+                displayedCard.localScale = cardFrame.localScale;
+                foreach (Graphic graphic in displayedCard.GetComponentsInChildren<Graphic>(true))
+                    graphic.raycastTarget = false;
+            }
+        }
+
+        bool hasPrefab = displayedCard != null;
+        cardFrame.gameObject.SetActive(!hasPrefab);
+        if (nameText != null) nameText.enabled = !hasPrefab;
+        return hasPrefab;
     }
 
     public void Hide()

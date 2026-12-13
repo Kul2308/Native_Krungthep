@@ -14,6 +14,7 @@ public class CollectedCard
     public int hp;
     [TextArea] public string description;
     public Sprite image;
+    [NonSerialized] public GameObject prefab;
 }
 
 // Card version of ItemGrid: same paging / empty-label / font logic,

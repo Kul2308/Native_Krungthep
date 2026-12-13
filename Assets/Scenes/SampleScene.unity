@@ -1049,7 +1049,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869caa49f2518b5499b527e588bd137e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cardImage: {fileID: 727982184}
+  cardFrame: {fileID: 1972429535}
+  cardImage: {fileID: 1972429536}
   nameText: {fileID: 2072389727}
   hpText: {fileID: 0}
   descriptionText: {fileID: 0}
@@ -7960,72 +7961,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 941163347}
   m_CullTransparentMesh: 1
---- !u!1 &960016025
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 960016026}
-  - component: {fileID: 960016027}
-  m_Layer: 5
-  m_Name: Cardcollection
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &960016026
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 960016025}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2022132429}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &960016027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 960016025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d71ea58a9abebf84eb193a493a4bb884, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 8054062329701157264}
-  grid: {fileID: 8054062329701157265}
-  viewer: {fileID: 0}
-  clickCardGoesToNext: 1
-  openButton: {fileID: 0}
-  closeButton: {fileID: 0}
-  toggleKey: 99
-  testCards:
-  - cardName: MRT
-    hp: 70
-    description: wild
-    image: {fileID: -6722144971760219768, guid: 456c6f2797a0eaa45b88c0f9b793532a, type: 3}
-  inventory: {fileID: 400379974}
-  closeOnClickOutside: 1
-  insideArea: {fileID: 4399839749843243652}
-  closeOnEscape: 1
-  ignoreAreas:
-  - {fileID: 878809837}
 --- !u!1 &960178425
 GameObject:
   m_ObjectHideFlags: 0
@@ -9461,7 +9396,6 @@ MonoBehaviour:
   openButton: {fileID: 1127668381}
   closeButton: {fileID: 0}
   toggleKey: 99
-  testCards: []
   inventory: {fileID: 400379974}
   closeOnClickOutside: 1
   insideArea: {fileID: 4399839749843243652}
@@ -17243,7 +17177,6 @@ RectTransform:
   - {fileID: 998224129}
   - {fileID: 622514428}
   - {fileID: 16916735}
-  - {fileID: 960016026}
   - {fileID: 154720889}
   - {fileID: 4399839749843243652}
   - {fileID: 1127668380}

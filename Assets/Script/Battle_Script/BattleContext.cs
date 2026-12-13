@@ -18,6 +18,26 @@ public static class BattleContext
     public static int PlayerHPLeft;
     public static int PendingQuizUltiBonus;
 
+    private static string chaseBattleScene;
+    private static float chaseHpMultiplier = 1f;
+
+    internal static void PrepareChaseBattle(string sceneName, float hpMultiplier)
+    {
+        chaseBattleScene = sceneName;
+        chaseHpMultiplier = Mathf.Clamp01(hpMultiplier);
+    }
+
+    internal static int ResolveStartingHP(string sceneName, int maxHP)
+    {
+        bool enteredFromChase = chaseBattleScene == sceneName;
+        chaseBattleScene = null;
+
+        if (enteredFromChase)
+            return Mathf.Max(1, Mathf.RoundToInt(maxHP * chaseHpMultiplier));
+
+        return PlayerStartHP >= 0 ? PlayerStartHP : maxHP;
+    }
+
     public static void AwardQuizUlti(int amount)
     {
         PendingQuizUltiBonus = Mathf.Max(0, PendingQuizUltiBonus + amount);
@@ -26,6 +46,7 @@ public static class BattleContext
     // เกมหลักเรียกอันนี้เพื่อเริ่มสู้
     public static void Begin(BossData boss, string returnScene, int playerHP = -1)
     {
+        chaseBattleScene = null;
         Boss = boss;
         ReturnScene = returnScene;
         PlayerStartHP = playerHP;
@@ -36,6 +57,7 @@ public static class BattleContext
     // เกมหลักเรียกหลังอ่านผลเสร็จ
     public static void Clear()
     {
+        chaseBattleScene = null;
         Boss = null;
         ReturnScene = null;
         PlayerStartHP = -1;

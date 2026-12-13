@@ -1259,6 +1259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869caa49f2518b5499b527e588bd137e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cardFrame: {fileID: 1972429535}
   cardImage: {fileID: 1972429536}
   nameText: {fileID: 2072389727}
   hpText: {fileID: 0}
@@ -2972,8 +2973,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81a2554db8aa7f40a0d72294a1c08fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  unlockedCards:
-  - {fileID: 11400000, guid: b28f832bfb5b08e4286c747d6a75de1a, type: 2}
+  unlockedCards: []
 --- !u!4 &345705915
 Transform:
   m_ObjectHideFlags: 0
@@ -9662,7 +9662,6 @@ MonoBehaviour:
   openButton: {fileID: 1127668381}
   closeButton: {fileID: 0}
   toggleKey: 99
-  testCards: []
   inventory: {fileID: 420423950}
   closeOnClickOutside: 1
   insideArea: {fileID: 4399839749843243652}

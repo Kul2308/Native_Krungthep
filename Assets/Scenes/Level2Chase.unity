@@ -496,7 +496,7 @@ MonoBehaviour:
   - 0.9
   - 0.8
   - 0.65
-  bossBattleSceneName: Level2Battle
+  bossBattleSceneName: Level3
   transitionDelay: 1.1
   gameOverOnMaxHits: 1
   bossIntroVideos: []
@@ -1234,11 +1234,7 @@ Transform:
   m_GameObject: {fileID: 1006864310}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-<<<<<<< Updated upstream
-  m_LocalPosition: {x: -10.49, y: -1.02, z: 10}
-=======
   m_LocalPosition: {x: -8.45, y: -0.95, z: 10}
->>>>>>> Stashed changes
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1263,11 +1259,7 @@ MonoBehaviour:
   floatFrequency: 4
   spinDegreesPerSecond: -55
   moveCloserOnHit: 1
-<<<<<<< Updated upstream
-  stepCloserDistance: 1.8
-=======
   stepCloserDistance: 1.05
->>>>>>> Stashed changes
   lerpSpeed: 5
 --- !u!212 &1006864313
 SpriteRenderer:

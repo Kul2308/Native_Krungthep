@@ -494,8 +494,9 @@ MonoBehaviour:
   - 0.9
   - 0.8
   - 0.65
-  bossBattleSceneName: Tut_Battle
+  bossBattleSceneName: Level1_Battle
   transitionDelay: 0.8
+  bossIntroVideos: []
 --- !u!4 &254534909
 Transform:
   m_ObjectHideFlags: 0

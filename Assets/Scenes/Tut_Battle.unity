@@ -4107,6 +4107,7 @@ GameObject:
   - component: {fileID: 1203380551}
   - component: {fileID: 1203380550}
   - component: {fileID: 1203380549}
+  - component: {fileID: 1203380552}
   m_Layer: 0
   m_Name: boss
   m_TagString: Untagged
@@ -4192,7 +4193,7 @@ SpriteRenderer:
   m_SortingLayerID: 158196799
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6722144971760219768, guid: 456c6f2797a0eaa45b88c0f9b793532a, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4200,7 +4201,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1203380551
@@ -4212,12 +4213,34 @@ Transform:
   m_GameObject: {fileID: 1203380548}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.9609, y: -0.45, z: 0}
+  m_LocalPosition: {x: 4.02, y: 0.44, z: 0}
   m_LocalScale: {x: 0.9125646, y: 0.8954, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1203380552
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203380548}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 93dba8e256beca748a021293cc8ec37b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1317099517
 GameObject:
   m_ObjectHideFlags: 0
@@ -7110,12 +7133,12 @@ SpriteRenderer:
   m_SortingLayerID: 158196799
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1618274398577234332, guid: 8f9663dceea20da4a8b5297f562e5acb, type: 3}
+  m_Sprite: {fileID: -1240713276836497428, guid: 7a1e98a2d7ff9464cae7124270a438ce, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.73, y: 4.16}
+  m_Size: {x: 3.9038122, y: 5.2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -7130,7 +7153,7 @@ Transform:
   m_GameObject: {fileID: 1963477235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.5644, y: -0.2957, z: 0}
+  m_LocalPosition: {x: -5.13, y: -3.2, z: 0}
   m_LocalScale: {x: 1.3768846, y: 1.3219031, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7192,7 +7215,9 @@ MonoBehaviour:
   boss: {fileID: 1203380549}
   ui: {fileID: 771703681}
   fx: {fileID: 1887908897}
-  defaultBoss: {fileID: 11400000, guid: 25dfbd52999a7414f93d2a94be10a742, type: 2}
+  winPanel: {fileID: 0}
+  winRewardText: {fileID: 0}
+  defaultBoss: {fileID: 11400000, guid: cd88154062aef8f4fb8294e18276afe8, type: 2}
   fallbackReturnScene: WinScreen
   endDelay: 2
   testItems:
@@ -7210,6 +7235,21 @@ MonoBehaviour:
   maxItemUsesPerBattle: 3
   ultiGainWhenHit: 10
   chargeMultiplier: 2
+--- !u!4 &1967335892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1967335890}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 938.86395, y: 518.8681, z: -4.43572}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1967335893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7229,21 +7269,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
   - {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
   volume: 0.55
---- !u!4 &1967335892
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1967335890}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 938.86395, y: 518.8681, z: -4.43572}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1986747032
 GameObject:
   m_ObjectHideFlags: 0

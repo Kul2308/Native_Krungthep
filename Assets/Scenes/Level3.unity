@@ -574,7 +574,7 @@ GameObject:
   - component: {fileID: 301490608}
   - component: {fileID: 301490607}
   m_Layer: 0
-  m_Name: Uncle Chai - Coconut Vendor
+  m_Name: Auntie Lin - Dim Sum Vendor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -596,38 +596,38 @@ MonoBehaviour:
   dialogue: {fileID: 301490608}
   clickStartsDialogue: 1
   quizQuestions:
-  - question: "Before they became shops, what were these brick buildings?"
+  - question: "What cooks the dumplings in my basket?"
     answers:
-    - "A railway station"
-    - "A royal palace"
-    - "Riverside warehouses"
-    - "A floating school"
-    correctAnswerIndexes: 02000000
-    explanation: "The market reuses shipping warehouses from the old waterfront."
-  - question: "What drink is Uncle Chai holding?"
-    answers:
-    - "Iced coffee"
-    - "Sugarcane juice"
-    - "Thai milk tea"
-    - "Fresh coconut water"
-    correctAnswerIndexes: 03000000
-    explanation: "Chai opens a young coconut and serves the water straight from the shell."
-  - question: "What is khao niao mamuang?"
-    answers:
-    - "Mango sticky rice"
-    - "Fried bananas"
-    - "A coconut pancake"
-    - "Grilled sticky rice"
+    - "Steam"
+    - "A charcoal grill"
+    - "Cold water"
+    - "A freezer"
     correctAnswerIndexes: 00000000
-    explanation: "Khao niao mamuang is mango served with sticky rice, often topped with coconut cream."
-  - question: "Which phrase asks for a less sweet drink?"
+    explanation: "Steam"
+  - question: "What can you find at the food stalls after dark?"
     answers:
-    - "Mai phet"
-    - "Wan noi"
-    - "Mai sai nam khaeng"
-    - "Phet mak"
+    - "Boat tickets"
+    - "Street snacks"
+    - "Train maps"
+    - "Fishing nets"
     correctAnswerIndexes: 01000000
-    explanation: "Wan noi means less sweet. Mai sai nam khaeng asks for no ice."
+    explanation: "Street snacks"
+  - question: "Where should you stand while you wait for food?"
+    answers:
+    - "In the traffic lane"
+    - "In a doorway"
+    - "In the queue with space for others"
+    - "In front of the cashier"
+    correctAnswerIndexes: 02000000
+    explanation: "In the queue with space for others"
+  - question: "Which snack did I make today?"
+    answers:
+    - "Pancakes"
+    - "Toast"
+    - "Coconut ice cream"
+    - "Siu mai"
+    correctAnswerIndexes: 03000000
+    explanation: "Siu mai"
 --- !u!212 &73376702
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -672,7 +672,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 746967525d1a45b2b50c71b6c0377ac6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 06eec79374e44ba7b284a87fc36ce90b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1082,8 +1082,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1495,8 +1495,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1869,7 +1869,7 @@ GameObject:
   - component: {fileID: 1656194115}
   - component: {fileID: 1656194116}
   m_Layer: 0
-  m_Name: P' Nok - Pier Dispatcher
+  m_Name: Mei - Chinatown Walking Guide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1943,38 +1943,38 @@ MonoBehaviour:
   dialogue: {fileID: 1656194115}
   clickStartsDialogue: 1
   quizQuestions:
-  - question: "Which river runs past Asiatique?"
+  - question: "Which landmark marks the entrance to Yaowarat?"
     answers:
-    - "Ping"
-    - "Chao Phraya"
-    - "Mekong"
-    - "Tha Chin"
+    - "Victory Monument"
+    - "Odeon Gate"
+    - "The Giant Swing"
+    - "Asiatique Sky"
     correctAnswerIndexes: 01000000
-    explanation: "Asiatique sits on the Bangkok bank of the Chao Phraya River."
-  - question: "What kind of boat brings visitors to this pier?"
+    explanation: "Odeon Gate"
+  - question: "What is the safer place to walk?"
     answers:
-    - "A fishing trawler"
-    - "A floating restaurant"
-    - "A river shuttle"
-    - "A swan pedal boat"
+    - "The middle lane"
+    - "Between parked cars"
+    - "The pavement"
+    - "A bus lane"
     correctAnswerIndexes: 02000000
-    explanation: "A passenger shuttle connects the waterfront to other stops along the river."
-  - question: "What is the long walkway along the river called?"
+    explanation: "The pavement"
+  - question: "What should you do before crossing the road?"
     answers:
-    - "A boardwalk"
-    - "An alley"
-    - "A skywalk"
-    - "A gangway"
+    - "Look both ways"
+    - "Look at your phone"
+    - "Follow the closest taxi"
+    - "Run without looking"
     correctAnswerIndexes: 00000000
-    explanation: "The boardwalk follows the waterfront. The gangway is the short crossing used to board a boat."
-  - question: "Which emblem is on the Asiatique pier sign in this scene?"
+    explanation: "Look both ways"
+  - question: "What drink did I point out?"
     answers:
-    - "A lotus"
-    - "A crown"
-    - "A train"
-    - "An anchor"
+    - "Orange soda"
+    - "Coconut water"
+    - "Coffee"
+    - "Chrysanthemum tea"
     correctAnswerIndexes: 03000000
-    explanation: "Look at the sign above the pier shelter. The anchor marks the waterfront."
+    explanation: "Chrysanthemum tea"
 --- !u!212 &212187561
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2019,7 +2019,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 7dfe838595894cadb5a1e9235768caab, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a3751bc78ca04843bb178a193d04baeb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2164,8 +2164,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2710,7 +2710,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddbd7472d405527458f5ef5dbbef64f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogueData: {fileID: 11400000, guid: 86b6d772c41a41de8c4595776933db47, type: 2}
+  dialogueData: {fileID: 11400000, guid: b81b35e686e04784b41f0ac95a2ff0bf, type: 2}
   dialoguePanel: {fileID: 535128035}
   dialogueText: {fileID: 838058686}
   nameText: {fileID: 287826926}
@@ -3351,7 +3351,7 @@ GameObject:
   - component: {fileID: 1808905760}
   - component: {fileID: 1808905761}
   m_Layer: 0
-  m_Name: Mali - Asiatique Sky Attendant
+  m_Name: Seng - Gold Shop Clerk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3425,38 +3425,38 @@ MonoBehaviour:
   dialogue: {fileID: 1808905760}
   clickStartsDialogue: 1
   quizQuestions:
-  - question: "What's the name of the big Ferris wheel here?"
+  - question: "What kind of shop do I work in?"
     answers:
-    - "Asiatique Sky"
-    - "Bangkok Eye"
-    - "Chao Phraya Tower"
-    - "Riverfront Flyer"
+    - "Gold shop"
+    - "Bike shop"
+    - "Flower shop"
+    - "Bookshop"
     correctAnswerIndexes: 00000000
-    explanation: "Asiatique Sky is the observation wheel above the plaza."
-  - question: "About how tall is Asiatique Sky?"
+    explanation: "Gold shop"
+  - question: "What do I use to weigh a piece of gold?"
     answers:
-    - "20 metres"
-    - "40 metres"
-    - "60 metres"
-    - "100 metres"
+    - "A compass"
+    - "A clock"
+    - "A scale"
+    - "A ruler"
     correctAnswerIndexes: 02000000
-    explanation: "The wheel rises about 60 metres above the riverfront."
-  - question: "What do passengers sit inside on the wheel?"
+    explanation: "A scale"
+  - question: "What should you keep after buying something here?"
     answers:
-    - "A shuttle boat"
-    - "A gondola"
-    - "A cable-car station"
-    - "A rooftop terrace"
+    - "The queue rope"
+    - "The receipt"
+    - "A street cone"
+    - "The display tray"
     correctAnswerIndexes: 01000000
-    explanation: "Passengers board enclosed gondolas fixed around the rim."
-  - question: "What is stamped on the brass souvenir token?"
+    explanation: "The receipt"
+  - question: "What does the little charm look like?"
     answers:
-    - "A coconut"
-    - "A warehouse roof"
-    - "A shuttle boat"
-    - "A Ferris wheel"
+    - "A ferry"
+    - "A bicycle"
+    - "A wheel"
+    - "A gold ingot"
     correctAnswerIndexes: 03000000
-    explanation: "The small Ferris wheel on the token matches the landmark above the plaza."
+    explanation: "A gold ingot"
 --- !u!212 &421728262
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3501,7 +3501,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 2121962607ab483c82fe1ee1d586e2dd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5c7a4ce34db54b309c20b61f62b139e5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5329,16 +5329,12 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7306e38362fb4f99bea018fae4539f9b, type: 3}
   - sceneName: Quiz
     clip: {fileID: 8300000, guid: 7306e38362fb4f99bea018fae4539f9b, type: 3}
-  - sceneName: TutorialChaseScene
-    clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
   - sceneName: Level1
-    clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
-  - sceneName: Tut_Battle
-    clip: {fileID: 8300000, guid: 81ca53607a4842879d30d6b9fb856cc4, type: 3}
-  sampleScenePlaylist:
-  - {fileID: 8300000, guid: ececeba6f7a84ec692127e6335482003, type: 3}
-  - {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
-  - {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
+    clip: {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
+  - sceneName: Level2
+    clip: {fileID: 8300000, guid: ececeba6f7a84ec692127e6335482003, type: 3}
+  - sceneName: Level3
+    clip: {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
   uiClickSfx: {fileID: 8300000, guid: f64de2d991aebd6409274a56fc81ed8a, type: 3}
   pickupSfx: {fileID: 8300000, guid: 44b1b259e41aa1f449775e53038857ef, type: 3}
   quizAnswerSfx: {fileID: 8300000, guid: 4df28192fc99432bb991569cd946e82d, type: 3}
@@ -9075,8 +9071,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9861,8 +9857,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11714,8 +11710,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14010,8 +14006,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -14211,7 +14207,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddbd7472d405527458f5ef5dbbef64f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogueData: {fileID: 11400000, guid: 15141f466b3046f0a8b9d822a3ae01fe, type: 2}
+  dialogueData: {fileID: 11400000, guid: 9c8f5bad9dc7429fb5158613cc073143, type: 2}
   dialoguePanel: {fileID: 535128035}
   dialogueText: {fileID: 838058686}
   nameText: {fileID: 287826926}
@@ -15041,7 +15037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddbd7472d405527458f5ef5dbbef64f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogueData: {fileID: 11400000, guid: 3aa2c63838c646eaaa37582ee0860bea, type: 2}
+  dialogueData: {fileID: 11400000, guid: eef833e76c6b4afba196efc8fbaeaf10, type: 2}
   dialoguePanel: {fileID: 535128035}
   dialogueText: {fileID: 838058686}
   nameText: {fileID: 287826926}
@@ -16056,8 +16052,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16904,7 +16900,7 @@ Transform:
   m_GameObject: {fileID: 1931931588}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.3, y: -1.16, z: -0.016649842}
+  m_LocalPosition: {x: 6.65, y: -1.16, z: -0.016649842}
   m_LocalScale: {x: 1.5826, y: 4.0538673, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18951,8 +18947,8 @@ Transform:
   m_GameObject: {fileID: 210985323770000000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.09, y: -0.51, z: 0}
-  m_LocalScale: {x: 0.95, y: 0.14, z: 1}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.045, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 793441161000004001}
@@ -19038,8 +19034,8 @@ Transform:
   m_GameObject: {fileID: 210985323770000003}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.09, y: -1.96, z: 0}
-  m_LocalScale: {x: 0.95, y: 0.14, z: 1}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.045, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 793441161000004006}
@@ -19120,7 +19116,7 @@ GameObject:
   - component: {fileID: 793441161000004002}
   - component: {fileID: 793441161000004004}
   m_Layer: 0
-  m_Name: Waterbottle Pickup
+  m_Name: Chrysanthemum Tea Pickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19136,7 +19132,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.25, y: -2.48, z: 0}
-  m_LocalScale: {x: 0.45, y: 0.45, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 210985323770000001}
@@ -19186,7 +19182,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.466667, y: 1.844444}
+  m_Size: {x: 0.66, y: 0.83}
   m_EdgeRadius: 0
 --- !u!212 &793441161000004003
 SpriteRenderer:
@@ -19232,7 +19228,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 7268507127421039959, guid: b85e957cb839f4742a3a933d4e43eafc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a9d956367c7146469e7f1e64162ee165, type: 3}
   m_Color: {r: 0.89, g: 0.88, b: 0.82, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19255,7 +19251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1307680d5cc72714998935d4abd174f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 11400000, guid: 63d371f37e729474e9f2c7942589ad13, type: 2}
+  item: {fileID: 11400000, guid: 8a4645f11d074731b357183a85890539, type: 2}
   amount: 1
   uniqueId: level3_yaowarat_bottled_water
 --- !u!1 &793441161000004005
@@ -19271,7 +19267,7 @@ GameObject:
   - component: {fileID: 793441161000004007}
   - component: {fileID: 793441161000004009}
   m_Layer: 0
-  m_Name: Nam Som Pickup
+  m_Name: Siu Mai Basket Pickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19287,7 +19283,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.1, y: -2.39, z: 0}
-  m_LocalScale: {x: 0.127, y: 0.127, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 210985323770000004}
@@ -19337,7 +19333,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.196850, y: 6.535433}
+  m_Size: {x: 0.66, y: 0.83}
   m_EdgeRadius: 0
 --- !u!212 &793441161000004008
 SpriteRenderer:
@@ -19383,7 +19379,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -3035771194121673160, guid: c3e26ab9a64abee4383cf8fc3a6c8b72, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9048770727364257aa191b45f10f1758, type: 3}
   m_Color: {r: 0.89, g: 0.88, b: 0.82, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -19406,7 +19402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1307680d5cc72714998935d4abd174f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 11400000, guid: e0bc867aa55ed554e97b5e32889cc318, type: 2}
+  item: {fileID: 11400000, guid: 12ebb3fed5514353b6b6878a33990e6f, type: 2}
   amount: 1
   uniqueId: level3_yaowarat_nam_som
 --- !u!224 &1091890437554840212
@@ -20656,7 +20652,7 @@ GameObject:
   - component: {fileID: 764011909400000012}
   - component: {fileID: 764011909400000014}
   m_Layer: 0
-  m_Name: Kai Tod Pickup
+  m_Name: Gold Ingot Charm Pickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20672,7 +20668,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.6, y: -2.47, z: 0}
-  m_LocalScale: {x: 0.28, y: 0.28, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 764011909400000016}
@@ -20722,7 +20718,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.357143, y: 2.964286}
+  m_Size: {x: 0.66, y: 0.83}
   m_EdgeRadius: 0
 --- !u!212 &764011909400000013
 SpriteRenderer:
@@ -20768,7 +20764,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 111594563999978896, guid: 802c9ba4ca6755041a3918ebe686a6ad, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0248a3471bdf476da386a143a935bd14, type: 3}
   m_Color: {r: 0.89, g: 0.88, b: 0.82, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20791,7 +20787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1307680d5cc72714998935d4abd174f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 11400000, guid: 2e5d2e917c47bae4d91c5446d676eb6f, type: 2}
+  item: {fileID: 11400000, guid: d58c56230fd64023b9c288c54d9c993d, type: 2}
   amount: 1
   uniqueId: level3_yaowarat_kai_tod
 --- !u!1 &764011909400000015
@@ -20820,8 +20816,8 @@ Transform:
   m_GameObject: {fileID: 764011909400000015}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.09, y: -0.91, z: 0}
-  m_LocalScale: {x: 0.95, y: 0.14, z: 1}
+  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.045, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 764011909400000011}

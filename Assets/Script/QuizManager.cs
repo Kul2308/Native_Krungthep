@@ -82,7 +82,7 @@ public class QuizManager : MonoBehaviour
         thaiFallback = TMP_FontAsset.CreateFontAsset(thaiFallbackFont);
         if (thaiFallback == null) return;
 
-        // The question and answer labels share the SampleScene font.
+        // The question and answer labels share one font asset.
         quizTextFont = questionText.font;
         quizTextFont.fallbackFontAssetTable ??= new System.Collections.Generic.List<TMP_FontAsset>();
         quizTextFont.fallbackFontAssetTable.Add(thaiFallback);
@@ -257,7 +257,13 @@ public class QuizManager : MonoBehaviour
     void ApplyQuizStyle()
     {
         StyleText(questionNumberText, 21, AccentText, TextAlignmentOptions.Center, true);
-        StyleText(questionText, 32, InkText, TextAlignmentOptions.Center, false);
+        StyleText(questionText, 34, InkText, TextAlignmentOptions.Center, true);
+        if (questionText != null)
+        {
+            questionText.enableAutoSizing = true;
+            questionText.fontSizeMin = 24;
+            questionText.fontSizeMax = 34;
+        }
         StyleText(feedbackText, 21, SuccessText, TextAlignmentOptions.Center, true);
         StyleText(resultTitle, 42, AccentText, TextAlignmentOptions.Center, true);
         StyleText(scoreText, 32, InkText, TextAlignmentOptions.Center, true);
@@ -277,10 +283,10 @@ public class QuizManager : MonoBehaviour
         foreach (TMP_Text answer in answerButtonTexts)
         {
             if (answer == null) continue;
-            StyleText(answer, 29, InkText, TextAlignmentOptions.MidlineLeft, false);
+            StyleText(answer, 30, InkText, TextAlignmentOptions.MidlineLeft, true);
             answer.enableAutoSizing = true;
-            answer.fontSizeMin = 20;
-            answer.fontSizeMax = 29;
+            answer.fontSizeMin = 22;
+            answer.fontSizeMax = 30;
             answer.margin = new Vector4(28, 4, 20, 4);
         }
     }

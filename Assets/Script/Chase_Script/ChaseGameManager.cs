@@ -129,7 +129,7 @@ public class ChaseGameManager : MonoBehaviour
             yield break;
 
         if (GameplayAudioManager.Instance != null)
-            GameplayAudioManager.Instance.StopBackgroundMusicForCutscene();
+            GameplayAudioManager.Instance.StopSceneAudio();
         else if (fallback != null)
             fallback.StopForCutscene();
 
@@ -222,6 +222,7 @@ public class ChaseGameManager : MonoBehaviour
         }
 
         player.Stop();
+        videoAudio.Stop();
         player.targetTexture = null;
         if (renderTexture != null)
         {

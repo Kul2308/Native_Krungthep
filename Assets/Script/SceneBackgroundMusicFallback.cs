@@ -16,13 +16,7 @@ public class SceneBackgroundMusicFallback : MonoBehaviour
 
     void Start()
     {
-        // Normal gameplay already has the persistent manager from Main_Menu or SampleScene.
-        if (GameplayAudioManager.Instance != null)
-        {
-            GameplayAudioManager.Instance.EnsureBackgroundMusicForActiveScene();
-            enabled = false;
-            return;
-        }
+        if (GameplayAudioManager.Instance != null) return;
 
         localSource = GetComponent<AudioSource>();
         if (localSource == null) localSource = gameObject.AddComponent<AudioSource>();
@@ -59,7 +53,7 @@ public class SceneBackgroundMusicFallback : MonoBehaviour
             localSource.Stop();
     }
 
-    AudioClip PickTrack()
+    internal AudioClip PickTrack()
     {
         if (playlist == null || playlist.Length == 0) return null;
 

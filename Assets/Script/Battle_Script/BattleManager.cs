@@ -13,6 +13,10 @@ public class BattleManager : MonoBehaviour
     public BattleUI ui;
     public HitEffects fx;
 
+    [Header("Results")]
+    [SerializeField] private GameObject winPanel;
+    [SerializeField] private bool showGameOverOnLoss;
+
     [Header("Testing / fallback")]
     public BossData defaultBoss;          // ใช้ตอนเปิดซีนนี้ตรงๆ (ไม่ได้มาจากเกมหลัก)
     public string fallbackReturnScene;    // ว่างไว้ = สู้จบแล้วค้างอยู่หน้าเดิม
@@ -67,6 +71,8 @@ public class BattleManager : MonoBehaviour
 
     void Start()
     {
+        if (winPanel != null) winPanel.SetActive(false);
+
         bossData = BattleContext.Boss != null ? BattleContext.Boss : defaultBoss;
         if (bossData == null || bossData.moves.Count == 0)
         {
@@ -439,7 +445,13 @@ public class BattleManager : MonoBehaviour
         BattleContext.PlayerHPLeft = player.HP;
         RefreshUI();
 
-        if (result == BattleState.Won) GiveBossReward();
+        if (result == BattleState.Won)
+        {
+            if (bossData.rewardCard != null)
+                CardCollectionManager.AwardBossCard(bossData.rewardCard);
+
+            GiveBossReward();
+        }
         StartCoroutine(ReturnToMain());
     }
 
@@ -465,7 +477,15 @@ public class BattleManager : MonoBehaviour
         {
             // แพ้ = เล่นใหม่ และคืนไอเทมให้เท่าก่อนเริ่มสู้
             Inventory.Restore(startInventory);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            if (showGameOverOnLoss) GameOverScene.Trigger(restartFromLevel1: true);
+            else SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            yield break;
+        }
+
+        if (winPanel != null)
+        {
+            winPanel.transform.SetAsLastSibling();
+            winPanel.SetActive(true);
             yield break;
         }
 

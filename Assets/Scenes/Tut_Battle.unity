@@ -1710,7 +1710,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 870043616220000001}
         m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: NextLevel
         m_Mode: 1
@@ -2059,7 +2059,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 870043616220000001}
         m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: GoToMainMenu
         m_Mode: 1
@@ -2555,6 +2555,8 @@ MonoBehaviour:
   barOutlineSize: 2.5
   darkenBarBackground: 1
   barBackColor: {r: 0.12, g: 0.12, b: 0.16, a: 1}
+  labelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  labelOutlineSize: 3
 --- !u!224 &771703682
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3681,8 +3683,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 870043616220000001}
+        m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
@@ -6928,6 +6930,7 @@ GameObject:
   - component: {fileID: 1946815380}
   - component: {fileID: 1946815382}
   - component: {fileID: 1946815381}
+  - component: {fileID: 870043616220000001}
   m_Layer: 5
   m_Name: YOUWIN
   m_TagString: Untagged
@@ -7216,6 +7219,8 @@ MonoBehaviour:
   boss: {fileID: 1203380549}
   ui: {fileID: 771703681}
   fx: {fileID: 1887908897}
+  winPanel: {fileID: 1182165606}
+  showGameOverOnLoss: 1
   defaultBoss: {fileID: 11400000, guid: cd88154062aef8f4fb8294e18276afe8, type: 2}
   fallbackReturnScene: WinScreen
   endDelay: 2
@@ -7241,6 +7246,7 @@ MonoBehaviour:
   bossHitDelay: 0.5
   recoverTime: 0.3
   maxItemUsesPerBattle: 3
+  itemsCostTurn: 0
   ultiGainWhenHit: 10
   chargeMultiplier: 2
   noConsecutiveCharge: 1
@@ -7697,6 +7703,24 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &870043616220000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946815379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8c5f638cd9d944a9bd2b9671227775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nextLevelScene: Level1
+  mainMenuScene: Main_Menu
+  gameScene: Tut_Battle
+  audioSource: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 44b1b259e41aa1f449775e53038857ef, type: 3}
+  delayBeforeLoad: 0.15
 --- !u!1001 &3861985346859198888
 PrefabInstance:
   m_ObjectHideFlags: 0

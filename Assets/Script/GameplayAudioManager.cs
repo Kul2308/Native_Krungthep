@@ -23,7 +23,6 @@ public class GameplayAudioManager : MonoBehaviour
     [Header("Clips")]
     public AudioClip gameplayAmbient;
     public List<SceneMusic> sceneMusic = new List<SceneMusic>();
-    public List<AudioClip> sampleScenePlaylist = new List<AudioClip>();
     public AudioClip uiClickSfx;
     public AudioClip pickupSfx;
     public AudioClip quizAnswerSfx;
@@ -45,10 +44,6 @@ public class GameplayAudioManager : MonoBehaviour
     [Range(0f, 1f)] public float chaseWarningLevel = 0.55f;
 
     readonly HashSet<Button> hookedButtons = new HashSet<Button>();
-    string lastMusicSceneName;
-    AudioClip currentPlaylistTrack;
-    AudioClip previousPlaylistTrack;
-
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -79,6 +74,9 @@ public class GameplayAudioManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (mode != LoadSceneMode.Single) return;
+
+        StopSceneAudio();
         UpdateSceneAudio(scene);
     }
 
@@ -86,22 +84,7 @@ public class GameplayAudioManager : MonoBehaviour
     {
         if (musicSource == null) return;
 
-        if (lastMusicSceneName != scene.name)
-        {
-            if (UsesSharedGameplayPlaylist(lastMusicSceneName))
-                previousPlaylistTrack = currentPlaylistTrack;
-            lastMusicSceneName = scene.name;
-            currentPlaylistTrack = null;
-        }
-
-        if (IsMenuScene(scene.name))
-        {
-            musicSource.Stop();
-            BindSceneButtons();
-            return;
-        }
-
-        AudioClip selectedMusic = GetMusicForScene(scene.name);
+        AudioClip selectedMusic = IsMenuScene(scene.name) ? null : GetMusicForScene(scene);
         if (selectedMusic == null)
         {
             musicSource.Stop();
@@ -117,63 +100,27 @@ public class GameplayAudioManager : MonoBehaviour
         BindSceneButtons();
     }
 
-    AudioClip GetMusicForScene(string sceneName)
+    AudioClip GetMusicForScene(Scene scene)
     {
-        if (UsesSharedGameplayPlaylist(sceneName))
-            return PickGameplayPlaylistTrack(sceneName);
-
-        if (sceneMusic != null)
+        // Chase and battle scenes configure their own music, including when opened directly.
+        foreach (GameObject root in scene.GetRootGameObjects())
         {
-            foreach (SceneMusic entry in sceneMusic)
+            foreach (SceneBackgroundMusicFallback sceneMusicPlayer in root.GetComponentsInChildren<SceneBackgroundMusicFallback>())
             {
-                if (entry != null && entry.sceneName == sceneName && entry.clip != null)
-                    return entry.clip;
+                if (!sceneMusicPlayer.isActiveAndEnabled) continue;
+
+                AudioClip track = sceneMusicPlayer.PickTrack();
+                if (track != null) return track;
             }
         }
 
-        return gameplayAmbient;
-    }
-
-    static bool UsesSharedGameplayPlaylist(string sceneName)
-    {
-        return sceneName == "SampleScene" ||
-               sceneName == "TutorialChaseScene" ||
-               sceneName == "Tut_Battle";
-    }
-
-    AudioClip PickGameplayPlaylistTrack(string sceneName)
-    {
-        if (currentPlaylistTrack != null) return currentPlaylistTrack;
-        if (sampleScenePlaylist == null || sampleScenePlaylist.Count == 0)
-            return FindSceneTrack(sceneName);
-
-        List<AudioClip> availableTracks = new List<AudioClip>();
-        foreach (AudioClip track in sampleScenePlaylist)
-        {
-            if (track != null) availableTracks.Add(track);
-        }
-
-        if (availableTracks.Count == 0)
-            return FindSceneTrack(sceneName);
-
-        int index = Random.Range(0, availableTracks.Count);
-        if (availableTracks.Count > 1 && availableTracks[index] == previousPlaylistTrack)
-            index = (index + Random.Range(1, availableTracks.Count)) % availableTracks.Count;
-
-        currentPlaylistTrack = availableTracks[index];
-        return currentPlaylistTrack;
-    }
-
-    AudioClip FindSceneTrack(string sceneName)
-    {
-        if (sceneMusic == null) return null;
         foreach (SceneMusic entry in sceneMusic)
         {
-            if (entry != null && entry.sceneName == sceneName && entry.clip != null)
+            if (entry != null && entry.sceneName == scene.name && entry.clip != null)
                 return entry.clip;
         }
 
-        return null;
+        return gameplayAmbient;
     }
 
     static bool IsMenuScene(string sceneName)
@@ -289,27 +236,10 @@ public class GameplayAudioManager : MonoBehaviour
         PlaySfx(chaseWarningSfx, chaseWarningLevel);
     }
 
-    public void StopBackgroundMusicForCutscene()
+    public void StopSceneAudio()
     {
-        if (musicSource != null)
-            musicSource.Stop();
-    }
-
-    public void EnsureBackgroundMusicForActiveScene()
-    {
-        if (musicSource == null) return;
-
-        AudioClip selectedMusic = GetMusicForScene(SceneManager.GetActiveScene().name);
-        if (selectedMusic == null) return;
-
-        if (musicSource.clip != selectedMusic || !musicSource.isPlaying)
-        {
-            musicSource.Stop();
-            musicSource.clip = selectedMusic;
-            musicSource.volume = ambientLevel;
-            musicSource.outputAudioMixerGroup = musicGroup;
-            musicSource.Play();
-        }
+        if (musicSource != null) musicSource.Stop();
+        if (sfxSource != null) sfxSource.Stop();
     }
 
     void PlaySfx(AudioClip clip, float level)

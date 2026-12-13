@@ -470,6 +470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 254534909}
   - component: {fileID: 254534908}
+  - component: {fileID: 870043616220000002}
   m_Layer: 0
   m_Name: ChaseGameManager
   m_TagString: Untagged
@@ -496,9 +497,9 @@ MonoBehaviour:
   - 0.9
   - 0.8
   - 0.65
-  bossBattleSceneName: Level3
+  bossBattleSceneName: Level2Battle
   transitionDelay: 1.1
-  gameOverOnMaxHits: 1
+  gameOverOnMaxHits: 0
   bossIntroVideos: []
 --- !u!4 &254534909
 Transform:
@@ -2011,3 +2012,20 @@ SceneRoots:
   - {fileID: 1677449496}
   - {fileID: 433025779}
   - {fileID: 220221972}
+--- !u!114 &870043616220000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 254534907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7758be07be34b02ba8274c6d84c9894, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  mixer: {fileID: 24100000, guid: a7d1b02c9a034774fb784dd3eb2eef76, type: 2}
+  musicGroup: {fileID: -8049141195283561875, guid: a7d1b02c9a034774fb784dd3eb2eef76, type: 2}
+  playlist:
+  - {fileID: 8300000, guid: adeff9283d8e4ea2a622c6247c7ea70d, type: 3}
+  volume: 0.55

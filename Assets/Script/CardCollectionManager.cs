@@ -24,6 +24,19 @@ public class CardCollectionManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public static void AwardBossCard(CardData card)
+    {
+        if (Instance == null)
+            new GameObject(nameof(CardCollectionManager)).AddComponent<CardCollectionManager>();
+
+        Instance.UnlockCard(card);
+    }
+
     public void UnlockCard(CardData card)
     {
         if (card == null)
@@ -32,7 +45,7 @@ public class CardCollectionManager : MonoBehaviour
             return;
         }
 
-        if (unlockedCards.Contains(card))
+        if (unlockedCards.Exists(unlocked => unlocked != null && unlocked.cardID == card.cardID))
         {
             Debug.Log("Card already unlocked!");
             return;

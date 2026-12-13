@@ -14,6 +14,8 @@ public class NPCQuizTrigger : MonoBehaviour
     private static readonly HashSet<string> usedTriggers = new HashSet<string>();
     private bool opening = false;
 
+    public static void ResetUsedTriggers() => usedTriggers.Clear();
+
     private string TriggerKey
     {
         get { return SceneManager.GetActiveScene().name + "/" + gameObject.name; }

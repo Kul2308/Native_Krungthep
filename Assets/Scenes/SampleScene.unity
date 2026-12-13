@@ -423,6 +423,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clickCollider: {fileID: 73376704}
   dialogue: {fileID: 1583950123}
+  clickStartsDialogue: 0
+  quizQuestions: []
 --- !u!212 &73376702
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -877,8 +879,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1404,8 +1406,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1839,8 +1841,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4091,6 +4093,7 @@ MonoBehaviour:
     - Get on first, then cross to the opposite platform later.
     - Wait and ask a station employee.
     correctAnswerIndexes: 00000000
+    explanation: 
   - question: "Your friend from another province asks: \u201CIs Siam far from here?\u201D"
     answers:
     - It takes about 40 minutes if there's no traffic.
@@ -4098,6 +4101,7 @@ MonoBehaviour:
     - Approximately 8 kilometers.
     - I don't know. Open Google Maps.
     correctAnswerIndexes: 0000000001000000
+    explanation: 
   - question: What do you call the large shopping mall located directly opposite
       Siam?
     answers:
@@ -4106,6 +4110,8 @@ MonoBehaviour:
     - MBK Center
     - What mall is it again?
     correctAnswerIndexes: 00000000
+    explanation: 
+  thaiFallbackFont: {fileID: 12800000, guid: ba160fe5982b4b028ac82aa90b286a16, type: 3}
   quizPanel: {fileID: 1824009189}
   resultPanel: {fileID: 1012041677}
   resultTitle: {fileID: 106052607}
@@ -5078,16 +5084,12 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7306e38362fb4f99bea018fae4539f9b, type: 3}
   - sceneName: Quiz
     clip: {fileID: 8300000, guid: 7306e38362fb4f99bea018fae4539f9b, type: 3}
-  - sceneName: TutorialChaseScene
-    clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
   - sceneName: Level1
-    clip: {fileID: 8300000, guid: 473b3cbe83fb4c7dbbb1354a850df4fd, type: 3}
-  - sceneName: Tut_Battle
-    clip: {fileID: 8300000, guid: 81ca53607a4842879d30d6b9fb856cc4, type: 3}
-  sampleScenePlaylist:
-  - {fileID: 8300000, guid: ececeba6f7a84ec692127e6335482003, type: 3}
-  - {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
-  - {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
+    clip: {fileID: 8300000, guid: 08eb2df17324426eb0b3f8d11403a2d9, type: 3}
+  - sceneName: Level2
+    clip: {fileID: 8300000, guid: ececeba6f7a84ec692127e6335482003, type: 3}
+  - sceneName: Level3
+    clip: {fileID: 8300000, guid: cc1bab667e2d43d0b2da7899e932dfdc, type: 3}
   uiClickSfx: {fileID: 8300000, guid: f64de2d991aebd6409274a56fc81ed8a, type: 3}
   pickupSfx: {fileID: 8300000, guid: 44b1b259e41aa1f449775e53038857ef, type: 3}
   quizAnswerSfx: {fileID: 8300000, guid: 4df28192fc99432bb991569cd946e82d, type: 3}
@@ -5522,6 +5524,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clickCollider: {fileID: 0}
   dialogue: {fileID: 0}
+  clickStartsDialogue: 0
+  quizQuestions: []
 --- !u!61 &714797701
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8975,8 +8979,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9671,8 +9675,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11552,8 +11556,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12641,7 +12645,7 @@ GameObject:
   - component: {fileID: 1546988171}
   - component: {fileID: 1546988170}
   m_Layer: 5
-  m_Name: NativeCardPanel
+  m_Name: WinPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13295,6 +13299,8 @@ MonoBehaviour:
   nameText: {fileID: 287826926}
   portraitImage: {fileID: 2011675666}
   npcClickCollider: {fileID: 73376704}
+  nextDialogueButton: {fileID: 0}
+  allowAfterTutorial: 0
   giveItem: {fileID: 0}
   giveAmount: 1
   giveId: 
@@ -13754,8 +13760,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15809,8 +15815,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
-  m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
+  m_sharedMaterial: {fileID: 7877157480942086515, guid: 188fe79f0714b9242a0b64645557849a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

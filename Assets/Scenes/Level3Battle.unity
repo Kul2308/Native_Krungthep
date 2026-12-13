@@ -251,7 +251,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: you can ride the MRT with zero ticket, zero card. Just tap your
+  m_text: Yaowarat celebrates Chinese New Year
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -1721,7 +1721,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 870043616220000001}
         m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: NextLevel
         m_Mode: 1
@@ -2070,7 +2070,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 870043616220000001}
         m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: GoToMainMenu
         m_Mode: 1
@@ -3694,8 +3694,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
+      - m_Target: {fileID: 870043616220000001}
+        m_TargetAssemblyTypeName: WinMenu, Assembly-CSharp
         m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
@@ -3953,7 +3953,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: THE GATE
+  m_text: Lantern Dragon
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -4496,27 +4496,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 1411365437}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5669085, g: 0.5669085, b: 0.5669085, a: 1}
-  m_RaycastTarget: 1
+  m_Color: {r: 0.78, g: 0.78, b: 0.78, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1955448553306655712, guid: eb5e4a7fd8036df4b8ea7eef80ec12dd, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 70022f1957b047a499f36495e0b97288, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0.1954168
+    y: 0
+    width: 0.6091663
+    height: 1
 --- !u!222 &1411365440
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4657,7 +4654,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Next Level
+  m_text: Finish
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -5063,7 +5060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 70
+  m_text: 400
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -6067,9 +6064,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6722144971760219768, guid: 456c6f2797a0eaa45b88c0f9b793532a, type: 3}
+  m_Sprite: {fileID: -737854567839009870, guid: 6dedb060d5a835b44890e619f1ec3839, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -6564,7 +6561,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Visa/Mastercard at the gate like you're paying for coffee.
+  m_text: and the Vegetarian Festival.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -6896,6 +6893,7 @@ GameObject:
   - component: {fileID: 1946815380}
   - component: {fileID: 1946815382}
   - component: {fileID: 1946815381}
+  - component: {fileID: 870043616220000001}
   m_Layer: 5
   m_Name: YOUWIN
   m_TagString: Untagged
@@ -7059,7 +7057,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FUNFACT
+  m_text: FUN FACT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ae691d027c0db32429ad90d42192b585, type: 2}
   m_sharedMaterial: {fileID: -6110509951292420842, guid: ae691d027c0db32429ad90d42192b585, type: 2}
@@ -7173,6 +7171,8 @@ MonoBehaviour:
   boss: {fileID: 1203380549}
   ui: {fileID: 771703681}
   fx: {fileID: 1887908897}
+  winPanel: {fileID: 1182165606}
+  showGameOverOnLoss: 1
   defaultBoss: {fileID: 11400000, guid: ddfd6bd695ee81846bf75a003767f765, type: 2}
   fallbackReturnScene: WinScreen
   endDelay: 2
@@ -7962,3 +7962,21 @@ SceneRoots:
   - {fileID: 1967335892}
   - {fileID: 1887908898}
   - {fileID: 73778230}
+--- !u!114 &870043616220000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946815379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8c5f638cd9d944a9bd2b9671227775, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  nextLevelScene: Main_Menu
+  mainMenuScene: Main_Menu
+  gameScene: Level3Battle
+  audioSource: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 44b1b259e41aa1f449775e53038857ef, type: 3}
+  delayBeforeLoad: 0.15

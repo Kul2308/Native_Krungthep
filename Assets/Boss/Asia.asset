@@ -47,4 +47,4 @@ MonoBehaviour:
     sfx: {fileID: 0}
   rewardItem: {fileID: 0}
   rewardAmount: 1
-  rewardCard: {fileID: 0}
+  rewardCard: {fileID: 11400000, guid: 8dc81c9b7c0b4717a99b52b5d781e928, type: 2}

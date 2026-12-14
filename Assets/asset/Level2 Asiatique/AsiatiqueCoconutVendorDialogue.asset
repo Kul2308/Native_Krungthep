@@ -17,7 +17,7 @@ MonoBehaviour:
   dialogueLines:
   - "Hello! I'm Chai. I sell chilled coconuts in the old warehouse market."
   - "Look up at those brick walls and pitched roofs. The old riverside storehouses are shops and food stalls now."
-  - "There's a fresh coconut on the boardwalk. Walk over it to pick it up, or click me after we talk for a market quiz."
+  - "There's a fresh coconut on the boardwalk. Click it to pick it up, or click me again after we talk for a market quiz."
   autoProgressLines: 010101
   autoProgressDelay: 1.5
   typingSpeed: 0.04

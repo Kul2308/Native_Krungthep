@@ -8,11 +8,13 @@ public class NPCQuizTrigger : MonoBehaviour
     public Collider2D clickCollider;      // drag the NPC's Capsule Collider 2D here
     public NPCdiacs dialogue;           // drag the NPCdiatrig component here (auto-found if empty)
     [SerializeField] private bool clickStartsDialogue;
+    [SerializeField] private bool allowQuizOnSceneReentry;
     [SerializeField] private QuizQuestion[] quizQuestions;
 
     // static = survives scene loads, so the quiz can only be opened once per NPC
     private static readonly HashSet<string> usedTriggers = new HashSet<string>();
     private bool opening = false;
+    private bool quizOpened;
 
     public static void ResetUsedTriggers() => usedTriggers.Clear();
 
@@ -39,7 +41,7 @@ public class NPCQuizTrigger : MonoBehaviour
         bool dialogueFinished = dialogue.HasFinishedDialogue;
         if (!dialogueFinished && !clickStartsDialogue) return;
         if (PauseController.IsGamePaused || PauseController.LastPauseChangeFrame == Time.frameCount) return;
-        if (usedTriggers.Contains(TriggerKey)) return;   // only once
+        if (quizOpened || (!allowQuizOnSceneReentry && usedTriggers.Contains(TriggerKey))) return;
         if (TutorialPanelClickToClose.BlocksPointerInputThisFrame) return;
         if (!Input.GetMouseButtonDown(0)) return;
 
@@ -72,6 +74,9 @@ public class NPCQuizTrigger : MonoBehaviour
         if (quiz != null && (quizQuestions != null && quizQuestions.Length > 0
                 ? quiz.OpenQuizPanel(quizQuestions)
                 : quiz.OpenQuizPanel()))
-            usedTriggers.Add(TriggerKey);
+        {
+            quizOpened = true;
+            if (!allowQuizOnSceneReentry) usedTriggers.Add(TriggerKey);
+        }
     }
 }

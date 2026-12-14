@@ -9,7 +9,7 @@ public class ChaseGameManager : MonoBehaviour
     public static ChaseGameManager Instance;
 
     // ตัวแปรกลางสำหรับส่งค่าข้ามไปฉาก Turn-based ของเพื่อน
-    // ฝั่งเพื่อนเรียกใช้ด้วย: ChaseGameManager.StartingHpMultiplier (จะได้ค่า 0.65f - 1.0f)
+    // ฝั่งเพื่อนเรียกใช้ด้วย: ChaseGameManager.StartingHpMultiplier (จะได้ค่า 0.7f - 1.0f)
     public static float StartingHpMultiplier = 1.0f;
     public static int TotalHitsTaken = 0;
 
@@ -21,7 +21,7 @@ public class ChaseGameManager : MonoBehaviour
 
     [Header("HP Remaining Settings (0.0 - 1.0)")]
     [Tooltip("เปอร์เซ็นต์เลือดที่เหลือตามจำนวนครั้งที่ชน [0 ครั้ง, 1 ครั้ง, 2 ครั้ง, 3 ครั้ง]")]
-    public float[] hpPercentByHits = new float[] { 1.0f, 0.9f, 0.8f, 0.65f };
+    public float[] hpPercentByHits = new float[] { 1.0f, 0.9f, 0.8f, 0.7f };
 
     [Header("Scene Transition")]
     [Tooltip("ชื่อ Scene ฉากสู้บอสของเพื่อน (ต้องใส่ใน Build Profiles ด้วย)")]

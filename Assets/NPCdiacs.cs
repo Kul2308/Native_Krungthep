@@ -36,6 +36,7 @@ public class NPCdiacs : MonoBehaviour, IInteractable
     private bool playerInsideDialogueTrigger;
 
     public bool HasFinishedDialogue { get; private set; }
+    public static event System.Action<NPCdiacs> DialogueFinished;
 
     private void Awake()
     {
@@ -300,6 +301,8 @@ public class NPCdiacs : MonoBehaviour, IInteractable
 
         // ไม่เปิดหรือปิด Collider ที่นี่
         // ปล่อยให้ระบบ Quiz ทำงานตามปกติ
+
+        DialogueFinished?.Invoke(this);
 
         Debug.Log("Dialogue Ended: " + gameObject.name);
         Debug.Log("Time Scale: " + Time.timeScale);

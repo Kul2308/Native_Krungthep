@@ -37,6 +37,7 @@ public class QuizManager : MonoBehaviour
     public int perfectScoreUltiReward = 10;
 
     public static QuizManager Instance { get; private set; }
+    public bool HasCompletedQuiz { get; private set; }
 
     int currentQuestionIndex;
     int score;
@@ -203,6 +204,7 @@ public class QuizManager : MonoBehaviour
 
     void ShowResult()
     {
+        HasCompletedQuiz = true;
         if (quizPanel != null) quizPanel.SetActive(false);
         if (resultPanel != null) resultPanel.SetActive(true);
 

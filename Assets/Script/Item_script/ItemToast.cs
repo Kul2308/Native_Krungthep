@@ -61,7 +61,7 @@ public class ItemToast : MonoBehaviour
     void OnDestroy() { if (Instance == this) Instance = null; }
 
     // ---------- เรียกจากที่ไหนก็ได้ ----------
-    public static void Show(ItemData item, int amount = 1)
+    public static void Show(ItemData item, int amount = 1, string followUp = null)
     {
         if (item == null) return;
         string text = $"Got {item.itemName} x{amount}";
@@ -69,6 +69,7 @@ public class ItemToast : MonoBehaviour
         string fx = item.EffectText();
         if (!string.IsNullOrEmpty(fx)) text += $"\n<size=70%>{fx}</size>";
 
+        if (!string.IsNullOrEmpty(followUp)) text += "\n" + followUp;
         Show(text, item.icon, item.pickupSfx);
     }
 

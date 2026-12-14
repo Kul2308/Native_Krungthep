@@ -159,6 +159,7 @@ public class WaterMachineSpotlight : MonoBehaviour
         else if (PlayerPrefs.GetInt(TutorialKey, 0) == 1)
         {
             completed = true;
+            if (waterBottle != null) waterBottle.SetActive(true);
             gameObject.SetActive(false);
             return;
         }
@@ -176,7 +177,7 @@ public class WaterMachineSpotlight : MonoBehaviour
             overlay.enabled = returningFromQuiz;
 
         if (waterBottle != null)
-            waterBottle.SetActive(false);
+            waterBottle.SetActive(returningFromQuiz);
 
         if (popupText != null)
             popupText.gameObject.SetActive(false);
@@ -283,9 +284,7 @@ public class WaterMachineSpotlight : MonoBehaviour
             step = Step.Dropping;
             StartCoroutine(DropBottle());
         }
-        else if (step == Step.WaitBottle &&
-                 waterBottleCollider != null &&
-                 waterBottleCollider.OverlapPoint(worldPos))
+        else if (step == Step.WaitBottle && IsBottleClicked(screenPos, worldPos))
         {
             StartCollect();
         }
@@ -322,12 +321,10 @@ public class WaterMachineSpotlight : MonoBehaviour
         if (completed)
             return;
 
-        // Bottle was picked up some other way (e.g. the player walked over it
-        // and another script hid or destroyed it)
+        // The bottle may have handled the click itself or already been collected.
         if (step == Step.WaitBottle &&
             (waterBottle == null || !waterBottle.activeInHierarchy))
         {
-            Log("Bottle picked up without clicking (walked over it)");
             StartCollect();
         }
 
@@ -338,9 +335,22 @@ public class WaterMachineSpotlight : MonoBehaviour
         UpdateIconHighlights();
     }
 
-    // Shared by "click the bottle" and "walk over the bottle"
+    private bool IsBottleClicked(Vector2 screenPos, Vector2 worldPos)
+    {
+        if (waterBottle != null && waterBottle.TryGetComponent(out ItemPickup pickup))
+            return pickup.TryGetClickDistance(Camera.main, screenPos, out _);
+
+        return waterBottleCollider != null && waterBottleCollider.OverlapPoint(worldPos);
+    }
+
     private void StartCollect()
     {
+        if (waterBottle != null && waterBottle.TryGetComponent(out ItemPickup pickup))
+        {
+            if (!pickup.IsCollected) pickup.Collect();
+            if (!pickup.IsCollected) return;
+        }
+
         step = Step.Collecting;
 
         if (waterBottle != null)

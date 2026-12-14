@@ -424,6 +424,7 @@ MonoBehaviour:
   clickCollider: {fileID: 73376704}
   dialogue: {fileID: 1583950123}
   clickStartsDialogue: 0
+  allowQuizOnSceneReentry: 1
   quizQuestions: []
 --- !u!212 &73376702
 SpriteRenderer:
@@ -6508,6 +6509,7 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 63d371f37e729474e9f2c7942589ad13, type: 2}
   amount: 1
   uniqueId: Waterbottle_mrt
+  collectOnClick: 1
 --- !u!1 &790281375
 GameObject:
   m_ObjectHideFlags: 0
@@ -13234,7 +13236,7 @@ MonoBehaviour:
   portraitImage: {fileID: 2011675666}
   npcClickCollider: {fileID: 73376704}
   nextDialogueButton: {fileID: 0}
-  allowAfterTutorial: 0
+  allowAfterTutorial: 1
   giveItem: {fileID: 0}
   giveAmount: 1
   giveId: 
@@ -13821,7 +13823,7 @@ GameObject:
   - component: {fileID: 1621816565}
   - component: {fileID: 1621816564}
   m_Layer: 0
-  m_Name: Scene Change
+  m_Name: Tutorial Coin Pile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13871,7 +13873,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 20.48, y: 20.48}
   m_EdgeRadius: 0
 --- !u!114 &1621816565
 MonoBehaviour:
@@ -13887,6 +13889,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nextSceneName: TutorialChaseScene
   preTransitionVideo: {fileID: 32900000, guid: 2181b27051c34624cb4d8a9383fa1c55, type: 3}
+  clickChaseTarget: {fileID: 1621816564}
+  quizBeforeClick: {fileID: 555016206}
 --- !u!212 &1621816566
 SpriteRenderer:
   m_ObjectHideFlags: 0
